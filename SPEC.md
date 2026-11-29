@@ -1004,6 +1004,8 @@ Request counts are from the first snapshots (2026-10-22); times are estimates, t
   - **Clicks aren't random:** days when someone refreshed may differ from other days, so check before using click-only data for training.
 
 ### 6.3 Refresh button
+> ✅ **Built 2026-11-29** (`web/api/refresh.js`, switch `LIVE` in `web/app.js`, process.md). Shows live TKTS and sale status next to the predictions; doesn't re-predict, since the model has no ticket inputs. Needs Upstash Redis + `TICKETMASTER_API_KEY` + `REFRESH_PIN_HASH` in Vercel.
+
 - **One mode** (~10–15 s, all shows): pull today's TKTS + Ticketmaster, re-predict, cache. ~~Quick (~1–2 min) and deep (~4–5 min) modes~~ are gone: no slow sources are left.
 - **Guardrails:** only registry-approved sources (§3.11); a **shared cache with a ~30-min cooldown** (if anyone refreshed recently, return that result instead of hitting the sites again); never retry aggressively; if a source errors or rate-limits, skip it and show the weekly data.
 - **Access: PIN-protected + limited.**

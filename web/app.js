@@ -22,6 +22,9 @@ for (const [k, on] of Object.entries(N13)) if (on) document.body.classList.add(`
    N13 piece, the N13 code stays in place and N14 takes over through these switches. */
 const N14 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true };
 for (const [k, on] of Object.entries(N14)) if (on) document.body.classList.add(`n14-${k}`);
+/* Refresh, connected (SPEC 6.3, built 2026-11-29). Set on: false to go back to the "Not connected yet" preview.
+   The server side is web/api/refresh.js; its JS here is the "LIVE" section near the end. */
+const LIVE = { on: true, url: "api/refresh" };
 
 /* ---------- small helpers ---------- */
 function h(tag, attrs, ...children) {
@@ -361,7 +364,12 @@ function tileHead(e, href) {
     priceBlock(e))];
 }
 // showtime: "matinee" or "evening" inside a Matinee or Evening section or filter, so the tile names that performance.
-function tile(day, e, anyMode, from = "", showtime = null) {
+function tile(day, e, ...rest) { // LIVE: adds the live ticket-status line after a Refresh
+  const t = tileBase(day, e, ...rest);
+  if (LIVE.on && !rest[0]) liveAttach(t, day, e);
+  return t;
+}
+function tileBase(day, e, anyMode, from = "", showtime = null) {
   const head = tileHead(e, `#/show/${day}/${encodeURIComponent(e.show_id)}${from}`);
   if (anyMode) {
     return h("article", { class: "tile" }, head, rushLabels(e),
@@ -1863,6 +1871,7 @@ function openReport() {
     form);
 }
 function openRefresh() {
+  if (LIVE.on) { liveRefreshModal(); return; } // LIVE: the connected version
   const result = h("div", { role: "status" });
   const pin = h("input", { type: "password", inputmode: "numeric", autocomplete: "off", name: "pin", required: true });
   const form = h("form", {
@@ -2233,7 +2242,8 @@ function n14ShowPage(e, day, back, head, note = null) {
     top = h("div", { class: `n14-top${busy ? "" : " single"}` }, note, busy);
     rest = [n13AboutTable(e), keyAppealsPanel(e, day), dealsPanel(e, day), digitalPanel(e)];
   }
-  setApp(back, h("div", { class: "n14-page" }, head, top, n14Columns(rest), policy));
+  const live = LIVE.on && !anyMode ? liveLine(day, e, true) : null; // LIVE
+  setApp(back, h("div", { class: "n14-page" }, head, live, top, n14Columns(rest), policy));
 }
 /* ========== end N14 d ========== */
 
@@ -2505,6 +2515,159 @@ function n14HeatLinks() {
   });
 }
 /* ========== end N14 g ========== */
+
+/* ========== LIVE: Refresh, connected (SPEC 6.3) ==========
+   After a PIN-checked Refresh, tiles and show pages get a "Live" line from today's TKTS board and Ticketmaster's
+   sale status. It never changes a prediction: the model doesn't use ticket data. The result is kept for this tab only
+   (sessionStorage, 6 hours), so a reload keeps it but nobody else sees it. */
+const LIVE_KEEP_MS = 6 * 3600e3;
+state.live = null;
+try {
+  const saved = JSON.parse(sessionStorage.getItem("br-live") || "null");
+  if (saved && Date.now() - Date.parse(saved.checked_at) < LIVE_KEEP_MS) state.live = saved;
+} catch { /* fine */ }
+function liveSave(result) {
+  state.live = result;
+  try { sessionStorage.setItem("br-live", JSON.stringify(result)); } catch { /* fine */ }
+}
+const liveTime = (iso) => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+// Same as venue_key in scrapers/ticketmaster.py
+function venueKey(name) {
+  let s = String(name || "").toLowerCase().replace(/\s*-\s*(ny|nyc|new york)\s*$/, "");
+  s = s.replace(/\b(the|theatre|theater|new york|nyc)\b/g, " ");
+  return s.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).join(" ");
+}
+function showKey(name) {
+  const s = String(name || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ");
+  return s.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w && !["the", "a", "musical", "play", "on", "broadway"].includes(w)).join(" ");
+}
+function sameShow(a, b) {
+  const x = showKey(a), y = showKey(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [short, long] = x.length < y.length ? [x, y] : [y, x];
+  return short.length >= 4 && long.startsWith(`${short} `);
+}
+const LIVE_RANK = { onsale: 0, rescheduled: 1, postponed: 2, offsale: 3, cancelled: 4 }; // a show listed twice: trust the better listing
+function liveFor(day, e) {
+  const L = state.live;
+  if (!L) return null;
+  const out = { at: L.checked_at, tkts: [], tktsDay: false, perfs: [], tmOk: !!(L.tm && L.tm.ok) };
+  if (L.tkts && L.tkts.ok) {
+    out.tktsDay = L.tkts.rows.some((r) => r.day === day);
+    out.tkts = L.tkts.rows.filter((r) => r.day === day && sameShow(r.show, e.name));
+  }
+  if (out.tmOk) {
+    const vk = venueKey(e.theater);
+    const byTime = new Map();
+    for (const p of L.tm.perfs) {
+      if (p.date !== day || !vk || venueKey(p.venue) !== vk) continue;
+      const prev = byTime.get(p.time);
+      if (!prev || (LIVE_RANK[p.status] ?? 5) < (LIVE_RANK[prev.status] ?? 5)) byTime.set(p.time, p);
+    }
+    out.perfs = [...byTime.values()].sort((a, b) => a.time.localeCompare(b.time));
+  }
+  return out;
+}
+// full: the show page (says what was checked even when nothing stands out); tiles only show what stands out.
+function liveLine(day, e, full = false) {
+  const x = liveFor(day, e);
+  if (!x) return null;
+  const parts = [];
+  for (const r of x.tkts) {
+    const price = r.price_min ? ` ($${r.price_min}${r.price_max && r.price_max !== r.price_min ? `–${r.price_max}` : ""})` : "";
+    parts.push(h("span", { class: "live-good" }, full
+      ? `On TKTS${r.time ? ` for ${r.time}` : ""}: ${r.pct_off}% off${price}, so it isn't selling out`
+      : `On TKTS${r.time ? ` ${r.time}` : ""}, ${r.pct_off}% off`));
+  }
+  const early = (p) => p.status === "offsale" && p.sales_end && Date.parse(p.sales_end) > Date.parse(x.at);
+  for (const p of x.perfs) {
+    if (p.status === "cancelled") parts.push(h("span", { class: "live-bad" }, `${time12(p.time)} cancelled`));
+    else if (p.status === "postponed" || p.status === "rescheduled") parts.push(h("span", { class: "live-bad" }, `${time12(p.time)} ${p.status}`));
+    else if (early(p)) parts.push(h("span", { class: "live-warn" }, `${time12(p.time)} off sale early on Ticketmaster (may be sold out)`));
+  }
+  if (full) {
+    const onsale = x.perfs.filter((p) => p.status === "onsale").map((p) => time12(p.time));
+    if (onsale.length) parts.push(`On sale on Ticketmaster: ${onsale.join(", ")}`);
+    else if (x.tmOk && !x.perfs.length) parts.push("No Ticketmaster listing found for this day");
+    if (!x.tkts.length) parts.push(x.tktsDay ? "Not on the TKTS board" : "TKTS board for this day isn't up yet");
+  }
+  if (!parts.length) return null;
+  return h("p", { class: `live-line${full ? " full" : ""}` },
+    h("b", { class: "live-dot" }, "Live"), ` ${liveTime(x.at)}: `,
+    parts.flatMap((p, i) => (i ? [" · ", p] : [p])));
+}
+function liveAttach(tileEl, day, e) {
+  const line = liveLine(day, e);
+  if (!line) return;
+  const after = tileEl.querySelector(".seats");
+  if (after) after.after(line); else tileEl.append(line);
+}
+const LIVE_ERRORS = {
+  not_set_up: "Refresh isn't set up on the server yet (PIN, Ticketmaster key or storage missing).",
+  blocked: "Too many wrong PINs. This device is blocked until midnight ET.",
+  cap: "No refreshes left today. The saved predictions still work.",
+  busy: "Someone else is refreshing right now. Try again in a few seconds.",
+  sources: "TKTS and Ticketmaster didn't answer. You're seeing the saved predictions.",
+};
+function liveRefreshModal() {
+  const result = h("div", { role: "status" });
+  const left = h("span", {}, "checking…");
+  const pin = h("input", { type: "password", autocomplete: "off", name: "pin", required: true });
+  const btn = h("button", { type: "submit", class: "primary" }, "Refresh ticket data");
+  const say = (...msg) => result.replaceChildren(h("p", { class: "result" }, ...msg));
+  fetch(LIVE.url, { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((j) => { left.textContent = String(j.left); })
+    .catch((st) => { left.textContent = st === 503 ? "not set up yet" : "only on the live site"; });
+  const form = h("form", {
+    class: "modal-body", style: "padding:0",
+    onsubmit: async (ev) => {
+      ev.preventDefault();
+      const value = pin.value;
+      pin.value = "";
+      btn.disabled = true;
+      btn.textContent = "Checking TKTS and Ticketmaster…";
+      try {
+        const r = await fetch(LIVE.url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: value }) });
+        let j = {};
+        try { j = await r.json(); } catch { /* not JSON: no server here */ }
+        if (j.left !== undefined) left.textContent = String(j.left);
+        if (r.ok) {
+          liveSave(j);
+          route();
+          const onTkts = new Set(j.tkts && j.tkts.ok ? j.tkts.rows.filter((x) => x.broadway).map((x) => x.show) : []).size;
+          const cancelled = j.tm && j.tm.ok ? j.tm.perfs.filter((p) => p.status === "cancelled").length : 0;
+          say(h("b", {}, `Updated, checked at ${liveTime(j.checked_at)} ET`),
+            j.from_cache ? " (someone refreshed in the last 30 minutes, so this is that result)" : "", ". ",
+            j.tkts && j.tkts.ok ? `${onTkts} Broadway shows on the TKTS board. ` : "TKTS didn't answer, so the board is missing. ",
+            j.tm && j.tm.ok ? `${cancelled} cancelled performance${cancelled === 1 ? "" : "s"} on Ticketmaster. ` : "Ticketmaster didn't answer, so sale status is missing. ",
+            "Look for the Live line on each show.");
+        } else if (j.error === "wrong_pin") {
+          say(`Wrong PIN. ${j.tries_left} ${j.tries_left === 1 ? "try" : "tries"} left today.`);
+        } else {
+          say(LIVE_ERRORS[j.error] || (r.status === 404 || r.status === 405 || r.status === 501
+            ? "Refresh only works on the live site (this local copy has no server)."
+            : "Something went wrong. You're seeing the saved predictions."));
+        }
+      } catch {
+        say("Couldn't reach the server. You're seeing the saved predictions.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Refresh ticket data";
+      }
+    },
+  }, field("PIN", pin, { help: "Shared with family and friends." }), btn, result);
+  openModal("Refresh",
+    h("p", {}, "Re-checks today's TKTS board and Ticketmaster for every show in about 10 seconds. Shows then say if they're on TKTS, off sale early or cancelled. The predictions stay the same, because the model doesn't use ticket data."),
+    h("ul", { class: "reasons muted" },
+      h("li", {}, "Only 2 PIN tries, then this device is blocked until midnight ET."),
+      h("li", {}, "If anyone refreshed in the last 30 minutes, you get that result."),
+      h("li", {}, "Refreshes left today: ", left, ".")),
+    form);
+  pin.focus();
+}
+/* ========== end LIVE ========== */
 
 /* ---------- routing ---------- */
 function setNav(which) {

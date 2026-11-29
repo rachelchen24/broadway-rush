@@ -959,3 +959,13 @@ body.n14-g .bar-row.n14-click:hover, body.n14-g .bar-row.n14-hot, body.n14-g .ba
 body.n14-g .n14-show-link { color: inherit; text-decoration: none; }
 body.n14-g .n14-show-link:hover, body.n14-g .n14-show-link:focus-visible { color: var(--gold); text-decoration: underline; }
 /* ===== end N14 g ===== */
+
+/* ========== LIVE: Refresh results (SPEC 6.3, 2026-11-29). Only appears after a Refresh. ========== */
+.live-line { margin: 6px 0 0; font-size: .84rem; line-height: 1.4; color: var(--text, #f3ecff); }
+.live-line.full { margin: 0 0 14px; padding: 10px 12px; border: 1px solid #f4c542; border-radius: 6px; background: rgba(244, 197, 66, .08); font-size: .95rem; }
+.live-dot { display: inline-flex; align-items: center; gap: 5px; color: #f4c542; text-transform: uppercase; letter-spacing: .05em; font-size: .78em; }
+.live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f4c542; box-shadow: 0 0 6px #f4c542; }
+.live-good { color: #8ef0c0; font-weight: 600; }
+.live-warn { color: #ffd27a; font-weight: 600; }
+.live-bad { color: #ff9db5; font-weight: 600; }
+/* ========== end LIVE ========== */
