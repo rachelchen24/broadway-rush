@@ -25,6 +25,9 @@ const DAILY_CAP = 48;
 const DAYS_AHEAD = 8;
 const TM_MAX_PAGES = 5;
 
+// A setting pasted with its quotes ("abc") still works.
+const env = (name) => String(process.env[name] || "").trim().replace(/^(["'])(.*)\1$/, "$2");
+
 /* ---------- time in New York ---------- */
 function etParts(date = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
@@ -37,8 +40,8 @@ const secondsToMidnightET = () => Math.max(60, 86400 - etParts().secs);
 
 /* ---------- shared store (Upstash Redis REST) ---------- */
 function store() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = env("KV_REST_API_URL") || env("UPSTASH_REDIS_REST_URL");
+  const token = env("KV_REST_API_TOKEN") || env("UPSTASH_REDIS_REST_TOKEN");
   if (!url || !token) return null;
   return async (...cmds) => {
     const r = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
@@ -60,7 +63,7 @@ function pinOk(pin, stored) {
 }
 function clientKey(req) {
   const ip = String(req.headers["x-real-ip"] || req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  return crypto.createHash("sha256").update(`${ip}|${process.env.REFRESH_PIN_HASH}`).digest("hex").slice(0, 24); // no raw IPs stored
+  return crypto.createHash("sha256").update(`${ip}|${env("REFRESH_PIN_HASH")}`).digest("hex").slice(0, 24); // no raw IPs stored
 }
 
 /* ---------- sources ---------- */
@@ -69,7 +72,7 @@ async function ticketmaster() {
   const now = new Date();
   const iso = (d) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
   const base = {
-    apikey: process.env.TICKETMASTER_API_KEY, city: "New York", stateCode: "NY", classificationName: "Theatre",
+    apikey: env("TICKETMASTER_API_KEY"), city: "New York", stateCode: "NY", classificationName: "Theatre",
     startDateTime: iso(now), endDateTime: iso(new Date(now.getTime() + DAYS_AHEAD * 86400e3)), size: "200", sort: "date,asc",
   };
   const perfs = [];
@@ -156,7 +159,7 @@ async function readBody(req) {
 
 async function handler(req, res) {
   const kv = store();
-  const ready = !!(kv && process.env.REFRESH_PIN_HASH && process.env.TICKETMASTER_API_KEY);
+  const ready = !!(kv && env("REFRESH_PIN_HASH") && env("TICKETMASTER_API_KEY"));
   const { date } = etParts();
   const countKey = `refresh:count:${date}`;
   if (!ready) return send(res, 503, { error: "not_set_up" });
@@ -171,7 +174,7 @@ async function handler(req, res) {
   const [fails] = await kv(["GET", failKey]);
   if (Number(fails || 0) >= MAX_TRIES) return send(res, 429, { error: "blocked" });
   const { pin } = await readBody(req);
-  if (!pin || !pinOk(pin, process.env.REFRESH_PIN_HASH)) {
+  if (!pin || !pinOk(pin, env("REFRESH_PIN_HASH"))) {
     const [n] = await kv(["INCR", failKey], ["EXPIRE", failKey, secondsToMidnightET()]);
     return send(res, 401, { error: Number(n) >= MAX_TRIES ? "blocked" : "wrong_pin", tries_left: Math.max(0, MAX_TRIES - Number(n)) });
   }
