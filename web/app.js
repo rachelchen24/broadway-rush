@@ -26,8 +26,8 @@ for (const [k, on] of Object.entries(N14)) if (on) document.body.classList.add(`
    independently per column, c brighter glowing gold, d light-mode demo (only with ?light in the address), e busiest grid
    in pink with click-to-keep, f narrower pages, g space between show name and theater, h GO bar purple to glowing gold,
    i one color for the line under each show card, j Popularity sort (Wikipedia views), k click the marquee to move the
-   lights, l a new Sort / View / Filters bar. CSS under body.n15-<letter>; JS in the "N15" section near the end. */
-const N15 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true, h: true, i: true, j: true, k: true, l: true };
+   lights, l a new Sort / View / Filters bar, m a Rush type sort with foldable groups (added 2026-11-30). CSS under body.n15-<letter>; JS in the "N15" section near the end. */
+const N15 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true, h: true, i: true, j: true, k: true, l: true, m: true };
 for (const [k, on] of Object.entries(N15)) if (on) document.body.classList.add(`n15-${k}`);
 if (N15.d && new URLSearchParams(location.search).has("light")) document.body.classList.add("n15-light"); // N15 d
 let n15BulbShift = 0; // N15 k: how many steps the marquee lights have been moved by clicks
@@ -107,6 +107,8 @@ const SORTS = [
   { key: "runtime", label: "Runtime", needsFacts: true, value: (e) => e.runtime_minutes, bigFirst: false },
   // N15 j: most-viewed Wikipedia page first (average daily views, last 30 saved days); shows without a page go last
   ...(N15.j ? [{ key: "popular", label: "Popularity", value: (e) => e.wiki_views ?? null, bigFirst: true }] : []),
+  // N15 m: shows grouped by their main rush option, each group foldable (see n15RushGroups)
+  ...(N15.m ? [{ key: "rushtype", label: "Rush type", value: (e) => n15RushKind(e), bigFirst: false }] : []),
 ];
 
 /* Box offices open at 10 AM most days and at noon on Sundays (SPEC 2.2b). A time on a day that opens at any other
@@ -757,6 +759,7 @@ function renderHome(selected) {
     };
     // The three show groups (SPEC 8), with h2 titles, or h3 inside a Matinee or Evening section (SPEC 2.8 N8)
     const grouped = (list, showtime, tag) => {
+      if (N15.m && spec.key === "rushtype") return n15RushGroups(list, showtime, tag, reversed, grid, dayView); // N15 m
       const out = [];
       if (!(!anyMode && (spec.key === "chance" || (weekMode && spec.key === "arrival")))) {
         out.push(h("section", {}, grid(sortEntries(list, spec, reversed), showtime)));
@@ -778,9 +781,9 @@ function renderHome(selected) {
       return out;
     };
     const sections = [];
+    const dayView = !anyMode && !weekMode;
     if (weekMode) stripHolder.replaceChildren(h("h2", { class: "strip-title" }, "Shows that are GO, by day"), weekStrip(visible, dates, allowed));
     const picked = [...state.filters.showtime];
-    const dayView = !anyMode && !weekMode;
     if (!visible.length) {
       sections.push(h("p", { class: "empty" }, state.picksOnly && !anyFilterOn()
         ? "None of your favorites are here. Tap the ☆ on a show to favorite it, or turn off \"Show favorites\" to see every show."
@@ -809,8 +812,10 @@ function renderHome(selected) {
     openNote(pairs),
     anyMode ? h("p", { class: "notice" }, "Predictions stop 7 days out, so these tiles don't have any. Schedules change and a show could close before your date, so confirm before you go.") : null,
     // N14 b: Show favorites sits on the Sort and View row instead of under Filters
-    h("div", { class: "controls" }, N13.c ? h("div", { class: "n13-sortview" }, sortRow, viewRow, N14.b ? favRow : null) : [sortRow, viewRow, N14.b ? favRow : null], filterBox,
-      N14.b ? null : favRow, resultLine),
+    N15.l && N13.c // N15 l: Sort + View on top, then Filters with Show favorites beside it
+      ? h("div", { class: "controls" }, h("div", { class: "n13-sortview" }, sortRow, viewRow), h("div", { class: "n15-line" }, filterBox, favRow), resultLine)
+      : h("div", { class: "controls" }, N13.c ? h("div", { class: "n13-sortview" }, sortRow, viewRow, N14.b ? favRow : null) : [sortRow, viewRow, N14.b ? favRow : null], filterBox,
+        N14.b ? null : favRow, resultLine),
     results);
   state.paint();
 }
@@ -2721,6 +2726,44 @@ function n15Columns(grid, items, spans) {
   grid.classList.add("n15-cols");
 }
 /* ========== end N15 b ========== */
+
+/* ========== N15 m: sort by rush type, in groups you can fold (SPEC 2.8 N15 m) ==========
+   Each show sits in one group, by its main way to get a rush ticket: in person beats digital beats standing room /
+   student beats lottery. Inside a group, shows keep the best-chance order on a day (name order otherwise). Pressing
+   the sort again flips the group order. Which groups are folded is remembered while you browse. */
+const N15_RUSH_KINDS = [
+  ["inperson", "In-person rush", "Line up at the box office."],
+  ["digital", "Digital rush", "Online rush (TodayTix and similar)."],
+  ["sro", "Standing room & student", "No general in-person rush, but standing room or student tickets."],
+  ["lottery", "Lottery only", "Enter a lottery; there's no line."],
+  ["none", "No rush", "No rush, lottery or standing room listed."],
+];
+function n15RushKind(e) {
+  const l = e.rush_labels || [];
+  if (l.some((x) => x.startsWith("In person"))) return 0;
+  if (l.includes("Online")) return 1;
+  if (l.includes("Standing room") || l.includes("Student")) return 2;
+  if (l.includes("Lottery")) return 3;
+  return 4;
+}
+state.rushFolded = new Set();
+function n15RushGroups(list, showtime, tag, reversed, grid, dayView) {
+  const order = reversed ? [...N15_RUSH_KINDS.keys()].reverse() : [...N15_RUSH_KINDS.keys()];
+  const within = dayView ? SORTS[0] : { value: () => null, bigFirst: false };
+  return order.map((k) => {
+    const shows = list.filter((e) => n15RushKind(e) === k);
+    if (!shows.length) return null;
+    const [key, title, note] = N15_RUSH_KINDS[k];
+    return h("details", {
+      class: "n15-rushgroup", open: !state.rushFolded.has(key),
+      ontoggle: (ev) => { if (ev.target.open) state.rushFolded.delete(key); else state.rushFolded.add(key); },
+    },
+    h("summary", {}, h(tag, { class: "group-title" }, title), h("span", { class: "n15-rushcount" }, `${shows.length} ${shows.length === 1 ? "show" : "shows"}`)),
+    h("p", { class: "group-note" }, note),
+    grid(sortEntries(shows, within, false), showtime));
+  }).filter(Boolean);
+}
+/* ========== end N15 m ========== */
 
 /* ========== N15 k: click the marquee and the lights move over one bulb (SPEC 2.8 N15 k) ========== */
 if (N15.k && N14.a) {

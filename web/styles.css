@@ -1161,3 +1161,31 @@ body.n15-light .funnel-bar { box-shadow: 0 2px 8px rgba(214, 150, 20, .35); }
 body.n15-light .live-line.full { background: #fff8e6; }
 body.n15-light .live-dot { color: #a36500; }
 /* ===== end N15 d ===== */
+
+/* ===== N15 m: Rush type groups you can fold ===== */
+body.n15-m .n15-rushgroup { margin: 0 0 18px; }
+body.n15-m .n15-rushgroup > summary { display: flex; align-items: baseline; gap: 12px; list-style: none; cursor: pointer; }
+body.n15-m .n15-rushgroup > summary::-webkit-details-marker { display: none; }
+body.n15-m .n15-rushgroup > summary .group-title { margin-bottom: 4px; }
+body.n15-m .n15-rushcount { font-size: .88rem; color: var(--ink-2); }
+body.n15-m .n15-rushgroup > summary::after {
+  content: "▾"; margin-left: auto; color: var(--gold); font-size: 1rem; transition: transform .2s ease;
+  text-shadow: 0 0 8px rgba(255, 205, 80, .5);
+}
+body.n15-m .n15-rushgroup:not([open]) > summary::after { transform: rotate(-90deg); }
+body.n15-m .n15-rushgroup:not([open]) { padding-bottom: 6px; border-bottom: 1px solid rgba(255, 207, 74, .18); }
+body.n15-m .n15-rushgroup > summary:hover .group-title { filter: brightness(1.15); }
+@media (prefers-reduced-motion: reduce) { body.n15-m .n15-rushgroup > summary::after { transition: none; } }
+/* ===== end N15 m ===== */
+
+/* ===== N15 h (2nd pass, 2026-11-30): no warm brown in the middle of the GO bar (it read pink/red), and the verdict
+   chips in the same family: GO glowing gold, Maybe soft lavender, Stay home deep purple ===== */
+body.n15-h .worth-track {
+  background: linear-gradient(90deg, #160b2b 0%, #2c1c4f 34%, #6f5d94 58%, #c9b98a 72%, #ffd75e 86%, #ffe08a 100%);
+}
+body.n15-h .verdict-Maybe { background: #cdbdf0; color: #2b1a47; border-color: transparent; }
+body.n15-h .verdict-Stay { background: #1d1035; color: #e9dcff; border-color: #6f5d94; }
+/* N15 l (2nd pass): Filters and Show favorites share a line */
+body.n15-l .n15-line { display: flex; align-items: flex-start; gap: 10px; }
+body.n15-l .n15-line > .filters { flex: 1 1 auto; min-width: 0; }
+body.n15-l .n15-line > .n14-favrow { flex: 0 0 auto; margin-left: 0; }

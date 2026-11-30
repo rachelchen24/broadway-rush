@@ -43,9 +43,9 @@ FONT = "Poppins"
 # "TEAL" is now violet: Rachel 2026-11-30, no blue anywhere (purple, pink, gold, orange)
 THEMES = {
     "dark": dict(BG="#3b2862", CARD="#4f3a7e", INK="#ffffff", SUB="#ffffff", GRID="#7d66a8", GOLD="#f5c13a",
-                 GOLD_INK="#f5c13a", TEAL="#c08cff", PINK="#ff5fb8", ON_GOLD="#2a1400"),
+                 GOLD_INK="#ffc531", TEAL="#ff6fbf", PINK="#ff5fb8", PURPLE="#c08cff", ORANGE="#ff9a3c", ON_GOLD="#2a1400"),
     "light": dict(BG="#ffffff", CARD="#f3edfc", INK="#2b1a47", SUB="#2b1a47", GRID="#d6c9ec", GOLD="#f0b429",
-                  GOLD_INK="#9b6400", TEAL="#8a4fd8", PINK="#d62d8b", ON_GOLD="#2a1400"),
+                  GOLD_INK="#f07c1a", TEAL="#e0409f", PINK="#d62d8b", PURPLE="#7b3fe4", ORANGE="#f07c1a", ON_GOLD="#2a1400"),
 }
 C = {}
 OUT = PRINT
@@ -138,15 +138,15 @@ def pipeline():
     f = funnel_json()
     audit = pd.read_csv(PROC / "label_audit.csv", usecols=["verdict"]).verdict.value_counts()
     steps = [
-        ("Collect", C["PINK"], [f"{f['comments_scanned']:,}", "Reddit comments,", "rush threads +", "8 fan subreddits"]),
-        ("AI reader", C["GOLD"], ["Claude Haiku", "turns comments", "into reports: line,", "spot, outcome"]),
-        ("Check", C["GOLD"], ["2nd full read", f"kept {audit.get('keep', 0):,}", f"fixed {audit.get('fix', 0):,}",
+        ("Collect", C["PURPLE"], [f"{f['comments_scanned']:,}", "Reddit comments,", "rush threads +", "8 fan subreddits"]),
+        ("AI reader", C["PURPLE"], ["Claude Haiku", "turns comments", "into reports: line,", "spot, outcome"]),
+        ("Check", C["PINK"], ["2nd full read", f"kept {audit.get('keep', 0):,}", f"fixed {audit.get('fix', 0):,}",
                                f"dropped {audit.get('drop', 0):,}"]),
-        ("Clean + join", C["TEAL"], [f"{f['date_inside_the_shows_run']:,} reports", "+ grosses, NYU,", "schedules, subway,",
+        ("Clean + join", C["GOLD"], [f"{f['date_inside_the_shows_run']:,} reports", "+ grosses, NYU,", "schedules, subway,",
                                      "weather, TKTS"]),
-        ("Two models", C["TEAL"], ["Line: LightGBM", "(14 inputs)", "Tickets: Bayes", "neg. binomial"]),
-        ("Tested", C["PINK"], ["month by month", "on past data,", "vs a baseline,", "3 months locked"]),
-        ("The app", C["PINK"], ["your chance", "+ when to go,", "every show,", "next 7 days"]),
+        ("Two models", C["GOLD"], ["Line: LightGBM", "(14 inputs)", "Tickets: Bayes", "neg. binomial"]),
+        ("Tested", C["ORANGE"], ["month by month", "on past data,", "vs a baseline,", "3 months locked"]),
+        ("The app", C["ORANGE"], ["your chance", "+ when to go,", "every show,", "next 7 days"]),
     ]
     W, bw, bh, gx, gy = 10.5, 2.42, 2.05, 0.27, 0.38
     H = 0.75 + 2 * bh + gy
@@ -155,11 +155,12 @@ def pipeline():
     pos = [(i * (bw + gx), H - 0.75 - bh) for i in range(4)] + [(i * (bw + gx) + (bw + gx) / 2, 0) for i in range(3)]
     for i, ((head, color, lines), (x, y)) in enumerate(zip(steps, pos)):
         card(ax, x, y, bw, bh, C["CARD"], color, 3)
-        ax.text(x + 0.17, y + bh - 0.17, f"{i + 1}", fontsize=19, fontweight="black", color=color, va="top")
-        ax.text(x + 0.52, y + bh - 0.2, head.upper(), fontsize=16, fontweight="black", color=color, va="top")
+        ink = C["GOLD_INK"] if color == C["GOLD"] else color
+        ax.text(x + 0.17, y + bh - 0.17, f"{i + 1}", fontsize=19, fontweight="black", color=ink, va="top")
+        ax.text(x + 0.52, y + bh - 0.2, head.upper(), fontsize=16, fontweight="black", color=ink, va="top")
         ax.text(x + 0.17, y + bh - 0.68, lines[0], fontsize=15, color=C["INK"], va="top", fontweight="bold")
         stack(ax, x + 0.17, y + bh - 1.0, lines[1:], 14.5, 0.29, color=C["INK"])
-    arrow = dict(arrowstyle="-|>", color=C["GOLD"], lw=3, mutation_scale=22)
+    arrow = dict(arrowstyle="-|>", color=C["PINK"], lw=3, mutation_scale=22)
     for i in range(3):
         x, y = pos[i]
         ax.annotate("", xy=(x + bw + gx - 0.02, y + bh / 2), xytext=(x + bw + 0.02, y + bh / 2), arrowprops=arrow)
@@ -175,7 +176,7 @@ def pipeline():
 # ---------- 04 cleaning funnel ----------
 def cleaning_funnel():
     f = funnel_json()
-    rows = [("Observations the AI pulled out", f["all_observations"], f"from {f['comments_scanned']:,} comments", C["PINK"]),
+    rows = [("Observations the AI pulled out", f["all_observations"], f"from {f['comments_scanned']:,} comments", C["PURPLE"]),
             ("In-person general rush", f["in_person_general_rush"], "lotteries, digital rush, special events out", C["TEAL"]),
             ("Matched to a Broadway show", f["mapped_to_a_broadway_show"], "names mapped to 121 productions", C["TEAL"]),
             ("Not low confidence", f["not_low_confidence"], "the AI's own 'unsure' reports dropped", C["TEAL"]),
@@ -184,7 +185,7 @@ def cleaning_funnel():
             ("Line points (time + people)", f["line_points_after_dropping_duplicates"],
              f"duplicates dropped, {f['times_corrected_from_pm_to_am']} pm/am typos fixed", C["GOLD"]),
             ("Ticket show-days", f["cutoff_show_days"],
-             f"{f['cutoff_stated_count']} counts, {f['cutoff_lower_only']} 'at least', {f['cutoff_sold_out_caps']} sold-out", C["GOLD"])]
+             f"{f['cutoff_stated_count']} counts, {f['cutoff_lower_only']} 'at least', {f['cutoff_sold_out_caps']} sold-out", C["ORANGE"])]
     fig = plt.figure(figsize=(10.5, 7.6))
     ax = fig.add_axes([0, 0, 1, 0.86])
     ax.set_axis_off()
@@ -194,7 +195,7 @@ def cleaning_funnel():
         y = n - i - (0.35 if i >= 6 else 0)
         w = v / top * 0.5
         ax.barh(y, w, height=0.78, color=color, edgecolor=C["BG"], linewidth=0)
-        ink = C["ON_GOLD"] if color == C["GOLD"] else "#ffffff"
+        ink = C["ON_GOLD"] if color in (C["GOLD"], C["ORANGE"]) else "#ffffff"
         small = w < 0.12
         ax.text(w + 0.012 if small else 0.012, y, f"{v:,}", va="center", fontsize=19, fontweight="black",
                 color=C["INK"] if small else ink)
@@ -232,8 +233,8 @@ def comment_card():
     ax.text(0, H - 0.55, "A real comment (no username) and the reports the AI made from it.", fontsize=16,
             color=C["SUB"], va="top")
     y = H - 1.0 - qh
-    card(ax, 0, y, W, qh, C["CARD"], C["PINK"], 3)
-    ax.text(0.25, y + qh - 0.18, EXAMPLE["thread"], fontsize=13.5, color=C["PINK"], fontweight="semibold", va="top")
+    card(ax, 0, y, W, qh, C["CARD"], C["PURPLE"], 3)
+    ax.text(0.25, y + qh - 0.18, EXAMPLE["thread"], fontsize=13.5, color=C["PURPLE"], fontweight="semibold", va="top")
     stack(ax, 0.25, y + qh - 0.58, quote, 17, 0.34, color=C["INK"])
     ax.annotate("", xy=(W / 2, y - 0.5), xytext=(W / 2, y - 0.05),
                 arrowprops=dict(arrowstyle="-|>", color=C["GOLD"], lw=3.5, mutation_scale=26))
@@ -315,8 +316,8 @@ def line_error_by_month():
     top = w.max(numeric_only=True).max() * 1.2
     for i, m in enumerate(months):
         if m in res["locked"]:
-            ax.axvspan(i - .45, i + .45, color=C["PINK"], alpha=.22, linewidth=0)
-            ax.text(i, top * .97, "LOCKED", ha="center", va="top", color=C["PINK"], fontsize=12, fontweight="black")
+            ax.axvspan(i - .45, i + .45, color=C["PURPLE"], alpha=.18, linewidth=0)
+            ax.text(i, top * .97, "LOCKED", ha="center", va="top", color=C["PURPLE"], fontsize=12, fontweight="black")
     ax.plot(xs, w.lookup, color=C["TEAL"], linewidth=3, linestyle="--", marker="s", markersize=9, label="Lookup table")
     ax.plot(xs, w.model, color=C["GOLD"], linewidth=3.5, marker="o", markersize=10, label="Model")
     ax.set_xticks(xs, [pd.Period(m).strftime("%b\n%y") for m in months])
@@ -361,7 +362,7 @@ def inputs_tested():
     for y, (v, m, tt) in enumerate(zip(r.worse_by, r.months_worse, r.t)):
         clear = abs(tt) >= 2
         ax.text(v + (0.004 if v >= 0 else -0.004), y, f"{v:+.3f}" + ("*" if clear else ""), va="center",
-                ha="left" if v >= 0 else "right", color=C["PINK"] if clear else C["INK"], fontsize=14.5,
+                ha="left" if v >= 0 else "right", color=C["PURPLE"] if clear else C["INK"], fontsize=14.5,
                 fontweight="black" if clear else "medium")
         ax.text(1.04, y, f"{m}/9", va="center", ha="center", color=C["INK"], fontsize=15, transform=ax.get_yaxis_transform())
     ax.text(1.04, len(r) - 0.35, "months\nworse", ha="center", va="bottom", color=C["INK"], fontsize=13,
@@ -470,7 +471,7 @@ DECISIONS = [
         ("Times Square (4)", "foot traffic, hotel occupancy", "−0.02 without; within noise"),
         ("Weather (3)", "temperature, rain, snow 7–10 am", "best case added nothing (4.73 both)"),
     ]),
-    ("OTHER CHOICES", "PINK", [
+    ("OTHER CHOICES", "PURPLE", [
         ("Extra ticket inputs (4)", "2-show day, stars, TKTS", "no better than the original 4; cut"),
         ("Tickets per person", "1.0, 1.4 or 1.8", "1.0 best; more only added error"),
         ("Special days", "galas, opening nights", "removed: ticket error 15.3 to 11.7"),
