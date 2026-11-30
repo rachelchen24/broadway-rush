@@ -1,0 +1,16 @@
+﻿Already up to date.
+tkts: 0 new snapshots
+ticketmaster: 0 new snapshots
+Newest tkts snapshot: Nov 28, 07:30 PM ET
+Newest ticketmaster snapshot: Nov 29, 01:37 PM ET
+Updating predictions (about 8 minutes)...
+13:39:44 Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.
+13:39:44 Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.
+final fit: line 4.2 s, cutoff 212.2 s {'max_r_hat': 1.009, 'min_ess': 521, 'divergences': 0, 'attempts': 1, 'converged': True} phi 1.83
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\web\data\predictions.json days 7 {'2026-11-30': 6, '2026-12-01': 33, '2026-12-02': 32, '2026-12-03': 37, '2026-12-04': 37, '2026-12-05': 37, '2026-12-06': 37} in 262.2 s
+1 The Great Gatsby               GO 0.882 09:30 [2, 20] 40.0 policy []
+1 Downstate                      GO 0.863 09:45 [2, 20] None reports ['Low confidence']
+1 Galileo                        GO 0.839 09:15 [2, 20] None reports ['Low confidence']
+1 Inter Alia                     GO 0.765 08:45 [2, 20] None reports ['Low confidence']
+1 Chicago                        GO 0.744 08:45 [2, 20] 49.0 policy []
+2 SIX: The Musical                  None 49.0 policy []
