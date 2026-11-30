@@ -26,8 +26,8 @@ for (const [k, on] of Object.entries(N14)) if (on) document.body.classList.add(`
    independently per column, c brighter glowing gold, d light-mode demo (only with ?light in the address), e busiest grid
    in pink with click-to-keep, f narrower pages, g space between show name and theater, h GO bar purple to glowing gold,
    i one color for the line under each show card, j Popularity sort (Wikipedia views), k click the marquee to move the
-   lights, l a new Sort / View / Filters bar, m a Rush type sort with foldable groups (added 2026-11-30). CSS under body.n15-<letter>; JS in the "N15" section near the end. */
-const N15 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true, h: true, i: true, j: true, k: true, l: true, m: true };
+   lights, l a new Sort / View / Filters bar, m a Rush type sort with foldable groups, n color pairs: purple with pink, gold with orange, o show page: glowing gold title, colored headings, header under the title (added 2026-11-30). CSS under body.n15-<letter>; JS in the "N15" section near the end. */
+const N15 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true, h: true, i: true, j: true, k: true, l: true, m: true, n: true, o: true };
 for (const [k, on] of Object.entries(N15)) if (on) document.body.classList.add(`n15-${k}`);
 if (N15.d && new URLSearchParams(location.search).has("light")) document.body.classList.add("n15-light"); // N15 d
 let n15BulbShift = 0; // N15 k: how many steps the marquee lights have been moved by clicks
@@ -1067,7 +1067,7 @@ function linePanel(e) {
   lineChart(holder, {
     x: curve.map((p) => time12(p.time)),
     series: [{ name: "People in line", color: "var(--series-1)", values: curve.map((p) => p.line) }],
-    band: { lo: curve.map((p) => p.line_lo), hi: curve.map((p) => p.line_hi), color: "var(--series-1)" },
+    band: { lo: curve.map((p) => p.line_lo), hi: curve.map((p) => p.line_hi), color: N15.o ? "#ff5fb8" : "var(--series-1)" }, // N15 o: pink band, not brown
     yMax: top, yTicks: ticks, height: 220, labelEvery: 4, yTitle: "People in line",
     marks: at ? [{ i: iArrival - start, label: `${time12(e.arrival)}: about ${people(at.line)}` }] : [],
     tipRows: (i) => [`About ${people(curve[i].line)} people`, `Likely ${people(curve[i].line_lo)} to ${people(curve[i].line_hi)}`],
@@ -2228,6 +2228,7 @@ function n14Columns(panels) {
     if (best.diff > 100) { box.classList.add("single"); return; }
     list.forEach((x, i) => (best.mask & (1 << i) ? b : a).append(x));
     box.classList.add("dealt");
+    if (N15.o) charts.filter((c) => box.contains(c.holder)).forEach((c) => drawChart(c.holder, c.cfg)); // N15 o: redraw at the column's width
   }));
   return box;
 }
@@ -2259,7 +2260,10 @@ function n14ShowPage(e, day, back, head, note = null) {
     rest = [n13AboutTable(e), keyAppealsPanel(e, day), dealsPanel(e, day), digitalPanel(e)];
   }
   const live = LIVE.on && !anyMode ? liveLine(day, e, true) : null; // LIVE
-  setApp(back, h("div", { class: "n14-page" }, head, live, top, n14Columns(rest), policy));
+  if (N15.o) n15ShowHead(head); // N15 o: price + Nerd stats button under the title, text top-aligned with the picture
+  const page = h("div", { class: "n14-page" }, head, live, top, n14Columns(rest), policy);
+  if (N15.o) page.querySelectorAll(".panel > h2").forEach((x, i) => x.classList.add(`n15-h${i % 3}`)); // N15 o: heading colors cycle
+  setApp(back, page);
 }
 /* ========== end N14 d ========== */
 
@@ -2764,6 +2768,19 @@ function n15RushGroups(list, showtime, tag, reversed, grid, dayView) {
   }).filter(Boolean);
 }
 /* ========== end N15 m ========== */
+
+/* ========== N15 o: show page header (SPEC 2.8 N15 o) ==========
+   The title, theater, date and labels sit next to the picture, top-aligned; the price and the Nerd stats button go
+   right under them instead of a far-right column. */
+function n15ShowHead(head) {
+  const right = head.querySelector(":scope > .n14-head-right");
+  const text = [...head.children].find((x) => x.tagName === "DIV" && x !== right);
+  if (!right || !text) return;
+  text.append(h("div", { class: "n15-head-row" }, ...right.children));
+  right.remove();
+  head.classList.add("n15-head");
+}
+/* ========== end N15 o ========== */
 
 /* ========== N15 k: click the marquee and the lights move over one bulb (SPEC 2.8 N15 k) ========== */
 if (N15.k && N14.a) {

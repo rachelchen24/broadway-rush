@@ -1189,3 +1189,90 @@ body.n15-h .verdict-Stay { background: #1d1035; color: #e9dcff; border-color: #6
 body.n15-l .n15-line { display: flex; align-items: flex-start; gap: 10px; }
 body.n15-l .n15-line > .filters { flex: 1 1 auto; min-width: 0; }
 body.n15-l .n15-line > .n14-favrow { flex: 0 0 auto; margin-left: 0; }
+
+/* ===== N15 n: color pairs on the site (Rachel 2026-11-30): purple goes with pink, gold goes with orange ===== */
+/* GO bar: pink (stay home) to glowing gold (go). Third time asked: no black, no purple at the left end. */
+body.n15-n .worth-track, body.n15-n.n15-h .worth-track {
+  background: linear-gradient(90deg, #e0409f 0%, #ff6fb5 28%, #ff9a6a 55%, #ffc34a 78%, #ffd75e 100%);
+  border-color: rgba(255, 215, 94, .6); box-shadow: 0 0 10px rgba(255, 150, 120, .35), 0 0 16px rgba(255, 205, 80, .25);
+}
+body.n15-n .worth-marker { background: #fff; box-shadow: 0 0 0 2px #2b1a47, 0 0 10px #fff; }
+/* Group titles ("Full predictions"): plain glowing gold, with a gold-to-orange underline */
+body.n15-n.n13-f .group-title, body.n15-n.n13-f .strip-title {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #ffd75e; filter: none;
+  text-shadow: 0 0 8px rgba(255, 205, 80, .6), 0 0 20px rgba(255, 185, 60, .3);
+}
+body.n15-n.n13-f .group-title::after, body.n15-n.n13-f .strip-title::after { background: linear-gradient(90deg, #ffd75e, #ff8a1f); box-shadow: 0 0 8px rgba(255, 180, 60, .5); }
+/* Card bottom line: the same pink to violet to gold gradient as the page title, instead of flat pink */
+body.n15-n.n13-f .tile, body.n15-n.n13-f .tile:nth-child(n) { box-shadow: 0 8px 20px -14px rgba(10, 4, 25, .9); overflow: hidden; }
+body.n15-n .tile::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; pointer-events: none;
+  background: linear-gradient(90deg, #ff7ac6, #c58bff 55%, #ffd25a);
+}
+body.n15-n.n13-f .tile:hover { border-color: #ff7ac6; }
+/* Picked day: pink with its pink-violet band, not gold */
+body.n15-n.n13-b .n13-cal-day[aria-pressed="true"] { border-color: #ff7ac6; box-shadow: 0 0 0 1px #ff7ac6, 0 0 18px rgba(255, 95, 184, .45); }
+body.n15-n.n13-b .n13-cal-day[aria-pressed="true"] .n13-cal-num { color: #fff; }
+/* Active sort: gold with orange */
+body.n15-n.n15-l .n13-sortview [data-sort][aria-pressed="true"] { background: linear-gradient(135deg, #ffd75e, #ff9a3c); box-shadow: 0 0 12px rgba(255, 170, 60, .55); }
+/* Nerd stats button: violet with pink */
+body.n15-n.n13-g .n13-nerd-btn { background: linear-gradient(135deg, #ff5fb8, #8a2be2); box-shadow: 0 0 14px rgba(255, 95, 184, .35); }
+/* Panels: pink-violet edges on the purple cards; gold headings stay, with an orange glow */
+body.n15-n.n14-g .ns-section .panel, body.n15-n.n14-d .n14-page .panel { border-color: rgba(255, 122, 198, .28); }
+body.n15-n.n15-c .ns-section .faq > summary h3, body.n15-n.n15-c .n14-page .panel > h2 {
+  text-shadow: 0 0 8px rgba(255, 205, 80, .55), 0 0 18px rgba(255, 140, 40, .3);
+}
+body.n15-n .n14-info { background: rgba(255, 154, 60, .08); border-color: rgba(255, 170, 70, .45); }
+/* Light demo keeps readable versions */
+body.n15-light.n15-n.n13-f .group-title, body.n15-light.n15-n.n13-f .strip-title { color: #d97706; text-shadow: none; }
+/* ===== end N15 n ===== */
+
+/* ===== N15 o: show page with real color (Rachel 2026-11-30) ===== */
+/* Header: picture | title block, top-aligned; price + Nerd stats button under the title */
+body.n15-o.n14-d .n14-head.n15-head { align-items: start; }
+@media (min-width: 700px) { body.n15-o.n14-d .n14-head.n15-head { grid-template-columns: minmax(200px, 40%) minmax(0, 1fr); } }
+body.n15-o .n15-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+body.n15-o .n15-head-row .price { font-size: 1.9rem; }
+/* Title: glowing gold, no gradient */
+body.n15-o.n13-f .n14-page .detail-head h1 {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #ffe08a; filter: none;
+  text-shadow: 0 0 10px rgba(255, 205, 80, .75), 0 0 26px rgba(255, 170, 50, .4); line-height: 1.05;
+}
+/* Less gray: secondary text warms up to soft lavender-pink on this page */
+body.n15-o .n14-page { --ink-2: #f3dcff; --ink-3: #e7c8f3; }
+body.n15-o .n14-page .muted { color: #f0d6fa; }
+/* Panel headings cycle pink, orange, violet (not gold), each with a matching top edge */
+body.n15-o.n14-d .n14-page .panel > h2.n15-h0 { color: #ff7ac6; text-shadow: 0 0 10px rgba(255, 95, 184, .55); }
+body.n15-o.n14-d .n14-page .panel > h2.n15-h1 { color: #ffa24d; text-shadow: 0 0 10px rgba(255, 140, 40, .55); }
+body.n15-o.n14-d .n14-page .panel > h2.n15-h2 { color: #d4a8ff; text-shadow: 0 0 10px rgba(180, 120, 255, .55); }
+body.n15-o.n14-d .n14-page .panel:has(> h2.n15-h0) { border-top: 3px solid #ff5fb8; }
+body.n15-o.n14-d .n14-page .panel:has(> h2.n15-h1) { border-top: 3px solid #ff9a3c; }
+body.n15-o.n14-d .n14-page .panel:has(> h2.n15-h2) { border-top: 3px solid #b77cff; }
+/* Big numbers: gold with an orange glow; arrival time orange */
+body.n15-o .n14-page .statement b { color: #ffd75e; text-shadow: 0 0 10px rgba(255, 150, 50, .5); }
+body.n15-o .n14-page .notice { background: rgba(255, 154, 60, .1); border-color: rgba(255, 170, 70, .5); color: #ffe6cc; }
+/* About this show: side bars cycle purple, pink, gold, orange, and the labels take the color */
+body.n15-o.n14-d .n14-page .n13-about-table tr:nth-child(4n+1) { --c: #b77cff; }
+body.n15-o.n14-d .n14-page .n13-about-table tr:nth-child(4n+2) { --c: #ff5fb8; }
+body.n15-o.n14-d .n14-page .n13-about-table tr:nth-child(4n+3) { --c: #ffc531; }
+body.n15-o.n14-d .n14-page .n13-about-table tr:nth-child(4n+4) { --c: #ff9a3c; }
+body.n15-o.n14-d .n14-page .n13-about-table th { color: var(--c); }
+/* Light demo: readable versions */
+body.n15-light.n15-o.n13-f .n14-page .detail-head h1 { color: #c77700; text-shadow: none; }
+body.n15-light.n15-o .n14-page { --ink-2: #4b3870; --ink-3: #6b5890; }
+body.n15-light.n15-o .n14-page .muted { color: #5a4580; }
+body.n15-light.n15-o.n14-d .n14-page .panel > h2.n15-h0 { color: #c2187a; text-shadow: none; }
+body.n15-light.n15-o.n14-d .n14-page .panel > h2.n15-h1 { color: #d45f00; text-shadow: none; }
+body.n15-light.n15-o.n14-d .n14-page .panel > h2.n15-h2 { color: #7b3fe4; text-shadow: none; }
+body.n15-light.n15-o .n14-page .statement b { color: #b86e00; text-shadow: none; }
+body.n15-light.n15-o .n14-page .notice { color: #5e3a00; }
+/* ===== end N15 o ===== */
+/* N15 o: busiest-day bars violet-to-pink instead of gray; the picked day gold-to-orange */
+body.n15-o .day-track i { background: linear-gradient(180deg, #ff7ac6, #8a4fd8); }
+body.n15-o .day-bar.picked .day-track i { background: linear-gradient(180deg, #ffd75e, #ff8a1f); box-shadow: 0 0 12px rgba(255, 170, 60, .6); }
+/* N15 o: stronger glow on headings (Rachel: "more glow in headers") */
+body.n15-o.n14-d .n14-page .panel > h2.n15-h0 { text-shadow: 0 0 10px rgba(255, 95, 184, .85), 0 0 26px rgba(255, 95, 184, .45); }
+body.n15-o.n14-d .n14-page .panel > h2.n15-h1 { text-shadow: 0 0 10px rgba(255, 150, 50, .85), 0 0 26px rgba(255, 140, 40, .45); }
+body.n15-o.n14-d .n14-page .panel > h2.n15-h2 { text-shadow: 0 0 10px rgba(190, 130, 255, .85), 0 0 26px rgba(170, 110, 255, .45); }
+body.n15-o.n15-c .ns-section .faq > summary h3 { text-shadow: 0 0 10px rgba(255, 205, 80, .85), 0 0 26px rgba(255, 160, 50, .45); }
+body.n15-light.n15-o.n14-d .n14-page .panel > h2, body.n15-light.n15-o.n15-c .ns-section .faq > summary h3 { text-shadow: none; }

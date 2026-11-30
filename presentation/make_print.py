@@ -96,6 +96,31 @@ def stack(ax, x, y, lines, size, step, **kw):
         ax.text(x, y - i * step, line, fontsize=size, va="top", **kw)
 
 
+def grad_bars(ax, bars, c1, c2, horizontal=False):
+    """Paint each bar with a c1 -> c2 gradient (bottom to top, or base to tip when horizontal). Rachel 2026-11-30."""
+    xl, yl = ax.get_xlim(), ax.get_ylim()
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("g", [c1, c2])
+    for b in bars:
+        x, y = b.get_xy()
+        w, hgt = b.get_width(), b.get_height()
+        g = np.linspace(0, 1, 256).reshape(1, -1) if horizontal else np.linspace(0, 1, 256).reshape(-1, 1)
+        im = ax.imshow(g, extent=(x, x + w, y, y + hgt), cmap=cmap, aspect="auto", origin="lower",
+                       zorder=b.get_zorder(), interpolation="bicubic")
+        im.set_clip_path(b)
+        b.set_facecolor("none")
+    ax.set_xlim(xl)
+    ax.set_ylim(yl)
+
+
+# Gradient pairs: gold with orange, pink with purple
+def gold_pair():
+    return C["ORANGE"], C["GOLD"]
+
+
+def pink_pair():
+    return C["PURPLE"], C["TEAL"]
+
+
 def card(ax, x, y, w, h, fill=None, edge=None, lw=2.5, r=0.12):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", facecolor=fill or C["CARD"],
                                 edgecolor=edge or fill or C["CARD"], linewidth=lw, clip_on=False))
@@ -194,7 +219,12 @@ def cleaning_funnel():
     for i, (label, v, note, color) in enumerate(rows):
         y = n - i - (0.35 if i >= 6 else 0)
         w = v / top * 0.5
-        ax.barh(y, w, height=0.78, color=color, edgecolor=C["BG"], linewidth=0)
+        bar = ax.barh(y, w, height=0.78, color=color, edgecolor=C["BG"], linewidth=0)
+        ax.set_xlim(0, 1.0)
+        ax.set_ylim(0.2, n + 0.5)
+        pair = {C["PURPLE"]: (C["PURPLE"], C["TEAL"]), C["TEAL"]: (C["TEAL"], C["PURPLE"]),
+                C["GOLD"]: (C["GOLD"], C["ORANGE"]), C["ORANGE"]: (C["ORANGE"], C["GOLD"])}[color]
+        grad_bars(ax, bar, *pair, horizontal=True)
         ink = C["ON_GOLD"] if color in (C["GOLD"], C["ORANGE"]) else "#ffffff"
         small = w < 0.12
         ax.text(w + 0.012 if small else 0.012, y, f"{v:,}", va="center", fontsize=19, fontweight="black",
@@ -237,12 +267,12 @@ def comment_card():
     ax.text(0.25, y + qh - 0.18, EXAMPLE["thread"], fontsize=13.5, color=C["PURPLE"], fontweight="semibold", va="top")
     stack(ax, 0.25, y + qh - 0.58, quote, 17, 0.34, color=C["INK"])
     ax.annotate("", xy=(W / 2, y - 0.5), xytext=(W / 2, y - 0.05),
-                arrowprops=dict(arrowstyle="-|>", color=C["GOLD"], lw=3.5, mutation_scale=26))
+                arrowprops=dict(arrowstyle="-|>", color=C["TEAL"], lw=3.5, mutation_scale=26))
     y -= 0.55 + rh
     bw = (W - 0.3) / 2
     for k, (_, o) in enumerate(obs.iterrows()):
         x = k * (bw + 0.3)
-        color = C["GOLD"] if o.kind == "attempt" else C["TEAL"]
+        color = C["TEAL"]  # both reports one color (Rachel 2026-11-30): pink, paired with the purple quote
         card(ax, x, y, bw, rh, C["CARD"], color, 3)
         ax.text(x + 0.25, y + rh - 0.18, f"REPORT {k + 1}: {o.kind.replace('_', ' ').upper()}", fontsize=15,
                 fontweight="black", color=C["GOLD_INK"] if color == C["GOLD"] else color, va="top")
@@ -350,7 +380,9 @@ def inputs_tested():
     fig = plt.figure(figsize=(10.5, 8.4))
     ax = fig.add_axes([0.36, 0.09, 0.47, 0.7])
     ys = np.arange(len(r))
-    ax.barh(ys, r.worse_by, color=[C["TEAL"] if g in CUT else C["GOLD"] for g in r.group], height=.7)
+    bars = ax.barh(ys, r.worse_by, color=[C["TEAL"] if g in CUT else C["GOLD"] for g in r.group], height=.7)
+    ax.set_xlim(r.worse_by.min() - 0.075, r.worse_by.max() + 0.075)
+    ax.set_ylim(-0.6, len(r) - 0.4)
     ax.set_yticks(ys, [f"{GROUP_NAMES.get(g, g)} ({n})" for g, n in zip(r.group, r.inputs)], fontsize=15.5)
     ax.axvline(0, color=C["INK"], linewidth=1.2)
     lo, hi = r.worse_by.min(), r.worse_by.max()
@@ -386,12 +418,14 @@ LOOKUP_LINE, LOOKUP_TIX = 5.92, 5.16
 
 def model_progress():
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 6.2))
-    fig.subplots_adjust(left=.06, right=.99, top=.66, bottom=.14, wspace=.2)
+    fig.subplots_adjust(left=.06, right=.99, top=.6, bottom=.14, wspace=.2)
     xs = np.arange(len(STEPS))
     for ax, k, ref, head, fmt in ((a, 1, LOOKUP_LINE, "Line: avg miss (people)", "{:.2f}"),
                                   (b, 2, LOOKUP_TIX, "Tickets: miss on stated counts", "{:.1f}")):
         vals = [s[k] for s in STEPS]
-        ax.bar(xs, vals, color=[C["GRID"]] + [C["GOLD"]] * 3, width=.68)
+        bars = ax.bar(xs, vals, color=[C["GRID"]] + [C["GOLD"]] * 3, width=.68)
+        ax.set_ylim(0, max(max(vals), ref) * 1.22)
+        ax.set_xlim(-0.6, len(STEPS) - 0.4)
         ax.axhline(ref, color=C["TEAL"], linewidth=3, linestyle="--")
         ax.text(0, 1.02, f"dashed = lookup table, {fmt.format(ref)}", transform=ax.transAxes, color=C["TEAL"],
                 fontsize=14, va="bottom", fontweight="bold")
@@ -402,9 +436,9 @@ def model_progress():
         ax.set_title(head, loc="left", fontsize=16, fontweight="bold", color=C["INK"], pad=30)
         ax.grid(axis="x", visible=False)
     fig.text(0, 1.0, "EVERY CHANGE TESTED", fontsize=26, fontweight="black", color=C["INK"], va="top")
-    fig.text(0, 0.915, "Each version scored on the identical test reports. The line model beat the lookup table at\n"
-             "every step; sold-out clues cut ticket error 11% (better in 7 of 8 months).", fontsize=15.5, color=C["SUB"],
-             va="top", linespacing=1.3)
+    fig.text(0, 0.915, "Same test reports for every version. Line: the model beat the lookup table at every step, so\n"
+             "the site uses the MODEL for the line. Tickets: the lookup table stayed closer, so the site\n"
+             "uses the LOOKUP TABLE for the ticket count.", fontsize=15.5, color=C["SUB"], va="top", linespacing=1.3)
     save(fig, "10_model_improvements.png")
 
 
@@ -428,8 +462,12 @@ def ticket_tests():
               (b, (dev[4], fin[4]), (dev[3], fin[3]), "MODEL WINS", "Estimate at least N when someone\ngot ticket #N (higher is better)",
                "{:.0f}%"))
     for ax, lookup, model, head, sub, fmt in panels:
-        ax.bar(xs - 0.2, model, width=0.38, color=C["GOLD"], label="Model")
-        ax.bar(xs + 0.2, lookup, width=0.38, color=C["TEAL"], label="Lookup table")
+        mb = ax.bar(xs - 0.2, model, width=0.38, color=C["GOLD"], label="Model")
+        lb = ax.bar(xs + 0.2, lookup, width=0.38, color=C["TEAL"], label="Lookup table")
+        ax.set_ylim(0, max(max(lookup), max(model)) * 1.2)
+        ax.set_xlim(-0.6, 1.6)
+        grad_bars(ax, mb, *gold_pair())
+        grad_bars(ax, lb, *pink_pair())
         for x, v in zip(xs - 0.2, model):
             ax.text(x, v, fmt.format(v), ha="center", va="bottom", fontsize=17, fontweight="black", color=C["INK"])
         for x, v in zip(xs + 0.2, lookup):
@@ -444,46 +482,46 @@ def ticket_tests():
     fig.legend(handles=[Patch(color=C["GOLD"], label="Model"), Patch(color=C["TEAL"], label="Lookup table")],
                loc="upper center", ncols=2, fontsize=15, bbox_to_anchor=(0.5, 0.03))
     fig.text(0, 1.0, "TWO TICKET TESTS, TWO WINNERS", fontsize=26, fontweight="black", color=C["INK"], va="top")
-    fig.text(0, 0.92, "People mostly post a count when it's small, which favors guessing low. So the site uses both:\n"
-             "the lookup table's ticket number, and the model for your chance of getting one.", fontsize=15.5,
+    fig.text(0, 0.92, "Each method won one test, so the site uses each where it's better: the LOOKUP TABLE gives\n"
+             "the ticket count (left); the MODEL gives your chance of a ticket and the line (right).", fontsize=15.5,
              color=C["SUB"], va="top", linespacing=1.3)
     save(fig, "11_ticket_tests.png")
 
 
 # ---------- 12 the decisions table ----------
-DECISIONS = [
+DECISIONS = [  # (input, what it is, the number, what it means)
     ("KEPT", "GOLD_INK", [
-        ("Hours before opening", "when the count was taken", "the shape of the morning; the core input"),
-        ("Which show", "a code per show", "within noise (t = −1.0); keeps each show's own level"),
-        ("Day of the week", "Mon–Sun", "the one clear win: +0.13 worse without, 7 of 9 months"),
-        ("Recent reports (2)", "the show's line lately + few-reports flag", "+0.06 worse without, 6 of 9 months"),
-        ("Grosses (2)", "% seats sold, average ticket price", "+0.02 worse without; demand signal"),
-        ("Schedule (3)", "2-show day, shows playing, rush shows", "+0.02 worse without; competition"),
-        ("Show facts (3)", "play/musical, seats, weeks running", "within noise; part of the best set"),
-        ("NYU calendar (1)", "classes, finals or break", "within noise; part of the best set (4.61)"),
+        ("Hours before opening", "when the count was taken", "core", "the shape of the morning"),
+        ("Which show", "a code per show", "t = −1.0", "within noise; keeps each show's level"),
+        ("Day of the week", "Mon–Sun", "+0.13", "the one clear win, 7 of 9 months"),
+        ("Recent reports (2)", "the show's line lately + few-reports flag", "+0.06", "worse without, 6 of 9 months"),
+        ("Grosses (2)", "% seats sold, average ticket price", "+0.02", "worse without; demand signal"),
+        ("Schedule (3)", "2-show day, shows playing, rush shows", "+0.02", "worse without; competition"),
+        ("Show facts (3)", "play/musical, seats, weeks running", "0.00", "within noise; part of the best set"),
+        ("NYU calendar (1)", "classes, finals or break", "4.61", "best set's error, with it in"),
     ]),
     ("CUT", "TEAL", [
-        ("Subway + season (4)", "MTA riders, tourist season", "clearly worse with it: −0.08 (t = −2.3)"),
-        ("Previews / opening (2)", "stage of the run", "clearly worse with it: −0.05 (t = −3.4)"),
-        ("Holidays, events (6)", "breaks, holidays, Tonys, Broadway Week", "clearly worse with it: −0.04 (t = −2.5)"),
-        ("Star casting (6)", "stars, Wikipedia views, leaving", "−0.04 without; within noise"),
-        ("TKTS board (1)", "days on the discount board", "−0.03 without; patchy history"),
-        ("Times Square (4)", "foot traffic, hotel occupancy", "−0.02 without; within noise"),
-        ("Weather (3)", "temperature, rain, snow 7–10 am", "best case added nothing (4.73 both)"),
+        ("Subway + season (4)", "MTA riders, tourist season", "−0.08", "clearly worse with it (t = −2.3)"),
+        ("Previews / opening (2)", "stage of the run", "−0.05", "clearly worse with it (t = −3.4)"),
+        ("Holidays, events (6)", "breaks, holidays, Tonys, Broadway Week", "−0.04", "clearly worse with it (t = −2.5)"),
+        ("Star casting (6)", "stars, Wikipedia views, leaving", "−0.04", "better without; within noise"),
+        ("TKTS board (1)", "days on the discount board", "−0.03", "better without; patchy history"),
+        ("Times Square (4)", "foot traffic, hotel occupancy", "−0.02", "better without; within noise"),
+        ("Weather (3)", "temperature, rain, snow 7–10 am", "4.73", "same error with or without it"),
     ]),
     ("OTHER CHOICES", "PURPLE", [
-        ("Extra ticket inputs (4)", "2-show day, stars, TKTS", "no better than the original 4; cut"),
-        ("Tickets per person", "1.0, 1.4 or 1.8", "1.0 best; more only added error"),
-        ("Special days", "galas, opening nights", "removed: ticket error 15.3 to 11.7"),
-        ("Sold-out clues", "sold out at T + a line count", "ticket error −11%, 7 of 8 months"),
-        ("Tree settings (7 tries)", "leaves, min data, L2, rate", "all within noise; kept defaults"),
+        ("Extra ticket inputs (4)", "2-show day, stars, TKTS", "11.8", "vs 11.1 without: no better, cut"),
+        ("Tickets per person", "1.0, 1.4 or 1.8", "1.0", "best; more only added error"),
+        ("Special days", "galas, opening nights", "−23%", "ticket error 15.3 to 11.7"),
+        ("Sold-out clues", "sold out at T + a line count", "−11%", "ticket error, 7 of 8 months"),
+        ("Tree settings (7 tries)", "leaves, min data, L2, rate", "±0.02", "all within noise; kept defaults"),
     ]),
 ]
 
 
 def decisions_table():
-    cw = [2.75, 3.0, 4.75]  # column widths (in)
-    wraps = [24, 25, 42]
+    cw = [2.7, 2.95, 1.15, 3.7]  # column widths (in)
+    wraps = [23, 25, 10, 33]
     W = sum(cw)
     row_h = []
     for _, _, items in DECISIONS:
@@ -507,8 +545,11 @@ def decisions_table():
             ax.plot([0, W], [y + 0.04, y + 0.04], color=C["GRID"], linewidth=1)
             x = 0
             for j, (t, w) in enumerate(zip(it, wraps)):
-                stack(ax, x, y - 0.06, textwrap.wrap(t, w), 13.5, 0.26, color=C["INK"],
-                      fontweight="bold" if j == 0 else ("medium" if j == 2 else "normal"))
+                if j == 2:  # the number: big, bold, in the section's color
+                    ax.text(x, y - 0.03, t, fontsize=15.5, fontweight="black", color=C[color], va="top")
+                else:
+                    stack(ax, x, y - 0.06, textwrap.wrap(t, w), 13.5, 0.26, color=C["INK"],
+                          fontweight="bold" if j == 0 else ("medium" if j == 3 else "normal"))
                 x += cw[j]
             y -= h
     save(fig, "12_decisions_table.png")
