@@ -1711,3 +1711,7 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - `presentation/features.md`: every input and choice, what it is, kept/cut and the test result behind it.
 - Checked every image by eye; fixed overflowing text, a cut-off tile, a missing glyph, and two overstated notes (TKTS history, NYU sets).
 - Still to do: QR code (needs the live link); retake 01/01b after Rachel's UI edits (`make_print.py --pdf-only` rebuilds the PDF).
+
+## 2026-11-30 — Print pack round 2 (Rachel's feedback)
+- `make_print.py` rewritten: Poppins (the site's font, OFL, `presentation/fonts/`), pure white text on dark (dark purple on light), bigger type, tight crops (`bbox_inches="tight"`), line-by-line text placement (Poppins' line height overflowed boxes), no → / ≥ glyphs (Poppins lacks them). `--theme dark|light` (default both) → `presentation/print/dark|light/` + `broadway-rush-poster-visuals-dark.pdf` / `-light.pdf` (12 pages each). Old round-1 PNGs/PDF removed.
+- Changes: 00 tiles 2×2; 01 show page is now Chicago (Dec 6; Lion King has no in-person rush line, Wicked too few reports); 03 pipeline in two rows; 06 line growth dropped (the show page already shows it); 08 explains LOCKED; 09 narrower with t-marks; 11 rebuilt as one test each side wins (stated counts: lookup 5.2 vs 9.9 test, 4.1 vs 8.9 locked; "at least N": model 95% vs 70%, 92% vs 75%); 12 table bigger.

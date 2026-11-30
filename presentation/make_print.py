@@ -1,12 +1,17 @@
-"""Print pack for the physical poster (2026-11-30): one PNG per visual + one PDF with a visual per page.
+"""Print pack for the physical poster (2026-11-30, round 2 after Rachel's feedback).
 
-    .venv\\Scripts\\python presentation\\make_print.py            # charts, diagrams, cards, PDF
-    .venv\\Scripts\\python presentation\\make_print.py --pdf-only # rebuild the PDF from the PNGs (e.g. after new screenshots)
+    .venv\\Scripts\\python presentation\\make_print.py                 # both themes: PNGs + one PDF each
+    .venv\\Scripts\\python presentation\\make_print.py --theme light   # one theme only
+    .venv\\Scripts\\python presentation\\make_print.py --pdf-only      # rebuild PDFs (e.g. after new screenshots)
 
-Writes presentation/print/NN_name.png (300 dpi) and presentation/print/broadway-rush-poster-visuals.pdf (Letter pages,
-one visual each, a small label at the bottom for pasting). Site screenshots (01_app_*.png) and the QR code are made
-separately and picked up by the PDF step if present. Data "as of" Nov 25, 2026 (last Reddit refresh). Model results
-are the final ones (lean_so2 test months, final_locked locked months). Hand-typed numbers below cite process.md.
+Output: presentation/print/<theme>/NN_name.png (300 dpi) and presentation/print/broadway-rush-poster-visuals-<theme>.pdf
+(Letter pages, one visual each, with a small label). Site screenshots are shared by both themes:
+presentation/print/01_app_show_page.png and 01b_app_home.png (taken separately, headless Chrome at 2.5x).
+
+Design rules from Rachel: big text (each visual prints at about a Letter page or smaller), text pure white on dark
+(dark purple on light), little empty space, Poppins (the site's font, SIL Open Font License, presentation/fonts/).
+Data "as of" Nov 25, 2026 (last Reddit refresh). Model numbers are final (lean_so2 test months, final_locked locked
+months). Hand-typed numbers cite process.md.
 """
 
 import json
@@ -17,279 +22,322 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-from matplotlib.patches import FancyBboxPatch
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Patch  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import make_visuals as mv  # noqa: E402  (same colors and chart style as the slides and site)
-
-ROOT, PROC = mv.ROOT, mv.PROC
-OUT = Path(__file__).resolve().parent / "print"
-OUT.mkdir(parents=True, exist_ok=True)
-BG, CARD, INK, INK2, MUTED, GRID = mv.BG, mv.CARD, mv.INK, mv.INK2, mv.MUTED, mv.GRID
-GOLD, TEAL, PINK = mv.GOLD, mv.TEAL, mv.PINK
-DISPLAY, BODY = mv.DISPLAY, mv.BODY
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+PROC = ROOT / "data" / "processed"
+PRINT = HERE / "print"
+TAG, FINAL = "lean_so2", "final_locked"
 AS_OF = "Data through Nov 25, 2026"
 DPI = 300
 
+for f in (HERE / "fonts").glob("Poppins-*.ttf"):
+    font_manager.fontManager.addfont(str(f))
+FONT = "Poppins"
+
+THEMES = {
+    "dark": dict(BG="#3b2862", CARD="#4f3a7e", INK="#ffffff", SUB="#ffffff", GRID="#7d66a8", GOLD="#f5c13a",
+                 GOLD_INK="#f5c13a", TEAL="#3cc3e6", PINK="#ff5fb8", ON_GOLD="#2a1400"),
+    "light": dict(BG="#ffffff", CARD="#f3edfc", INK="#2b1a47", SUB="#2b1a47", GRID="#d6c9ec", GOLD="#f0b429",
+                  GOLD_INK="#9b6400", TEAL="#1688ad", PINK="#d62d8b", ON_GOLD="#2a1400"),
+}
+C = {}
+OUT = PRINT
+
+
+def theme(name):
+    global OUT
+    C.clear()
+    C.update(THEMES[name])
+    OUT = PRINT / name
+    OUT.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({
+        "figure.facecolor": C["BG"], "axes.facecolor": C["BG"], "savefig.facecolor": C["BG"],
+        "font.family": [FONT, "Segoe UI Symbol", "DejaVu Sans"],  # fallbacks for → and ≥, which Poppins lacks
+        "font.size": 16, "text.color": C["INK"], "axes.labelcolor": C["INK"], "xtick.color": C["INK"],
+        "ytick.color": C["INK"], "axes.edgecolor": C["GRID"], "axes.grid": True, "grid.color": C["GRID"], "grid.alpha": .55,
+        "grid.linewidth": 1, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
+        "legend.frameon": False, "legend.labelcolor": C["INK"], "xtick.labelsize": 15, "ytick.labelsize": 15,
+        "axes.labelsize": 16,
+    })
+
 
 def save(fig, name):
-    fig.savefig(OUT / name, dpi=DPI)
+    fig.savefig(OUT / name, dpi=DPI, bbox_inches="tight", pad_inches=0.18)
     plt.close(fig)
     print("wrote", OUT / name)
 
 
-def box(ax, x, y, w, h, color=CARD, edge=None, lw=0, r=0.012):
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", facecolor=color,
-                                edgecolor=edge or color, linewidth=lw, transform=ax.transAxes, clip_on=False))
+def heading(fig, head, sub=None, y=0.985, size=26):
+    fig.text(0.0, y, head.upper(), fontsize=size, fontweight="black", color=C["INK"], va="top")
+    if sub:
+        fig.text(0.0, y - 0.075 * 10 / fig.get_size_inches()[1] * 0.9, sub, fontsize=16, color=C["SUB"], va="top",
+                 linespacing=1.25)
 
 
-def blank(figsize):
-    fig = plt.figure(figsize=figsize)
+def blank(w, h):
+    fig = plt.figure(figsize=(w, h))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_axis_off()
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
+    ax.set_xlim(0, w)  # axes units = inches, so layout is easy to reason about
+    ax.set_ylim(0, h)
     return fig, ax
 
 
-# ---------- the existing charts, saved again at print resolution ----------
-def existing_charts():
-    names = {"1_line_growth.png": "06_how_lines_build.png", "2_line_error_by_month.png": "08_line_error_by_month.png",
-             "4_tickets_two_tests.png": "11_ticket_tests.png"}
-    orig_save, orig_out = mv.save, mv.OUT
+def stack(ax, x, y, lines, size, step, **kw):
+    """Draw lines one by one, `step` inches apart (Poppins' built-in line height is too tall for tight boxes)."""
+    for i, line in enumerate(lines):
+        ax.text(x, y - i * step, line, fontsize=size, va="top", **kw)
 
-    def save_as(fig, name):
-        fig.text(0.97, 0.02, AS_OF, ha="right", fontsize=9.5, color=MUTED)
-        fig.savefig(OUT / names[name], dpi=DPI)
-        plt.close(fig)
-        print("wrote", OUT / names[name])
 
-    mv.save = save_as
-    try:
-        mv.line_growth()
-        mv.line_error_by_month()
-        mv.tickets_two_tests()
-    finally:
-        mv.save, mv.OUT = orig_save, orig_out
+def card(ax, x, y, w, h, fill=None, edge=None, lw=2.5, r=0.12):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", facecolor=fill or C["CARD"],
+                                edgecolor=edge or fill or C["CARD"], linewidth=lw, clip_on=False))
+
+
+def funnel_json():
+    return json.loads((PROC / "model_funnel.json").read_text(encoding="utf-8"))
+
+
+def backtest(tag):
+    return json.loads((PROC / f"backtest_{tag}.json").read_text(encoding="utf-8"))
 
 
 # ---------- 00 big numbers ----------
 def big_numbers():
-    fin = json.loads((PROC / f"backtest_{mv.FINAL}.json").read_text(encoding="utf-8"))["pooled"]
-    funnel = json.loads((PROC / "model_funnel.json").read_text(encoding="utf-8"))
+    fin = backtest(FINAL)["pooled"]
     reports = len(pd.read_csv(PROC / "reports_v3.csv", usecols=["comment_id"]))
     spend = pd.read_csv(ROOT / "data" / "interim" / "llm_spend.csv")
-    cost_col = next(c for c in spend.columns if "usd" in c.lower() or "cost" in c.lower())
-    tiles = [
-        (f"{funnel['comments_scanned']:,}", "Reddit comments\nread by an AI", ("#ff4fb3", "#a42cf0"), "#fff"),
-        (f"{reports:,}", "rush reports pulled out\nand double-checked", ("#19d3c5", "#3a6ff0"), "#fff"),
-        (f"{fin['line_combo']['mae']:.2f} vs {fin['line_lookup']['mae']:.2f}", "people off on months the model\nnever saw (model vs baseline)",
-         ("#ffd25a", "#ff8a1f"), "#2a1400"),
-        (f"${spend[cost_col].sum():.2f}", "total AI cost\nfor the whole dataset", ("#ff6f91", "#d4145a"), "#fff"),
-    ]
-    fig, ax = blank((16, 3.4))
-    fig.patch.set_facecolor(BG)
-    w, gap = 0.2275, 0.02
-    for i, (big, small, (a, b), ink) in enumerate(tiles):
-        x = 0.02 + i * (w + gap)
-        grad = np.linspace(0, 1, 256).reshape(1, -1)
-        cmap = matplotlib.colors.LinearSegmentedColormap.from_list("g", [a, b])
-        ax.imshow(grad, extent=(x, x + w, 0.08, 0.92), aspect="auto", cmap=cmap, transform=ax.transAxes, zorder=1,
-                  clip_path=None)
-        ax.text(x + 0.018, 0.62, big, fontfamily=DISPLAY, fontsize=36 if len(big) < 10 else 27, color=ink, va="center",
-                transform=ax.transAxes, zorder=2)
-        ax.text(x + 0.018, 0.27, small, fontsize=15, color=ink, va="center", linespacing=1.25, transform=ax.transAxes, zorder=2)
+    cost = spend[next(c for c in spend.columns if "usd" in c.lower() or "cost" in c.lower())].sum()
+    tiles = [(f"{funnel_json()['comments_scanned']:,}", "Reddit comments read by an AI", "#e0409f"),
+             (f"{reports:,}", "rush reports pulled out and double-checked", "#2a8fd6"),
+             (f"{fin['line_combo']['mae']:.2f} vs {fin['line_lookup']['mae']:.2f}",
+              "people off on months the model never saw (model vs baseline)", "#f0b429"),
+             (f"${cost:.2f}", "total AI cost for the whole dataset", "#c42a6a")]
+    W, H, gap = 10.5, 4.6, 0.22
+    tw, th = (W - gap) / 2, (H - gap) / 2
+    fig, ax = blank(W, H)
+    for i, (big, small, fill) in enumerate(tiles):
+        x, y = (i % 2) * (tw + gap), H - (i // 2 + 1) * th - (i // 2) * gap
+        ink = C["ON_GOLD"] if fill == "#f0b429" else "#ffffff"
+        card(ax, x, y, tw, th, fill, r=0.14)
+        ax.text(x + 0.25, y + th - 0.28, big, fontsize=40, fontweight="black", color=ink, va="top")
+        wrapped = textwrap.wrap(small, 34)
+        stack(ax, x + 0.25, y + 0.2 + 0.3 * len(wrapped), wrapped, 17, 0.3, fontweight="medium", color=ink)
     save(fig, "00_big_numbers.png")
 
 
-# ---------- 03 pipeline ----------
+# ---------- 03 pipeline (two rows, big text) ----------
 def pipeline():
-    funnel = json.loads((PROC / "model_funnel.json").read_text(encoding="utf-8"))
+    f = funnel_json()
     audit = pd.read_csv(PROC / "label_audit.csv", usecols=["verdict"]).verdict.value_counts()
     steps = [
-        ("1", "Collect", PINK, [f"{funnel['comments_scanned']:,} comments", "r/Broadway rush threads", "+ 8 fan subreddits",
-                                "Jun 2024 – Nov 2026"]),
-        ("2", "AI reader", GOLD, ["Claude Haiku", "comment → typed reports:", "line count, spot in line,", "outcome, tickets"]),
-        ("3", "Check", GOLD, ["2nd read, whole thread", f"kept {audit.get('keep', 0):,}", f"fixed {audit.get('fix', 0):,}",
-                              f"dropped {audit.get('drop', 0):,}"]),
-        ("4", "Clean + join", TEAL, [f"{funnel['date_inside_the_shows_run']:,} dated reports", "+ grosses, schedules,",
-                                     "policies, weather, subway,", "Times Square, NYU, TKTS"]),
-        ("5", "Two models", TEAL, ["Line: LightGBM", "14 inputs", "Tickets: Bayesian", "neg. binomial (NumPyro)"]),
-        ("6", "Tested", PINK, ["month by month,", "past data only", "vs a lookup baseline", "3 months locked"]),
-        ("7", "The app", PINK, ["your chance of a ticket", "+ when to get there", "every show, 7 days", "+ live TKTS refresh"]),
+        ("Collect", C["PINK"], [f"{f['comments_scanned']:,}", "Reddit comments,", "rush threads +", "8 fan subreddits"]),
+        ("AI reader", C["GOLD"], ["Claude Haiku", "turns comments", "into reports: line,", "spot, outcome"]),
+        ("Check", C["GOLD"], ["2nd full read", f"kept {audit.get('keep', 0):,}", f"fixed {audit.get('fix', 0):,}",
+                               f"dropped {audit.get('drop', 0):,}"]),
+        ("Clean + join", C["TEAL"], [f"{f['date_inside_the_shows_run']:,} reports", "+ grosses, NYU,", "schedules, subway,",
+                                     "weather, TKTS"]),
+        ("Two models", C["TEAL"], ["Line: LightGBM", "(14 inputs)", "Tickets: Bayes", "neg. binomial"]),
+        ("Tested", C["PINK"], ["month by month", "on past data,", "vs a baseline,", "3 months locked"]),
+        ("The app", C["PINK"], ["your chance", "+ when to go,", "every show,", "next 7 days"]),
     ]
-    fig, ax = blank((20, 5.4))
-    fig.patch.set_facecolor(BG)
-    ax.text(0.015, 0.93, "HOW IT WORKS: FROM REDDIT COMMENTS TO A PREDICTION", fontfamily=DISPLAY, fontsize=21, color=INK, va="top")
-    n = len(steps)
-    gap, y0, h = 0.017, 0.07, 0.68
-    w = (0.97 - (n - 1) * gap) / n
-    for i, (num, head, color, lines) in enumerate(steps):
-        x = 0.015 + i * (w + gap)
-        box(ax, x, y0, w, h, CARD, color, 2.2)
-        ax.text(x + 0.022, y0 + h - 0.087, num, ha="center", va="center", fontfamily=DISPLAY, fontsize=14,
-                color="#2a1400" if color == GOLD else "#fff",
-                bbox=dict(boxstyle="circle,pad=0.35", facecolor=color, edgecolor="none"))
-        ax.text(x + 0.042, y0 + h - 0.087, head.upper(), va="center", fontfamily=DISPLAY, fontsize=12.5, color=color)
-        for j, line in enumerate(lines):
-            ax.text(x + 0.01, y0 + h - 0.2 - j * 0.1, line, fontsize=11.5, color=INK if j == 0 else INK2, va="top",
-                    fontweight="bold" if j == 0 else "normal")
-        if i < n - 1:
-            ax.annotate("", xy=(x + w + gap - 0.002, y0 + h / 2), xytext=(x + w + 0.002, y0 + h / 2),
-                        xycoords="axes fraction", arrowprops=dict(arrowstyle="-|>", color=GOLD, lw=2.2, mutation_scale=18))
+    W, bw, bh, gx, gy = 10.5, 2.42, 2.05, 0.27, 0.38
+    H = 0.75 + 2 * bh + gy
+    fig, ax = blank(W, H)
+    ax.text(0, H, "HOW IT WORKS", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    pos = [(i * (bw + gx), H - 0.75 - bh) for i in range(4)] + [(i * (bw + gx) + (bw + gx) / 2, 0) for i in range(3)]
+    for i, ((head, color, lines), (x, y)) in enumerate(zip(steps, pos)):
+        card(ax, x, y, bw, bh, C["CARD"], color, 3)
+        ax.text(x + 0.17, y + bh - 0.17, f"{i + 1}", fontsize=19, fontweight="black", color=color, va="top")
+        ax.text(x + 0.52, y + bh - 0.2, head.upper(), fontsize=16, fontweight="black", color=color, va="top")
+        ax.text(x + 0.17, y + bh - 0.68, lines[0], fontsize=15, color=C["INK"], va="top", fontweight="bold")
+        stack(ax, x + 0.17, y + bh - 1.0, lines[1:], 14.5, 0.29, color=C["INK"])
+    arrow = dict(arrowstyle="-|>", color=C["GOLD"], lw=3, mutation_scale=22)
+    for i in range(3):
+        x, y = pos[i]
+        ax.annotate("", xy=(x + bw + gx - 0.02, y + bh / 2), xytext=(x + bw + 0.02, y + bh / 2), arrowprops=arrow)
+    x3, y3 = pos[3]
+    ax.annotate("", xy=(pos[4][0] + bw / 2, pos[4][1] + bh + 0.02), xytext=(x3 + bw / 2, y3 - 0.02),
+                arrowprops=dict(arrow, connectionstyle="angle,angleA=-90,angleB=180,rad=0"))
+    for i in (4, 5):
+        x, y = pos[i]
+        ax.annotate("", xy=(x + bw + gx - 0.02, y + bh / 2), xytext=(x + bw + 0.02, y + bh / 2), arrowprops=arrow)
     save(fig, "03_pipeline.png")
 
 
 # ---------- 04 cleaning funnel ----------
 def cleaning_funnel():
-    f = json.loads((PROC / "model_funnel.json").read_text(encoding="utf-8"))
-    rows = [
-        ("Observations the AI pulled out", f["all_observations"], "from " + f"{f['comments_scanned']:,} comments"),
-        ("In-person general rush", f["in_person_general_rush"], "lotteries, digital rush, special events out"),
-        ("Matched to a Broadway show", f["mapped_to_a_broadway_show"], "show names mapped to a catalog of 121 productions"),
-        ("Not low confidence", f["not_low_confidence"], "the AI's own 'unsure' reports dropped"),
-        ("Dated, from June 2024", f["stated_valid_date_from_june_2024"], "performance date known"),
-        ("Date fits the comment and the run", f["date_inside_the_shows_run"], "2 days before to 14 after; show was running"),
-    ]
-    ends = [("Line points: time + people in line", f["line_points_after_dropping_duplicates"],
-             f"before opening, duplicates dropped · {f['times_corrected_from_pm_to_am']} pm→am typos fixed"),
-            ("Ticket show-days (counts and clues)", f["cutoff_show_days"],
-             f"{f['cutoff_stated_count']} stated counts, {f['cutoff_lower_only']} 'at least', {f['cutoff_sold_out_caps']} sold-out caps")]
-    fig = plt.figure(figsize=(10, 8.2))
-    ax = fig.add_axes([0.04, 0.06, 0.92, 0.74])
+    f = funnel_json()
+    rows = [("Observations the AI pulled out", f["all_observations"], f"from {f['comments_scanned']:,} comments", C["PINK"]),
+            ("In-person general rush", f["in_person_general_rush"], "lotteries, digital rush, special events out", C["TEAL"]),
+            ("Matched to a Broadway show", f["mapped_to_a_broadway_show"], "names mapped to 121 productions", C["TEAL"]),
+            ("Not low confidence", f["not_low_confidence"], "the AI's own 'unsure' reports dropped", C["TEAL"]),
+            ("Dated, from June 2024", f["stated_valid_date_from_june_2024"], "performance date known", C["TEAL"]),
+            ("Date fits the comment and run", f["date_inside_the_shows_run"], "2 days before to 14 after", C["TEAL"]),
+            ("Line points (time + people)", f["line_points_after_dropping_duplicates"],
+             f"duplicates dropped, {f['times_corrected_from_pm_to_am']} pm/am typos fixed", C["GOLD"]),
+            ("Ticket show-days", f["cutoff_show_days"],
+             f"{f['cutoff_stated_count']} counts, {f['cutoff_lower_only']} 'at least', {f['cutoff_sold_out_caps']} sold-out", C["GOLD"])]
+    fig = plt.figure(figsize=(10.5, 7.6))
+    ax = fig.add_axes([0, 0, 1, 0.86])
     ax.set_axis_off()
     top = rows[0][1]
-    allrows = rows + ends
-    for i, (label, v, note) in enumerate(allrows):
-        y = len(allrows) - i
-        end = i >= len(rows)
-        color = GOLD if end else (PINK if i == 0 else TEAL)
-        if end and i == len(rows):
-            ax.plot([0, 1], [y + 0.55, y + 0.55], color=GRID, linewidth=1)
-        ax.barh(y, v / top, height=0.62, color=color, alpha=.95, edgecolor=BG, linewidth=2)
-        small = v / top < 0.14
-        ax.text(v / top + 0.012 if small else 0.012, y + 0.02, f"{v:,}", va="center", fontfamily=DISPLAY, fontsize=15,
-                color=INK if small else ("#2a1400" if color == GOLD else "#fff"))
-        x = (v / top + 0.13) if small else v / top + 0.015
-        ax.text(x, y + 0.13, label, va="center", fontsize=13, color=INK, fontweight="bold")
-        ax.text(x, y - 0.2, note, va="center", fontsize=10.5, color=INK2)
-    ax.set_xlim(0, 1.5)
-    ax.set_ylim(0.4, len(allrows) + 0.6)
-    mv.title(fig, "Cleaning: 155K comments to model-ready rows",
-             "Every step and what it removed. The model trains only on the gold rows at the bottom.")
-    fig.text(0.97, 0.02, AS_OF, ha="right", fontsize=9.5, color=MUTED)
+    n = len(rows)
+    for i, (label, v, note, color) in enumerate(rows):
+        y = n - i - (0.35 if i >= 6 else 0)
+        w = v / top * 0.5
+        ax.barh(y, w, height=0.78, color=color, edgecolor=C["BG"], linewidth=0)
+        ink = C["ON_GOLD"] if color == C["GOLD"] else "#ffffff"
+        small = w < 0.12
+        ax.text(w + 0.012 if small else 0.012, y, f"{v:,}", va="center", fontsize=19, fontweight="black",
+                color=C["INK"] if small else ink)
+        x = max(w, 0.12) + 0.02 + (0.06 if small else 0)
+        ax.text(x, y + 0.17, label, va="center", fontsize=16, fontweight="bold", color=C["INK"])
+        ax.text(x, y - 0.2, note, va="center", fontsize=13.5, color=C["SUB"])
+    ax.axhline(n - 5.68, xmin=0, xmax=0.98, color=C["GRID"], linewidth=1.5)
+    ax.set_xlim(0, 1.0)
+    ax.set_ylim(0.2, n + 0.5)
+    fig.text(0, 1.0, "CLEANING: COMMENTS TO MODEL ROWS", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    fig.text(0, 0.93, "Each step and what it removed. The model trains on the gold rows.", fontsize=16, color=C["SUB"],
+             va="top")
     save(fig, "04_cleaning_funnel.png")
 
 
 # ---------- 05 one comment -> data ----------
-EXAMPLE = {
-    "thread": "Broadway Rush Community Reporting Thread · Friday 8/29/25",
-    "body": "4th in line for Oh Mary! I arrived at 6:15, I heard the first person say that they arrived at 5:30. "
-            "I got two tickets together, partial view, 2nd row left balcony.",
-    "id": "nbbup88",
-}
+EXAMPLE = {"thread": "r/Broadway rush thread · Friday 8/29/25", "id": "nbbup88",
+           "body": "4th in line for Oh Mary! I arrived at 6:15, I heard the first person say that they arrived at 5:30. "
+                   "I got two tickets together, partial view, 2nd row left balcony."}
 
 
 def comment_card():
     r = pd.read_csv(PROC / "reports_v3.csv", low_memory=False)
     obs = r[r.comment_id == EXAMPLE["id"]]
-    show_cols = {"attempt": ["show", "perf_date", "arrival_time", "line_position", "outcome", "tickets", "confidence"],
-                 "line_count": ["show", "perf_date", "time", "count", "count_qual", "confidence"]}
-    fig, ax = blank((16, 7.4))
-    fig.patch.set_facecolor(BG)
-    ax.text(0.02, 0.95, "WHAT THE AI READER DOES WITH ONE COMMENT", fontfamily=DISPLAY, fontsize=21, color=INK, va="top")
-    ax.text(0.02, 0.875, "A real comment (no username), and the reports it became. The date comes from the thread title.",
-            fontsize=13, color=INK2, va="top")
-    # comment
-    box(ax, 0.02, 0.47, 0.36, 0.33, "#f7f1ff", PINK, 2.5)
-    ax.text(0.04, 0.755, "r/Broadway · " + EXAMPLE["thread"], fontsize=9.6, color="#6c5592", va="top")
-    ax.text(0.04, 0.68, "\n".join(textwrap.wrap("“" + EXAMPLE["body"] + "”", 44)), fontsize=14.5, color="#2b1a47", va="top",
-            linespacing=1.45)
-    ax.annotate("", xy=(0.43, 0.55), xytext=(0.39, 0.55), xycoords="axes fraction",
-                arrowprops=dict(arrowstyle="-|>", color=GOLD, lw=3, mutation_scale=26))
-    # records
-    x0 = 0.44
+    cols = {"attempt": ["show", "perf_date", "arrival_time", "line_position", "outcome", "tickets"],
+            "line_count": ["show", "perf_date", "time", "count", "count_qual"]}
+    W = 10.5
+    quote = textwrap.wrap("“" + EXAMPLE["body"] + "”", 66)
+    qh = 0.72 + 0.34 * len(quote)
+    rh = 0.75 + 0.33 * max(len(cols[k]) for k in cols)
+    sh = 1.75
+    H = 1.0 + qh + 0.55 + rh + 0.3 + sh
+    fig, ax = blank(W, H)
+    ax.text(0, H, "ONE COMMENT, TWO REPORTS", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    ax.text(0, H - 0.55, "A real comment (no username) and the reports the AI made from it.", fontsize=16,
+            color=C["SUB"], va="top")
+    y = H - 1.0 - qh
+    card(ax, 0, y, W, qh, C["CARD"], C["PINK"], 3)
+    ax.text(0.25, y + qh - 0.18, EXAMPLE["thread"], fontsize=13.5, color=C["PINK"], fontweight="semibold", va="top")
+    stack(ax, 0.25, y + qh - 0.58, quote, 17, 0.34, color=C["INK"])
+    ax.annotate("", xy=(W / 2, y - 0.5), xytext=(W / 2, y - 0.05),
+                arrowprops=dict(arrowstyle="-|>", color=C["GOLD"], lw=3.5, mutation_scale=26))
+    y -= 0.55 + rh
+    bw = (W - 0.3) / 2
     for k, (_, o) in enumerate(obs.iterrows()):
-        cols = show_cols.get(o.kind, ["show", "perf_date"])
-        vals = [(c, o[c]) for c in cols if pd.notna(o.get(c))]
-        h = 0.1 + 0.052 * len(vals)
-        y = 0.8 - h if k == 0 else 0.8 - h - 0.03 - prev_h
-        box(ax, x0 + k * 0.275, 0.8 - h, 0.255, h, CARD, GOLD if o.kind == "attempt" else TEAL, 2)
-        ax.text(x0 + k * 0.275 + 0.015, 0.8 - 0.045, f"report {k + 1}: {o.kind.replace('_', ' ')}", fontfamily=DISPLAY,
-                fontsize=11.5, color=GOLD if o.kind == "attempt" else TEAL, va="center")
+        x = k * (bw + 0.3)
+        color = C["GOLD"] if o.kind == "attempt" else C["TEAL"]
+        card(ax, x, y, bw, rh, C["CARD"], color, 3)
+        ax.text(x + 0.25, y + rh - 0.18, f"REPORT {k + 1}: {o.kind.replace('_', ' ').upper()}", fontsize=15,
+                fontweight="black", color=C["GOLD_INK"] if color == C["GOLD"] else color, va="top")
+        vals = [(c, o[c]) for c in cols.get(o.kind, []) if pd.notna(o.get(c))]
         for j, (c, v) in enumerate(vals):
             v = int(v) if isinstance(v, float) and v.is_integer() else v
-            ax.text(x0 + k * 0.275 + 0.015, 0.8 - 0.1 - j * 0.052, f"{c}:", fontsize=11.5, color=INK2, va="center",
-                    family="Consolas")
-            ax.text(x0 + k * 0.275 + 0.125, 0.8 - 0.1 - j * 0.052, str(v), fontsize=11.5, color=INK, va="center",
-                    family="Consolas", fontweight="bold")
-        prev_h = h
-    # validation strip
-    box(ax, 0.02, 0.03, 0.96, 0.3, CARD, GRID, 1)
-    ax.text(0.04, 0.3, "TESTED LIKE A MODEL, ON HAND-LABELED COMMENTS IT NEVER SAW", fontfamily=DISPLAY, fontsize=11.5,
-            color=INK2, va="top")
-    stats = [("94%", "report vs. no report\ncalled right"),
-             ("87%", "of real reports found\n(recall)"),
-             ("67% → 80%", "precision after one prompt fix\n(it was copying numbers\nfrom parent comments)"),
-             ("2 passes", "a second, slower read checks\nevery report with the full thread")]
+            yy = y + rh - 0.68 - j * 0.33
+            ax.text(x + 0.25, yy, c.replace("_", " "), fontsize=14.5, color=C["SUB"], va="center")
+            ax.text(x + 2.1, yy, str(v), fontsize=14.5, color=C["INK"], va="center", fontweight="bold")
+    y -= 0.3 + sh
+    card(ax, 0, y, W, sh, C["CARD"], C["GRID"], 1.5)
+    ax.text(0.25, y + sh - 0.17, "TESTED LIKE A MODEL ON HAND-LABELED COMMENTS", fontsize=13.5, fontweight="black",
+            color=C["INK"], va="top")
+    stats = [("94%", ["report vs. not,", "called right"]), ("87%", ["of real reports", "found (recall)"]),
+             ("67 to 80%", ["precision after", "one prompt fix"]), ("2 reads", ["every report", "checked twice"])]
     for i, (big, small) in enumerate(stats):
-        x = 0.04 + i * 0.24
-        ax.text(x, 0.2, big, fontfamily=DISPLAY, fontsize=22, color=GOLD, va="center")
-        ax.text(x, 0.145, small, fontsize=11, color=INK2, va="top", linespacing=1.25)
+        x = 0.25 + i * 2.6
+        ax.text(x, y + sh - 0.5, big, fontsize=24, fontweight="black", color=C["GOLD_INK"], va="top")
+        stack(ax, x, y + sh - 1.05, small, 14, 0.27, color=C["INK"])
     save(fig, "05_comment_to_data.png")
 
 
 # ---------- 07 busiest heatmap ----------
 def heatmap():
     d = json.loads((ROOT / "web" / "data" / "predictions.json").read_text(encoding="utf-8"))
-    names = {}
-    for day in d["days"].values():
-        for e in day:
-            names[e["show_id"]] = e["name"]
+    names = {e["show_id"]: e["name"] for day in d["days"].values() for e in day}
     shows = pd.read_csv(PROC / "shows.csv")
-    id_col = "show_id" if "show_id" in shows.columns else shows.columns[0]
     name_col = next(c for c in ("name", "show", "title") if c in shows.columns)
-    for sid, nm in zip(shows[id_col], shows[name_col]):
+    for sid, nm in zip(shows["show_id"] if "show_id" in shows.columns else shows.iloc[:, 0], shows[name_col]):
         names.setdefault(sid, nm)
     grid = {sid: [c["typical"] for c in cells] for sid, cells in d["charts"]["show_days"].items()}
     df = pd.DataFrame(grid, index=["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]).T
     df = df[df.notna().sum(axis=1) >= 4]
-    df = df.loc[df.mean(axis=1).sort_values(ascending=False).index][:16]
-    fig = plt.figure(figsize=(10, 8.4))
-    ax = fig.add_axes([0.32, 0.06, 0.6, 0.72])
-    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("h", ["#4a3473", "#7a3fa0", "#d9488f", "#ff9f43", "#ffd25a"])
+    df = df.loc[df.mean(axis=1).sort_values(ascending=False).index][:13]
+    fig = plt.figure(figsize=(10.5, 8.2))
+    ax = fig.add_axes([0.34, 0.0, 0.66, 0.8])
+    stops = ["#4a3473", "#7a3fa0", "#d9488f", "#ff9f43", "#ffd25a"] if C["BG"] != "#ffffff" else \
+        ["#efe8fb", "#c9b2ef", "#e070b0", "#ff9f43", "#ffcc33"]
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("h", stops)
     vals = df.to_numpy(dtype=float)
     vmax = np.nanpercentile(vals, 97)
-    ax.imshow(np.where(np.isnan(vals), np.nan, vals), cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
+    ax.imshow(vals, cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
     for (i, j), v in np.ndenumerate(vals):
-        ax.add_patch(plt.Rectangle((j - .5, i - .5), 1, 1, fill=False, edgecolor=BG, linewidth=2.5))
-        txt = "–" if np.isnan(v) else f"{v:.0f}"
-        ax.text(j, i, txt, ha="center", va="center", fontsize=11.5, fontweight="bold",
-                color=MUTED if np.isnan(v) else ("#2a1400" if v > vmax * .62 else "#fff"))
-    ax.set_xticks(range(7), df.columns)
-    ax.set_yticks(range(len(df)), [names.get(s, s) for s in df.index])
-    ax.tick_params(length=0, labelsize=12)
+        ax.add_patch(plt.Rectangle((j - .5, i - .5), 1, 1, fill=False, edgecolor=C["BG"], linewidth=3))
+        dark_text = (not np.isnan(v)) and (v > vmax * .55 or C["BG"] == "#ffffff")
+        ax.text(j, i, "–" if np.isnan(v) else f"{v:.0f}", ha="center", va="center", fontsize=17, fontweight="bold",
+                color=C["INK"] if np.isnan(v) else ("#2a1400" if dark_text else "#ffffff"))
+    ax.set_xticks(range(7), df.columns, fontsize=16, fontweight="bold")
+    ax.set_yticks(range(len(df)), [names.get(s, s) for s in df.index], fontsize=15.5)
+    ax.tick_params(length=0)
     ax.xaxis.tick_top()
     ax.grid(False)
     for s in ax.spines.values():
         s.set_visible(False)
-    mv.title(fig, "Which shows and days are busiest?",
-             "Typical people in line in the 2 hours before the box office opens.\n"
-             "Brighter = longer line · – = fewer than 3 mornings reported")
-    fig.text(0.97, 0.02, AS_OF, ha="right", fontsize=9.5, color=MUTED)
+    fig.text(0, 1.0, "WHICH SHOWS AND DAYS ARE BUSIEST?", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    fig.text(0, 0.935, "Typical people in line in the 2 hours before the box office opens.\n"
+             "Warmer color = longer line · – = fewer than 3 mornings reported", fontsize=16, color=C["SUB"], va="top")
     save(fig, "07_busiest_heatmap.png")
 
 
+# ---------- 08 line error by month ----------
+def line_error_by_month():
+    res, fin = backtest(TAG), backtest(FINAL)
+    w = pd.DataFrame([{"month": x["month"], "model": x["line_combo"]["mae"], "lookup": x["line_lookup"]["mae"]}
+                      for x in res["windows"] + fin["windows"]])
+    months = pd.period_range("2025-11", "2026-10", freq="M").astype(str)
+    w = w.set_index("month").reindex(months)
+    fig, ax = plt.subplots(figsize=(10.5, 6.6))
+    fig.subplots_adjust(left=.07, right=.99, top=.7, bottom=.1)
+    xs = np.arange(len(months))
+    top = w.max(numeric_only=True).max() * 1.2
+    for i, m in enumerate(months):
+        if m in res["locked"]:
+            ax.axvspan(i - .45, i + .45, color=C["PINK"], alpha=.22, linewidth=0)
+            ax.text(i, top * .97, "LOCKED", ha="center", va="top", color=C["PINK"], fontsize=12, fontweight="black")
+    ax.plot(xs, w.lookup, color=C["TEAL"], linewidth=3, linestyle="--", marker="s", markersize=9, label="Lookup table")
+    ax.plot(xs, w.model, color=C["GOLD"], linewidth=3.5, marker="o", markersize=10, label="Model")
+    ax.set_xticks(xs, [pd.Period(m).strftime("%b\n%y") for m in months])
+    ax.set_ylim(0, top)
+    ax.set_ylabel("Average miss (people in line)")
+    ax.legend(loc="lower left", ncols=2, fontsize=15)
+    p, q = res["pooled"], fin["pooled"]
+    fig.text(0, 0.99, "THE MODEL BEATS THE BASELINE", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    fig.text(0, 0.905, f"Each month is predicted using only earlier months. Test months: {p['line_combo']['mae']:.2f} vs "
+             f"{p['line_lookup']['mae']:.2f} people off.\n"
+             f"LOCKED = 3 months hidden from every modeling decision, then scored once at the very end\n"
+             f"(a true final exam): {q['line_combo']['mae']:.2f} vs {q['line_lookup']['mae']:.2f}, and the model won all 3.",
+             fontsize=15.5, color=C["SUB"], va="top", linespacing=1.3)
+    save(fig, "08_line_error_by_month.png")
+
+
 # ---------- 09 every input tested ----------
-GROUP_NAMES = {"weekday": "Day of the week", "recent_reports": "Recent line reports for the show",
-               "schedule": "Schedule (2-show days, shows playing)", "grosses": "Box-office grosses",
-               "nyu": "NYU calendar", "show_facts": "Show facts (type, seats, weeks running)",
-               "times_square": "Times Square foot traffic", "tkts": "TKTS discount board", "stars": "Star casting",
-               "holidays_and_events": "Holidays and events", "show_stage": "Previews / days since opening",
-               "show_identity": "Which show", "subway_and_season": "Subway riders and tourist season"}
+GROUP_NAMES = {"weekday": "Day of the week", "recent_reports": "Recent line reports", "schedule": "Schedule",
+               "grosses": "Box-office grosses", "nyu": "NYU calendar", "show_facts": "Show facts",
+               "times_square": "Times Square traffic", "tkts": "TKTS discount board", "stars": "Star casting",
+               "holidays_and_events": "Holidays and events", "show_stage": "Previews / since opening",
+               "show_identity": "Which show", "subway_and_season": "Subway + tourist season"}
 CUT = {"times_square", "tkts", "stars", "holidays_and_events", "show_stage", "subway_and_season"}
 
 
@@ -297,171 +345,209 @@ def inputs_tested():
     from broadway_rush.model.dropone import report
     r = report()
     r = r[r.group != "none"].sort_values("worse_by")
-    fig = plt.figure(figsize=(11, 7.6))
-    ax = fig.add_axes([0.36, 0.11, 0.5, 0.66])
+    fig = plt.figure(figsize=(10.5, 8.4))
+    ax = fig.add_axes([0.36, 0.09, 0.47, 0.7])
     ys = np.arange(len(r))
-    colors = [TEAL if g in CUT else GOLD for g in r.group]
-    ax.barh(ys, r.worse_by, color=colors, height=.62, edgecolor=BG, linewidth=2)
-    ax.set_yticks(ys, [f"{GROUP_NAMES.get(g, g)}  ({n})" for g, n in zip(r.group, r.inputs)])
-    ax.axvline(0, color=INK2, linewidth=1)
-    ax.set_xlim(r.worse_by.min() - 0.05, r.worse_by.max() + 0.05)
-    ax.tick_params(axis="y", length=0, labelsize=11.5)
+    ax.barh(ys, r.worse_by, color=[C["TEAL"] if g in CUT else C["GOLD"] for g in r.group], height=.7)
+    ax.set_yticks(ys, [f"{GROUP_NAMES.get(g, g)} ({n})" for g, n in zip(r.group, r.inputs)], fontsize=15.5)
+    ax.axvline(0, color=C["INK"], linewidth=1.2)
+    lo, hi = r.worse_by.min(), r.worse_by.max()
+    ax.set_xlim(lo - 0.075, hi + 0.075)
+    ax.set_xticks([-0.05, 0, 0.05, 0.1])
+    ax.tick_params(axis="y", length=0)
     ax.grid(axis="y", visible=False)
-    ax.set_xlabel("Change in line error when the group is removed (people)\n← model got better without it · it was helping →")
+    ax.set_xlabel("Change in error when removed\n(left: better without it · right: it helped)", fontsize=14)
     for y, (v, m, tt) in enumerate(zip(r.worse_by, r.months_worse, r.t)):
         clear = abs(tt) >= 2
-        ax.text(v + (0.004 if v >= 0 else -0.004), y, f"{v:+.3f}" + (" *" if clear else ""), va="center",
-                ha="left" if v >= 0 else "right", color=PINK if clear else INK, fontsize=10.5,
-                fontweight="bold" if clear else "normal")
-        ax.text(r.worse_by.max() + 0.12, y, f"{m}/9", va="center", ha="center", color=INK2, fontsize=10.5,
-                transform=ax.transData, clip_on=False)
-    ax.text(r.worse_by.max() + 0.12, len(r) - 0.2, "months\nworse", ha="center", va="bottom", color=MUTED, fontsize=9.5,
-            clip_on=False)
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=GOLD, label="Kept (14 inputs)"), Patch(color=TEAL, label="Cut (23 inputs)")],
-              loc="lower right", fontsize=10.5)
-    mv.title(fig, "37 inputs tested, 14 kept",
-             "Each group removed in turn, refit on 9 test months, scored on the identical 1,693 line counts.\n"
-             "* = clear effect, bigger than month-to-month noise (|t| ≥ 2). Only day of the week clearly helped;\n"
-             "holidays, show stage and subway/season clearly made it worse. Everything else is within noise.")
+        ax.text(v + (0.004 if v >= 0 else -0.004), y, f"{v:+.3f}" + ("*" if clear else ""), va="center",
+                ha="left" if v >= 0 else "right", color=C["PINK"] if clear else C["INK"], fontsize=14.5,
+                fontweight="black" if clear else "medium")
+        ax.text(1.04, y, f"{m}/9", va="center", ha="center", color=C["INK"], fontsize=15, transform=ax.get_yaxis_transform())
+    ax.text(1.04, len(r) - 0.35, "months\nworse", ha="center", va="bottom", color=C["INK"], fontsize=13,
+            transform=ax.get_yaxis_transform(), fontweight="semibold")
+    ax.legend(handles=[Patch(color=C["GOLD"], label="Kept (14 inputs)"), Patch(color=C["TEAL"], label="Cut (23)")],
+              loc="center right", fontsize=14, bbox_to_anchor=(1.0, 0.45))
+    fig.text(0, 1.0, "37 INPUTS TESTED, 14 KEPT", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    fig.text(0, 0.94, "Each group removed in turn, refit on 9 test months, same 1,693 line counts.\n"
+             "* = clear effect, bigger than month-to-month noise (|t| of 2 or more).", fontsize=16, color=C["SUB"], va="top",
+             linespacing=1.3)
     save(fig, "09_inputs_tested.png")
 
 
 # ---------- 10 how the model improved ----------
-# Identical test reports throughout (1,693 line counts, 41 stated ticket counts, 9 test months): process.md
-# 2026-11-18 03:30 table and 2026-11-23 sold-out entry; locked months from backtest_final_locked.json.
-STEPS = [("First model\n(16 inputs)", 4.65, 12.7), ("All 37 inputs", 4.58, 11.8), ("Lean 14 inputs", 4.52, 11.1),
-         ("+ sold-out clues\n(final)", 4.52, 9.90)]
+# Identical test reports (1,693 line counts, 41 stated ticket counts, 9 test months): process.md 2026-11-18 03:30 table
+# and the 2026-11-23 sold-out entry.
+STEPS = [("First\nmodel", 4.65, 12.7), ("All 37\ninputs", 4.58, 11.8), ("Lean 14\ninputs", 4.52, 11.1),
+         ("+ sold-out\nclues", 4.52, 9.90)]
 LOOKUP_LINE, LOOKUP_TIX = 5.92, 5.16
 
 
 def model_progress():
-    fin = json.loads((PROC / f"backtest_{mv.FINAL}.json").read_text(encoding="utf-8"))["pooled"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(14, 6.4))
-    fig.subplots_adjust(left=.06, right=.98, top=.7, bottom=.17, wspace=.22)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 6.2))
+    fig.subplots_adjust(left=.06, right=.99, top=.72, bottom=.14, wspace=.2)
     xs = np.arange(len(STEPS))
-    for ax, k, ref, head, fmt in ((a, 1, LOOKUP_LINE, "Line: average miss (people)", "{:.2f}"),
+    for ax, k, ref, head, fmt in ((a, 1, LOOKUP_LINE, "Line: avg miss (people)", "{:.2f}"),
                                   (b, 2, LOOKUP_TIX, "Tickets: miss on stated counts", "{:.1f}")):
         vals = [s[k] for s in STEPS]
-        ax.bar(xs, vals, color=[GRID, GOLD, GOLD, GOLD][:len(xs)] if k == 1 else [GRID, GOLD, GOLD, GOLD], width=.6,
-               edgecolor=BG, linewidth=2)
-        ax.axhline(ref, color=TEAL, linewidth=2, linestyle="--")
-        ax.text(len(xs) - .5, ref, f"lookup table {fmt.format(ref)}", color=TEAL, fontsize=11, va="bottom", ha="right")
+        ax.bar(xs, vals, color=[C["GRID"]] + [C["GOLD"]] * 3, width=.68)
+        ax.axhline(ref, color=C["TEAL"], linewidth=3, linestyle="--")
+        ax.text(0, 1.02, f"dashed = lookup table, {fmt.format(ref)}", transform=ax.transAxes, color=C["TEAL"],
+                fontsize=14, va="bottom", fontweight="bold")
         for x, v in zip(xs, vals):
-            ax.text(x, v, fmt.format(v), ha="center", va="bottom", fontfamily=DISPLAY, fontsize=13, color=INK)
-        ax.set_xticks(xs, [s[0] for s in STEPS], fontsize=10.5)
-        ax.set_ylim(0, max(max(vals), ref) * 1.5)
-        ax.set_title(head, loc="left", fontsize=13, color=INK2)
+            ax.text(x, v, fmt.format(v), ha="center", va="bottom", fontsize=16, fontweight="black", color=C["INK"])
+        ax.set_xticks(xs, [s[0] for s in STEPS], fontsize=13.5)
+        ax.set_ylim(0, max(max(vals), ref) * 1.22)
+        ax.set_title(head, loc="left", fontsize=16, fontweight="bold", color=C["INK"], pad=30)
         ax.grid(axis="x", visible=False)
-    a.text(0.02, 0.97, f"Locked months, scored once at the end: {fin['line_combo']['mae']:.2f} vs lookup {fin['line_lookup']['mae']:.2f}",
-           transform=a.transAxes, fontsize=11.5, color=PINK, fontweight="bold", va="top")
-    b.text(0.02, 0.97, "The lookup is still closer on stated counts (people mostly post\nsmall ones), so the site shows its number",
-           transform=b.transAxes, fontsize=10.5, color=INK2, va="top")
-    mv.title(fig, "Every change tested on the same reports",
-             "Each version scored on the identical 9 test months (1,693 line counts, 41 stated ticket counts). The line model\n"
-             "beat the lookup table at every step; sold-out clues cut ticket error 11% (better in 7 of 8 months).")
+    fig.text(0, 1.0, "EVERY CHANGE TESTED", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    fig.text(0, 0.915, "Each version scored on the identical test reports. The line model beat the lookup table at\n"
+             "every step; sold-out clues cut ticket error 11% (better in 7 of 8 months).", fontsize=15.5, color=C["SUB"],
+             va="top", linespacing=1.3)
     save(fig, "10_model_improvements.png")
 
 
-# ---------- 12 the decisions table (features list, printable) ----------
+# ---------- 11 two ticket tests: one each wins ----------
+def ticket_scores(tag):
+    pooled = backtest(tag)["pooled"]
+    t = pd.read_csv(PROC / f"backtest_{tag}_tickets.csv")
+    lo = t[t.exact.isna() & t.lower_t.notna()]
+    return (pooled["tickets_combo"]["mae"], pooled["tickets_lookup"]["mae"], pooled["tickets_combo"]["days"],
+            (lo.combo_med >= lo.lower_t).mean() * 100, (lo.lookup_med >= lo.lower_t).mean() * 100, len(lo))
+
+
+def ticket_tests():
+    dev, fin = ticket_scores(TAG), ticket_scores(FINAL)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 6.6))
+    fig.subplots_adjust(left=.02, right=.99, top=.6, bottom=.15, wspace=.12)
+    groups = ["9 test\nmonths", "3 locked\nmonths"]
+    xs = np.arange(2)
+    panels = ((a, (dev[1], fin[1]), (dev[0], fin[0]), "LOOKUP TABLE WINS", "Tickets off on stated counts\n(lower is better)",
+               "{:.1f}"),
+              (b, (dev[4], fin[4]), (dev[3], fin[3]), "MODEL WINS", "Estimate at least N when someone\ngot ticket #N (higher is better)",
+               "{:.0f}%"))
+    for ax, lookup, model, head, sub, fmt in panels:
+        ax.bar(xs - 0.2, model, width=0.38, color=C["GOLD"], label="Model")
+        ax.bar(xs + 0.2, lookup, width=0.38, color=C["TEAL"], label="Lookup table")
+        for x, v in zip(xs - 0.2, model):
+            ax.text(x, v, fmt.format(v), ha="center", va="bottom", fontsize=17, fontweight="black", color=C["INK"])
+        for x, v in zip(xs + 0.2, lookup):
+            ax.text(x, v, fmt.format(v), ha="center", va="bottom", fontsize=17, fontweight="black", color=C["INK"])
+        ax.set_xticks(xs, groups, fontsize=15)
+        ax.set_yticks([])
+        ax.grid(False)
+        ax.set_ylim(0, max(max(lookup), max(model)) * 1.2)
+        winner = C["TEAL"] if head.startswith("LOOKUP") else C["GOLD_INK"]
+        ax.text(0, 1.22, head, transform=ax.transAxes, fontsize=19, fontweight="black", color=winner, va="bottom")
+        ax.text(0, 1.03, sub, transform=ax.transAxes, fontsize=14.5, color=C["INK"], va="bottom", linespacing=1.1)
+    fig.legend(handles=[Patch(color=C["GOLD"], label="Model"), Patch(color=C["TEAL"], label="Lookup table")],
+               loc="upper center", ncols=2, fontsize=15, bbox_to_anchor=(0.5, 0.03))
+    fig.text(0, 1.0, "TWO TICKET TESTS, TWO WINNERS", fontsize=26, fontweight="black", color=C["INK"], va="top")
+    fig.text(0, 0.92, "People mostly post a count when it's small, which favors guessing low. So the site uses both:\n"
+             "the lookup table's ticket number, and the model for your chance of getting one.", fontsize=15.5,
+             color=C["SUB"], va="top", linespacing=1.3)
+    save(fig, "11_ticket_tests.png")
+
+
+# ---------- 12 the decisions table ----------
 DECISIONS = [
-    ("KEPT", GOLD, [
-        ("Hours before opening", "when the line count was taken", "the line's shape over the morning; the core input"),
-        ("Which show", "a code per show", "removing it scored a bit better but within noise (t = −1.0); kept so each show keeps its own level"),
-        ("Day of the week", "Mon–Sun", "the one clear win: +0.13 people worse without it, 7 of 9 months"),
-        ("Recent line reports (2)", "the show's typical line lately, + a 'few reports' flag", "+0.06 worse without it, 6 of 9 months"),
-        ("Grosses (2)", "% of seats sold and average ticket price last week", "+0.02 worse without; demand signal"),
-        ("Schedule (3)", "two shows today, shows playing, rush shows playing", "+0.02 worse without; competition for rushers"),
-        ("Show facts (3)", "play or musical, seats, weeks since first report", "within noise alone; helps with NYU + schedule"),
-        ("NYU calendar (1)", "classes, finals or break", "within noise alone; with show facts + schedule it gave the best set (4.61)"),
+    ("KEPT", "GOLD_INK", [
+        ("Hours before opening", "when the count was taken", "the shape of the morning; the core input"),
+        ("Which show", "a code per show", "within noise (t = −1.0); keeps each show's own level"),
+        ("Day of the week", "Mon–Sun", "the one clear win: +0.13 worse without, 7 of 9 months"),
+        ("Recent reports (2)", "the show's line lately + few-reports flag", "+0.06 worse without, 6 of 9 months"),
+        ("Grosses (2)", "% seats sold, average ticket price", "+0.02 worse without; demand signal"),
+        ("Schedule (3)", "2-show day, shows playing, rush shows", "+0.02 worse without; competition"),
+        ("Show facts (3)", "play/musical, seats, weeks running", "within noise; part of the best set"),
+        ("NYU calendar (1)", "classes, finals or break", "within noise; part of the best set (4.61)"),
     ]),
-    ("CUT", TEAL, [
-        ("Subway riders + season (4)", "MTA Midtown riders vs last year, tourist and attendance season", "model better without it: −0.08"),
-        ("Previews / days since opening (2)", "from weekly grosses", "−0.05 without; only 2 of 9 months worse"),
-        ("Holidays and events (6)", "school breaks, holidays, Thanksgiving, Christmas, Broadway Week, Tonys", "−0.04 without; 1 of 9 months worse"),
-        ("Star casting (6)", "stars in cast, their Wikipedia views, final 2 weeks, cast changes", "−0.04 without"),
-        ("TKTS board (1)", "share of last 14 days on the discount board", "−0.03 without; the board's history is patchy (archived copies, not daily)"),
-        ("Times Square traffic (4)", "pedestrian counts vs last year, hotel occupancy", "−0.02 without"),
-        ("Weather (3)", "feels-like temperature, rain, snow at 7–10 am", "best-case test with real weather added nothing (4.73 either way)"),
+    ("CUT", "TEAL", [
+        ("Subway + season (4)", "MTA riders, tourist season", "clearly worse with it: −0.08 (t = −2.3)"),
+        ("Previews / opening (2)", "stage of the run", "clearly worse with it: −0.05 (t = −3.4)"),
+        ("Holidays, events (6)", "breaks, holidays, Tonys, Broadway Week", "clearly worse with it: −0.04 (t = −2.5)"),
+        ("Star casting (6)", "stars, Wikipedia views, leaving", "−0.04 without; within noise"),
+        ("TKTS board (1)", "days on the discount board", "−0.03 without; patchy history"),
+        ("Times Square (4)", "foot traffic, hotel occupancy", "−0.02 without; within noise"),
+        ("Weather (3)", "temperature, rain, snow 7–10 am", "best case added nothing (4.73 both)"),
     ]),
-    ("OTHER CHOICES", PINK, [
-        ("4 extra ticket inputs", "two-show day, stars, star leaving, TKTS", "no better than the original 4 (11.8 vs 11.1); cut"),
-        ("Tickets per person", "1.0, 1.4 or 1.8 tickets each", "1.0 best; more only added error"),
-        ("Special days removed", "galas, opening nights, one-off events", "ticket error 15.3 → 11.7"),
-        ("Sold-out clues", "'sold out at T' + a line count within 2 h = at most that many tickets", "ticket error −11%, 7 of 8 months better"),
-        ("Tree settings", "leaves, minimum data per leaf, L2, learning rate (7 tries)", "all within noise; kept the defaults"),
+    ("OTHER CHOICES", "PINK", [
+        ("Extra ticket inputs (4)", "2-show day, stars, TKTS", "no better than the original 4; cut"),
+        ("Tickets per person", "1.0, 1.4 or 1.8", "1.0 best; more only added error"),
+        ("Special days", "galas, opening nights", "removed: ticket error 15.3 to 11.7"),
+        ("Sold-out clues", "sold out at T + a line count", "ticket error −11%, 7 of 8 months"),
+        ("Tree settings (7 tries)", "leaves, min data, L2, rate", "all within noise; kept defaults"),
     ]),
 ]
 
 
 def decisions_table():
-    def lines(item):
-        return max(len(textwrap.wrap(item[1], 40)), len(textwrap.wrap(item[2], 46)))
-    need = 0.35 + 0.5 + 0.45 + 0.3 + sum(0.36 + 0.22 + sum(0.2 + 0.16 * lines(i) for i in x[2]) for x in DECISIONS)
-    fig, ax = blank((11, need))
-    fig.patch.set_facecolor(BG)
-    H = fig.get_size_inches()[1]
-    y = 1 - 0.35 / H
-    ax.text(0.04, y, "EVERY INPUT AND CHOICE WE TESTED", fontfamily=DISPLAY, fontsize=19, color=INK, va="top")
-    y -= 0.5 / H
-    ax.text(0.04, y, "Line error with all 37 inputs: 4.68 people. Numbers = change when the input is removed (9 test months).",
-            fontsize=11, color=INK2, va="top")
-    y -= 0.45 / H
+    cw = [2.75, 3.0, 4.75]  # column widths (in)
+    wraps = [24, 25, 42]
+    W = sum(cw)
+    row_h = []
+    for _, _, items in DECISIONS:
+        for it in items:
+            n = max(len(textwrap.wrap(t, w)) for t, w in zip(it, wraps))
+            row_h.append(0.16 + 0.26 * n)
+    H = 1.0 + len(DECISIONS) * 0.62 + sum(row_h)
+    fig, ax = blank(W, H)
+    ax.text(0, H, "EVERY INPUT AND CHOICE WE TESTED", fontsize=23, fontweight="black", color=C["INK"], va="top")
+    ax.text(0, H - 0.5, "Numbers = change in line error when the input is removed (all 37: 4.68 people).", fontsize=13.5,
+            color=C["SUB"], va="top")
+    y = H - 1.0
+    k = 0
     for head, color, items in DECISIONS:
-        ax.text(0.04, y, head, fontfamily=DISPLAY, fontsize=13.5, color=color, va="top")
-        y -= 0.36 / H
-        for name, what, why in items:
-            ax.plot([0.04, 0.96], [y + 0.05 / H, y + 0.05 / H], color=GRID, linewidth=.6)
-            ax.text(0.04, y - 0.02 / H, name, fontsize=11, color=INK, fontweight="bold", va="top")
-            ax.text(0.3, y - 0.02 / H, "\n".join(textwrap.wrap(what, 40)), fontsize=9.8, color=INK2, va="top")
-            ax.text(0.62, y - 0.02 / H, "\n".join(textwrap.wrap(why, 46)), fontsize=9.8, color=INK, va="top")
-            nlines = max(len(textwrap.wrap(what, 40)), len(textwrap.wrap(why, 46)))
-            y -= (0.2 + 0.16 * nlines) / H
-        y -= 0.22 / H
+        y -= 0.12
+        ax.text(0, y, head, fontsize=17, fontweight="black", color=C[color], va="top")
+        y -= 0.5
+        for it in items:
+            h = row_h[k]
+            k += 1
+            ax.plot([0, W], [y + 0.04, y + 0.04], color=C["GRID"], linewidth=1)
+            x = 0
+            for j, (t, w) in enumerate(zip(it, wraps)):
+                stack(ax, x, y - 0.06, textwrap.wrap(t, w), 13.5, 0.26, color=C["INK"],
+                      fontweight="bold" if j == 0 else ("medium" if j == 2 else "normal"))
+                x += cw[j]
+            y -= h
     save(fig, "12_decisions_table.png")
 
 
 # ---------- PDF: one visual per Letter page ----------
-LABELS = {"00": "Big numbers (header)", "01": "The app", "02": "QR code to the live site", "03": "How it works (pipeline)",
-          "04": "Cleaning funnel", "05": "One comment → data", "06": "How rush lines build", "07": "Busiest shows and days",
+LABELS = {"00": "Big numbers", "01": "The app", "02": "QR code to the live site", "03": "How it works",
+          "04": "Cleaning funnel", "05": "One comment → data", "07": "Busiest shows and days",
           "08": "Proof: line error by month", "09": "37 inputs tested, 14 kept", "10": "Every change tested",
-          "11": "Two ticket tests", "12": "Every input and choice (table)"}
+          "11": "Two ticket tests", "12": "Every input and choice"}
 
 
-def pdf():
+def pdf(name):
     from PIL import Image, ImageDraw, ImageFont
+    files = sorted(list((PRINT / name).glob("[0-9][0-9]_*.png")) + list(PRINT.glob("01*_app_*.png")),
+                   key=lambda p: p.name.replace("_", "0", 2))
+    font = ImageFont.truetype(str(HERE / "fonts" / "Poppins-Medium.ttf"), 34)
     pages = []
-    files = sorted(p for p in OUT.glob("*.png") if p.name[:2].isdigit())
-    try:
-        font = ImageFont.truetype("segoeui.ttf", 34)
-    except OSError:
-        font = ImageFont.load_default()
     for f in files:
         im = Image.open(f).convert("RGB")
-        landscape = im.width >= im.height
-        W, H = (3300, 2550) if landscape else (2550, 3300)  # Letter at 300 dpi
+        land = im.width >= im.height
+        W, H = (3300, 2550) if land else (2550, 3300)  # Letter at 300 dpi
         page = Image.new("RGB", (W, H), "white")
-        margin, foot = 150, 110
-        scale = min((W - 2 * margin) / im.width, (H - 2 * margin - foot) / im.height, 1.0 if im.width < W else 9)
-        im2 = im.resize((int(im.width * scale), int(im.height * scale)), Image.LANCZOS)
-        page.paste(im2, ((W - im2.width) // 2, margin + (H - 2 * margin - foot - im2.height) // 2))
-        label = f"{f.stem[:2]} · {LABELS.get(f.stem[:2], f.stem)} · printed width {im2.width / 300:.1f} in"
-        ImageDraw.Draw(page).text((margin, H - margin - 40), label, fill=(120, 110, 140), font=font)
+        m, foot = 120, 90
+        s = min((W - 2 * m) / im.width, (H - 2 * m - foot) / im.height)
+        im2 = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+        page.paste(im2, ((W - im2.width) // 2, m + (H - 2 * m - foot - im2.height) // 2))
+        label = f"{f.stem[:2]} · {LABELS.get(f.stem[:2], f.stem)} · {im2.width / 300:.1f} × {im2.height / 300:.1f} in"
+        ImageDraw.Draw(page).text((m, H - m - 40), label, fill=(110, 100, 130), font=font)
         pages.append(page)
-    out = OUT / "broadway-rush-poster-visuals.pdf"
+    out = PRINT / f"broadway-rush-poster-visuals-{name}.pdf"
     pages[0].save(out, save_all=True, append_images=pages[1:], resolution=300)
     print("wrote", out, f"({len(pages)} pages)")
 
 
 if __name__ == "__main__":
-    if "--pdf-only" not in sys.argv:
-        big_numbers()
-        pipeline()
-        cleaning_funnel()
-        comment_card()
-        existing_charts()
-        heatmap()
-        inputs_tested()
-        model_progress()
-        decisions_table()
-    pdf()
+    names = [sys.argv[sys.argv.index("--theme") + 1]] if "--theme" in sys.argv else ["dark", "light"]
+    for nm in names:
+        theme(nm)
+        if "--pdf-only" not in sys.argv:
+            for fn in (big_numbers, pipeline, cleaning_funnel, comment_card, heatmap, line_error_by_month, inputs_tested,
+                       model_progress, ticket_tests, decisions_table):
+                fn()
+        pdf(nm)
