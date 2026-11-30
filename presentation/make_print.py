@@ -43,9 +43,9 @@ FONT = "Poppins"
 # "TEAL" is now violet: Rachel 2026-11-30, no blue anywhere (purple, pink, gold, orange)
 THEMES = {
     "dark": dict(BG="#3b2862", CARD="#4f3a7e", INK="#ffffff", SUB="#ffffff", GRID="#7d66a8", GOLD="#f5c13a",
-                 GOLD_INK="#ffc531", TEAL="#ff6fbf", PINK="#ff5fb8", PURPLE="#c08cff", ORANGE="#ff9a3c", ON_GOLD="#2a1400"),
+                 GOLD_INK="#ffc531", TEAL="#ff6fbf", PINK="#ff5fb8", PURPLE="#c08cff", ORANGE="#ff9a3c", PALE_GOLD="#8a6a3a", ON_GOLD="#2a1400"),
     "light": dict(BG="#ffffff", CARD="#f3edfc", INK="#2b1a47", SUB="#2b1a47", GRID="#d6c9ec", GOLD="#f0b429",
-                  GOLD_INK="#f07c1a", TEAL="#e0409f", PINK="#d62d8b", PURPLE="#7b3fe4", ORANGE="#f07c1a", ON_GOLD="#2a1400"),
+                  GOLD_INK="#f07c1a", TEAL="#e0409f", PINK="#d62d8b", PURPLE="#7b3fe4", ORANGE="#f07c1a", PALE_GOLD="#fbe3a6", ON_GOLD="#2a1400"),
 }
 C = {}
 OUT = PRINT
@@ -141,20 +141,22 @@ def big_numbers():
     spend = pd.read_csv(ROOT / "data" / "interim" / "llm_spend.csv")
     cost = spend[next(c for c in spend.columns if "usd" in c.lower() or "cost" in c.lower())].sum()
     tiles = [(f"{funnel_json()['comments_scanned']:,}", "Reddit comments read by an AI", "#e0409f"),
-             (f"{reports:,}", "rush reports pulled out and double-checked", "#ff7a2f"),
+             (f"{reports:,}", "rush reports pulled out and double-checked", "#7b3fe4"),
              (f"{fin['line_combo']['mae']:.2f} vs {fin['line_lookup']['mae']:.2f}",
               "people off on months the model never saw (model vs baseline)", "#f0b429"),
-             (f"${cost:.2f}", "total AI cost for the whole dataset", "#c42a6a")]
-    W, H, gap = 10.5, 4.6, 0.22
-    tw, th = (W - gap) / 2, (H - gap) / 2
+             (f"${cost:.2f}", "total AI cost for the whole dataset", "#f07c1a")]
+    # Four full-width rows, big number left and its label right beside it (Rachel: less white space). This shape
+    # fills a landscape Letter page instead of floating in it.
+    W, th, gap = 10.5, 1.72, 0.16
+    H = 4 * th + 3 * gap
     fig, ax = blank(W, H)
     for i, (big, small, fill) in enumerate(tiles):
-        x, y = (i % 2) * (tw + gap), H - (i // 2 + 1) * th - (i // 2) * gap
+        y = H - (i + 1) * th - i * gap
         ink = C["ON_GOLD"] if fill == "#f0b429" else "#ffffff"
-        card(ax, x, y, tw, th, fill, r=0.14)
-        ax.text(x + 0.25, y + th - 0.28, big, fontsize=40, fontweight="black", color=ink, va="top")
-        wrapped = textwrap.wrap(small, 34)
-        stack(ax, x + 0.25, y + 0.2 + 0.3 * len(wrapped), wrapped, 17, 0.3, fontweight="medium", color=ink)
+        card(ax, 0, y, W, th, fill, r=0.14)
+        ax.text(0.3, y + th / 2, big, fontsize=52, fontweight="black", color=ink, va="center")
+        wrapped = textwrap.wrap(small, 30)
+        stack(ax, 5.35, y + th / 2 + 0.2 * len(wrapped) - 0.03, wrapped, 21, 0.4, fontweight="semibold", color=ink)
     save(fig, "00_big_numbers.png")
 
 
@@ -222,10 +224,15 @@ def cleaning_funnel():
         bar = ax.barh(y, w, height=0.78, color=color, edgecolor=C["BG"], linewidth=0)
         ax.set_xlim(0, 1.0)
         ax.set_ylim(0.2, n + 0.5)
-        pair = {C["PURPLE"]: (C["PURPLE"], C["TEAL"]), C["TEAL"]: (C["TEAL"], C["PURPLE"]),
-                C["GOLD"]: (C["GOLD"], C["ORANGE"]), C["ORANGE"]: (C["ORANGE"], C["GOLD"])}[color]
-        grad_bars(ax, bar, *pair, horizontal=True)
-        ink = C["ON_GOLD"] if color in (C["GOLD"], C["ORANGE"]) else "#ffffff"
+        # One sweep down the funnel (Rachel 2026-11-30): purple -> pink -> orange -> gold, every bar left to right,
+        # each picking up where the bar above left off
+        # Pairs only (Rachel 2026-11-30): cleaning steps purple -> pink, the model rows orange -> gold.
+        # Every bar runs the same way, left to right; never pink into orange.
+        if i < 6:
+            grad_bars(ax, bar, "#7b3fe4", "#ff4fae", horizontal=True)
+        else:
+            grad_bars(ax, bar, "#ff8a1f", "#ffcf3a", horizontal=True)
+        ink = C["ON_GOLD"] if i >= 6 else "#ffffff"
         small = w < 0.12
         ax.text(w + 0.012 if small else 0.012, y, f"{v:,}", va="center", fontsize=19, fontweight="black",
                 color=C["INK"] if small else ink)
@@ -309,6 +316,7 @@ def heatmap():
     df = df.loc[df.mean(axis=1).sort_values(ascending=False).index][:13]
     fig = plt.figure(figsize=(10.5, 8.2))
     ax = fig.add_axes([0.34, 0.0, 0.66, 0.8])
+    # Full lavender -> pink -> orange -> gold scale (Rachel 2026-11-30: keep the heatmap colorful; pairs rule not applied here)
     stops = ["#4a3473", "#7a3fa0", "#d9488f", "#ff9f43", "#ffd25a"] if C["BG"] != "#ffffff" else \
         ["#efe8fb", "#c9b2ef", "#e070b0", "#ff9f43", "#ffcc33"]
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("h", stops)
@@ -380,7 +388,7 @@ def inputs_tested():
     fig = plt.figure(figsize=(10.5, 8.4))
     ax = fig.add_axes([0.36, 0.09, 0.47, 0.7])
     ys = np.arange(len(r))
-    bars = ax.barh(ys, r.worse_by, color=[C["TEAL"] if g in CUT else C["GOLD"] for g in r.group], height=.7)
+    bars = ax.barh(ys, r.worse_by, color=[C["ORANGE"] if g in CUT else C["GOLD"] for g in r.group], height=.7)  # one pair: gold + orange
     ax.set_xlim(r.worse_by.min() - 0.075, r.worse_by.max() + 0.075)
     ax.set_ylim(-0.6, len(r) - 0.4)
     ax.set_yticks(ys, [f"{GROUP_NAMES.get(g, g)} ({n})" for g, n in zip(r.group, r.inputs)], fontsize=15.5)
@@ -394,12 +402,12 @@ def inputs_tested():
     for y, (v, m, tt) in enumerate(zip(r.worse_by, r.months_worse, r.t)):
         clear = abs(tt) >= 2
         ax.text(v + (0.004 if v >= 0 else -0.004), y, f"{v:+.3f}" + ("*" if clear else ""), va="center",
-                ha="left" if v >= 0 else "right", color=C["PURPLE"] if clear else C["INK"], fontsize=14.5,
+                ha="left" if v >= 0 else "right", color=C["INK"], fontsize=14.5,
                 fontweight="black" if clear else "medium")
         ax.text(1.04, y, f"{m}/9", va="center", ha="center", color=C["INK"], fontsize=15, transform=ax.get_yaxis_transform())
     ax.text(1.04, len(r) - 0.35, "months\nworse", ha="center", va="bottom", color=C["INK"], fontsize=13,
             transform=ax.get_yaxis_transform(), fontweight="semibold")
-    ax.legend(handles=[Patch(color=C["GOLD"], label="Kept (14 inputs)"), Patch(color=C["TEAL"], label="Cut (23)")],
+    ax.legend(handles=[Patch(color=C["GOLD"], label="Kept (14 inputs)"), Patch(color=C["ORANGE"], label="Cut (23)")],
               loc="center right", fontsize=14, bbox_to_anchor=(1.0, 0.45))
     fig.text(0, 1.0, "37 INPUTS TESTED, 14 KEPT", fontsize=26, fontweight="black", color=C["INK"], va="top")
     fig.text(0, 0.94, "Each group removed in turn, refit on 9 test months, same 1,693 line counts.\n"
@@ -423,11 +431,11 @@ def model_progress():
     for ax, k, ref, head, fmt in ((a, 1, LOOKUP_LINE, "Line: avg miss (people)", "{:.2f}"),
                                   (b, 2, LOOKUP_TIX, "Tickets: miss on stated counts", "{:.1f}")):
         vals = [s[k] for s in STEPS]
-        bars = ax.bar(xs, vals, color=[C["GRID"]] + [C["GOLD"]] * 3, width=.68)
+        bars = ax.bar(xs, vals, color=[C["PALE_GOLD"]] + [C["GOLD"]] * 3, width=.68)  # one pair: gold + orange
         ax.set_ylim(0, max(max(vals), ref) * 1.22)
         ax.set_xlim(-0.6, len(STEPS) - 0.4)
-        ax.axhline(ref, color=C["TEAL"], linewidth=3, linestyle="--")
-        ax.text(0, 1.02, f"dashed = lookup table, {fmt.format(ref)}", transform=ax.transAxes, color=C["TEAL"],
+        ax.axhline(ref, color=C["ORANGE"], linewidth=3, linestyle="--")
+        ax.text(0, 1.02, f"dashed = lookup table, {fmt.format(ref)}", transform=ax.transAxes, color=C["ORANGE"],
                 fontsize=14, va="bottom", fontweight="bold")
         for x, v in zip(xs, vals):
             ax.text(x, v, fmt.format(v), ha="center", va="bottom", fontsize=16, fontweight="black", color=C["INK"])
