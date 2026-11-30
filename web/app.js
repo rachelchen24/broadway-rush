@@ -912,7 +912,7 @@ function policyPanel(e) {
   const p = e.policy || {};
   const row = (name, x, link, verb) => x ? h("div", {},
     h("h3", {}, name, x.price ? ` · ${money(x.price)}` : ""),
-    h("p", { class: "muted" }, [x.time, link && link.url && cleanUrl(x.where) ? null : x.where, x.limit].filter(Boolean).join(" · ")),
+    h("p", { class: "muted" }, [x.time, link && link.url && cleanUrl(x.where) ? null : x.where, N15.o && x.limit ? x.limit.replace(/ (\d)/g, "\u00a0$1") : x.limit].filter(Boolean).join(" · ")), // N15 o: "Limit 2" never splits
     link ? linkLine(link, verb) : null) : null;
   const rows = [row("In-person rush", p.general), row("Standing room", p.standing_room), row("Digital rush", p.digital, digitalLink(e), "Open"),
     row("Digital lottery", p.lottery, lotteryLink(e), "Enter the lottery"), row("Student", p.student),
