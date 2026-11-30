@@ -524,6 +524,21 @@ N13 looks great overall: the bigger centered title, the filters and the 3D carou
 
 *Done when:* all of the above at desktop and phone width, nothing from N13 lost apart from what's replaced here, and the site feels like a Broadway data fan's dream, not an AI template.
 
+**N15. UI feedback round 3 (my review, 2026-11-30; ✅ built 2026-11-30, switches `const N15` in `web/app.js`)**
+- *a.* **No blue anywhere** (purple, pink, gold; orange as an extra accent). Also no blue in the poster visuals.
+- *b.* Nerd stats panels **fold on their own**: opening one doesn't move the column next to it. Fixes the blank purple under short panels.
+- *c.* Gold in Nerd stats brighter, and **all gold glows** like the cleaning funnel, not too much.
+- *d.* A **light-mode demo** on localhost (`?light` in the address only; not the default until I decide).
+- *e.* "Which shows and days are busiest?" grid **all pink**, and **clicking a day keeps it in the pink info line** until clicked again.
+- *f.* Home and Nerd stats **about an inch narrower on each side**; Nerd stats not stretched so wide.
+- *g.* A **space between the show name and the theater** on cards.
+- *h.* **GO bar** from dark purple (stay home) to **glowing gold** (go), no pink/red.
+- *i.* **One color** for the line under every show card (pink).
+- *j.* **Sort by popularity** (Wikipedia page views).
+- *k.* **Click the marquee** and the lights move over one bulb.
+- *l.* **A prettier Sort / View / Filters** bar (Claude's design).
+- Checked, not changed: only 6 shows on Monday Nov 30 is right (most shows are dark Mondays; Playbill's fall schedules list 3–4).
+
 **Not adding (my decision 2026-11-11):** the deal size (typical ticket minus rush price), subway disruptions, and rush policy changes.
 
 Build N1 first: it changes text widths, and N2, N3 and N5's star label all add text to the tile.

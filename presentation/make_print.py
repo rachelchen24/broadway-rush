@@ -40,11 +40,12 @@ for f in (HERE / "fonts").glob("Poppins-*.ttf"):
     font_manager.fontManager.addfont(str(f))
 FONT = "Poppins"
 
+# "TEAL" is now violet: Rachel 2026-11-30, no blue anywhere (purple, pink, gold, orange)
 THEMES = {
     "dark": dict(BG="#3b2862", CARD="#4f3a7e", INK="#ffffff", SUB="#ffffff", GRID="#7d66a8", GOLD="#f5c13a",
-                 GOLD_INK="#f5c13a", TEAL="#3cc3e6", PINK="#ff5fb8", ON_GOLD="#2a1400"),
+                 GOLD_INK="#f5c13a", TEAL="#c08cff", PINK="#ff5fb8", ON_GOLD="#2a1400"),
     "light": dict(BG="#ffffff", CARD="#f3edfc", INK="#2b1a47", SUB="#2b1a47", GRID="#d6c9ec", GOLD="#f0b429",
-                  GOLD_INK="#9b6400", TEAL="#1688ad", PINK="#d62d8b", ON_GOLD="#2a1400"),
+                  GOLD_INK="#9b6400", TEAL="#8a4fd8", PINK="#d62d8b", ON_GOLD="#2a1400"),
 }
 C = {}
 OUT = PRINT
@@ -115,7 +116,7 @@ def big_numbers():
     spend = pd.read_csv(ROOT / "data" / "interim" / "llm_spend.csv")
     cost = spend[next(c for c in spend.columns if "usd" in c.lower() or "cost" in c.lower())].sum()
     tiles = [(f"{funnel_json()['comments_scanned']:,}", "Reddit comments read by an AI", "#e0409f"),
-             (f"{reports:,}", "rush reports pulled out and double-checked", "#2a8fd6"),
+             (f"{reports:,}", "rush reports pulled out and double-checked", "#ff7a2f"),
              (f"{fin['line_combo']['mae']:.2f} vs {fin['line_lookup']['mae']:.2f}",
               "people off on months the model never saw (model vs baseline)", "#f0b429"),
              (f"${cost:.2f}", "total AI cost for the whole dataset", "#c42a6a")]
@@ -384,7 +385,7 @@ LOOKUP_LINE, LOOKUP_TIX = 5.92, 5.16
 
 def model_progress():
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.5, 6.2))
-    fig.subplots_adjust(left=.06, right=.99, top=.72, bottom=.14, wspace=.2)
+    fig.subplots_adjust(left=.06, right=.99, top=.66, bottom=.14, wspace=.2)
     xs = np.arange(len(STEPS))
     for ax, k, ref, head, fmt in ((a, 1, LOOKUP_LINE, "Line: avg miss (people)", "{:.2f}"),
                                   (b, 2, LOOKUP_TIX, "Tickets: miss on stated counts", "{:.1f}")):

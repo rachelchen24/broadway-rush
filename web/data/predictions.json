@@ -423,7 +423,8 @@
     "data": {
      "line_points": 234,
      "cutoff_days": 22
-    }
+    },
+    "wiki_views": 439
    },
    {
     "show_id": "downstate",
@@ -778,7 +779,8 @@
     "data": {
      "line_points": 14,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 288
    },
    {
     "show_id": "galileo",
@@ -1096,7 +1098,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "inter-alia",
@@ -1417,7 +1420,8 @@
     "data": {
      "line_points": 16,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "chicago",
@@ -1765,7 +1769,8 @@
     "data": {
      "line_points": 81,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 1123
    },
    {
     "show_id": "six",
@@ -1840,7 +1845,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1304
    }
   ],
   "2026-12-01": [
@@ -2183,7 +2189,8 @@
     "data": {
      "line_points": 125,
      "cutoff_days": 13
-    }
+    },
+    "wiki_views": 438
    },
    {
     "show_id": "wanted",
@@ -2519,7 +2526,8 @@
     "data": {
      "line_points": 4,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 213
    },
    {
     "show_id": "stranger-things-the-first-shadow",
@@ -2845,7 +2853,8 @@
     "data": {
      "line_points": 117,
      "cutoff_days": 20
-    }
+    },
+    "wiki_views": 599
    },
    {
     "show_id": "galileo",
@@ -3164,7 +3173,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "downstate",
@@ -3519,7 +3529,8 @@
     "data": {
      "line_points": 14,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 288
    },
    {
     "show_id": "860",
@@ -3885,7 +3896,8 @@
     "data": {
      "line_points": 22,
      "cutoff_days": 1
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "lost-boys",
@@ -4226,7 +4238,8 @@
     "data": {
      "line_points": 163,
      "cutoff_days": 12
-    }
+    },
+    "wiki_views": 829
    },
    {
     "show_id": "buena-vista-social-club",
@@ -4574,7 +4587,8 @@
     "data": {
      "line_points": 213,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 421
    },
    {
     "show_id": "maybe-happy-ending",
@@ -4940,7 +4954,8 @@
     "data": {
      "line_points": 373,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 947
    },
    {
     "show_id": "chicago",
@@ -5288,7 +5303,8 @@
     "data": {
      "line_points": 81,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 1123
    },
    {
     "show_id": "oh-mary",
@@ -5636,7 +5652,8 @@
     "data": {
      "line_points": 635,
      "cutoff_days": 89
-    }
+    },
+    "wiki_views": 1485
    },
    {
     "show_id": "just-in-time",
@@ -5982,7 +5999,8 @@
     "data": {
      "line_points": 385,
      "cutoff_days": 41
-    }
+    },
+    "wiki_views": 475
    },
    {
     "show_id": "outsiders",
@@ -6349,7 +6367,8 @@
     "data": {
      "line_points": 510,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 520
    },
    {
     "show_id": "rocky-horror-show",
@@ -6698,7 +6717,8 @@
     "data": {
      "line_points": 185,
      "cutoff_days": 19
-    }
+    },
+    "wiki_views": 2112
    },
    {
     "show_id": "operation-mincemeat",
@@ -7039,7 +7059,8 @@
     "data": {
      "line_points": 378,
      "cutoff_days": 53
-    }
+    },
+    "wiki_views": 966
    },
    {
     "show_id": "and-juliet",
@@ -7130,7 +7151,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 860
    },
    {
     "show_id": "hadestown",
@@ -7204,7 +7226,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4910
    },
    {
     "show_id": "its-a-wonderful-life-a-live-radio-play",
@@ -7287,7 +7310,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "imaginary-invalid",
@@ -7373,7 +7397,8 @@
      "sellout_minutes": null
     },
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 206
    },
    {
     "show_id": "wicked",
@@ -7458,7 +7483,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1368
    },
    {
     "show_id": "a-few-good-men",
@@ -7528,7 +7554,8 @@
     ],
     "image": null,
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 825
    },
    {
     "show_id": "aladdin",
@@ -7594,7 +7621,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4
    },
    {
     "show_id": "blue-man-group-a-new-holiday-surprise",
@@ -7637,7 +7665,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "hamilton",
@@ -7703,7 +7732,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 3533
    },
    {
     "show_id": "harry-potter-and-the-cursed-child",
@@ -7770,7 +7800,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1737
    },
    {
     "show_id": "mj",
@@ -7829,7 +7860,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 162
    },
    {
     "show_id": "much-ado-about-nothing",
@@ -7907,7 +7939,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1250
    },
    {
     "show_id": "now-you-see-me-live",
@@ -7950,7 +7983,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "other-desert-cities",
@@ -8057,7 +8091,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1059
    },
    {
     "show_id": "paranormal-activity",
@@ -8125,7 +8160,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 346
    },
    {
     "show_id": "book-of-mormon",
@@ -8201,7 +8237,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 2148
    },
    {
     "show_id": "fantasticks",
@@ -8258,7 +8295,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 587
    },
    {
     "show_id": "lion-king",
@@ -8317,7 +8355,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 467
    }
   ],
   "2026-12-02": [
@@ -8687,7 +8726,8 @@
     "data": {
      "line_points": 234,
      "cutoff_days": 22
-    }
+    },
+    "wiki_views": 439
    },
    {
     "show_id": "stranger-things-the-first-shadow",
@@ -9013,7 +9053,8 @@
     "data": {
      "line_points": 117,
      "cutoff_days": 20
-    }
+    },
+    "wiki_views": 599
    },
    {
     "show_id": "wanted",
@@ -9350,7 +9391,8 @@
     "data": {
      "line_points": 4,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 213
    },
    {
     "show_id": "galileo",
@@ -9669,7 +9711,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "schmigadoon",
@@ -10011,7 +10054,8 @@
     "data": {
      "line_points": 125,
      "cutoff_days": 13
-    }
+    },
+    "wiki_views": 438
    },
    {
     "show_id": "860",
@@ -10377,7 +10421,8 @@
     "data": {
      "line_points": 22,
      "cutoff_days": 1
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "lost-boys",
@@ -10718,7 +10763,8 @@
     "data": {
      "line_points": 163,
      "cutoff_days": 12
-    }
+    },
+    "wiki_views": 829
    },
    {
     "show_id": "maybe-happy-ending",
@@ -11085,7 +11131,8 @@
     "data": {
      "line_points": 373,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 947
    },
    {
     "show_id": "buena-vista-social-club",
@@ -11434,7 +11481,8 @@
     "data": {
      "line_points": 213,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 421
    },
    {
     "show_id": "just-in-time",
@@ -11780,7 +11828,8 @@
     "data": {
      "line_points": 385,
      "cutoff_days": 41
-    }
+    },
+    "wiki_views": 475
    },
    {
     "show_id": "oh-mary",
@@ -12128,7 +12177,8 @@
     "data": {
      "line_points": 635,
      "cutoff_days": 89
-    }
+    },
+    "wiki_views": 1485
    },
    {
     "show_id": "outsiders",
@@ -12495,7 +12545,8 @@
     "data": {
      "line_points": 510,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 520
    },
    {
     "show_id": "rocky-horror-show",
@@ -12844,7 +12895,8 @@
     "data": {
      "line_points": 185,
      "cutoff_days": 19
-    }
+    },
+    "wiki_views": 2112
    },
    {
     "show_id": "operation-mincemeat",
@@ -13185,7 +13237,8 @@
     "data": {
      "line_points": 378,
      "cutoff_days": 53
-    }
+    },
+    "wiki_views": 966
    },
    {
     "show_id": "and-juliet",
@@ -13276,7 +13329,8 @@
     "performances": [
      "14:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 860
    },
    {
     "show_id": "hadestown",
@@ -13350,7 +13404,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4910
    },
    {
     "show_id": "its-a-wonderful-life-a-live-radio-play",
@@ -13433,7 +13488,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "six",
@@ -13508,7 +13564,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1304
    },
    {
     "show_id": "imaginary-invalid",
@@ -13594,7 +13651,8 @@
      "sellout_minutes": null
     },
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 206
    },
    {
     "show_id": "wicked",
@@ -13679,7 +13737,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1368
    },
    {
     "show_id": "a-few-good-men",
@@ -13749,7 +13808,8 @@
     ],
     "image": null,
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 825
    },
    {
     "show_id": "aladdin",
@@ -13815,7 +13875,8 @@
     "performances": [
      "13:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4
    },
    {
     "show_id": "hamilton",
@@ -13881,7 +13942,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 3533
    },
    {
     "show_id": "harry-potter-and-the-cursed-child",
@@ -13948,7 +14010,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1737
    },
    {
     "show_id": "here-there-are-blueberries",
@@ -14033,7 +14096,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "mj",
@@ -14093,7 +14157,8 @@
      "13:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 162
    },
    {
     "show_id": "much-ado-about-nothing",
@@ -14172,7 +14237,8 @@
      "14:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1250
    },
    {
     "show_id": "other-desert-cities",
@@ -14280,7 +14346,8 @@
      "13:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1059
    },
    {
     "show_id": "paranormal-activity",
@@ -14348,7 +14415,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 346
    },
    {
     "show_id": "book-of-mormon",
@@ -14424,7 +14492,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 2148
    },
    {
     "show_id": "fantasticks",
@@ -14482,7 +14551,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 587
    },
    {
     "show_id": "lion-king",
@@ -14541,7 +14611,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 467
    }
   ],
   "2026-12-03": [
@@ -14912,7 +14983,8 @@
     "data": {
      "line_points": 234,
      "cutoff_days": 22
-    }
+    },
+    "wiki_views": 439
    },
    {
     "show_id": "schmigadoon",
@@ -15253,7 +15325,8 @@
     "data": {
      "line_points": 125,
      "cutoff_days": 13
-    }
+    },
+    "wiki_views": 438
    },
    {
     "show_id": "wanted",
@@ -15589,7 +15662,8 @@
     "data": {
      "line_points": 4,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 213
    },
    {
     "show_id": "stranger-things-the-first-shadow",
@@ -15915,7 +15989,8 @@
     "data": {
      "line_points": 117,
      "cutoff_days": 20
-    }
+    },
+    "wiki_views": 599
    },
    {
     "show_id": "galileo",
@@ -16234,7 +16309,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "downstate",
@@ -16589,7 +16665,8 @@
     "data": {
      "line_points": 14,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 288
    },
    {
     "show_id": "860",
@@ -16955,7 +17032,8 @@
     "data": {
      "line_points": 22,
      "cutoff_days": 1
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "lost-boys",
@@ -17296,7 +17374,8 @@
     "data": {
      "line_points": 163,
      "cutoff_days": 12
-    }
+    },
+    "wiki_views": 829
    },
    {
     "show_id": "buena-vista-social-club",
@@ -17644,7 +17723,8 @@
     "data": {
      "line_points": 213,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 421
    },
    {
     "show_id": "maybe-happy-ending",
@@ -18010,7 +18090,8 @@
     "data": {
      "line_points": 373,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 947
    },
    {
     "show_id": "chicago",
@@ -18358,7 +18439,8 @@
     "data": {
      "line_points": 81,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 1123
    },
    {
     "show_id": "inter-alia",
@@ -18680,7 +18762,8 @@
     "data": {
      "line_points": 16,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "oh-mary",
@@ -19028,7 +19111,8 @@
     "data": {
      "line_points": 635,
      "cutoff_days": 89
-    }
+    },
+    "wiki_views": 1485
    },
    {
     "show_id": "rocky-horror-show",
@@ -19377,7 +19461,8 @@
     "data": {
      "line_points": 185,
      "cutoff_days": 19
-    }
+    },
+    "wiki_views": 2112
    },
    {
     "show_id": "just-in-time",
@@ -19724,7 +19809,8 @@
     "data": {
      "line_points": 385,
      "cutoff_days": 41
-    }
+    },
+    "wiki_views": 475
    },
    {
     "show_id": "outsiders",
@@ -20092,7 +20178,8 @@
     "data": {
      "line_points": 510,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 520
    },
    {
     "show_id": "operation-mincemeat",
@@ -20433,7 +20520,8 @@
     "data": {
      "line_points": 378,
      "cutoff_days": 53
-    }
+    },
+    "wiki_views": 966
    },
    {
     "show_id": "and-juliet",
@@ -20524,7 +20612,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 860
    },
    {
     "show_id": "hadestown",
@@ -20598,7 +20687,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4910
    },
    {
     "show_id": "its-a-wonderful-life-a-live-radio-play",
@@ -20681,7 +20771,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "six",
@@ -20756,7 +20847,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1304
    },
    {
     "show_id": "imaginary-invalid",
@@ -20842,7 +20934,8 @@
      "sellout_minutes": null
     },
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 206
    },
    {
     "show_id": "wicked",
@@ -20927,7 +21020,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1368
    },
    {
     "show_id": "a-few-good-men",
@@ -20997,7 +21091,8 @@
     ],
     "image": null,
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 825
    },
    {
     "show_id": "aladdin",
@@ -21063,7 +21158,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4
    },
    {
     "show_id": "blue-man-group-a-new-holiday-surprise",
@@ -21106,7 +21202,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "hamilton",
@@ -21172,7 +21269,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 3533
    },
    {
     "show_id": "harry-potter-and-the-cursed-child",
@@ -21239,7 +21337,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1737
    },
    {
     "show_id": "here-there-are-blueberries",
@@ -21323,7 +21422,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "mj",
@@ -21382,7 +21482,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 162
    },
    {
     "show_id": "much-ado-about-nothing",
@@ -21460,7 +21561,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1250
    },
    {
     "show_id": "now-you-see-me-live",
@@ -21503,7 +21605,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "other-desert-cities",
@@ -21610,7 +21713,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1059
    },
    {
     "show_id": "paranormal-activity",
@@ -21678,7 +21782,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 346
    },
    {
     "show_id": "book-of-mormon",
@@ -21754,7 +21859,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 2148
    },
    {
     "show_id": "fantasticks",
@@ -21811,7 +21917,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 587
    },
    {
     "show_id": "lion-king",
@@ -21870,7 +21977,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 467
    }
   ],
   "2026-12-04": [
@@ -22240,7 +22348,8 @@
     "data": {
      "line_points": 234,
      "cutoff_days": 22
-    }
+    },
+    "wiki_views": 439
    },
    {
     "show_id": "schmigadoon",
@@ -22581,7 +22690,8 @@
     "data": {
      "line_points": 125,
      "cutoff_days": 13
-    }
+    },
+    "wiki_views": 438
    },
    {
     "show_id": "wanted",
@@ -22917,7 +23027,8 @@
     "data": {
      "line_points": 4,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 213
    },
    {
     "show_id": "stranger-things-the-first-shadow",
@@ -23243,7 +23354,8 @@
     "data": {
      "line_points": 117,
      "cutoff_days": 20
-    }
+    },
+    "wiki_views": 599
    },
    {
     "show_id": "galileo",
@@ -23562,7 +23674,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "downstate",
@@ -23917,7 +24030,8 @@
     "data": {
      "line_points": 14,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 288
    },
    {
     "show_id": "860",
@@ -24283,7 +24397,8 @@
     "data": {
      "line_points": 22,
      "cutoff_days": 1
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "buena-vista-social-club",
@@ -24631,7 +24746,8 @@
     "data": {
      "line_points": 213,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 421
    },
    {
     "show_id": "lost-boys",
@@ -24972,7 +25088,8 @@
     "data": {
      "line_points": 163,
      "cutoff_days": 12
-    }
+    },
+    "wiki_views": 829
    },
    {
     "show_id": "maybe-happy-ending",
@@ -25338,7 +25455,8 @@
     "data": {
      "line_points": 373,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 947
    },
    {
     "show_id": "inter-alia",
@@ -25659,7 +25777,8 @@
     "data": {
      "line_points": 16,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "chicago",
@@ -26007,7 +26126,8 @@
     "data": {
      "line_points": 81,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 1123
    },
    {
     "show_id": "oh-mary",
@@ -26355,7 +26475,8 @@
     "data": {
      "line_points": 635,
      "cutoff_days": 89
-    }
+    },
+    "wiki_views": 1485
    },
    {
     "show_id": "outsiders",
@@ -26722,7 +26843,8 @@
     "data": {
      "line_points": 510,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 520
    },
    {
     "show_id": "just-in-time",
@@ -27068,7 +27190,8 @@
     "data": {
      "line_points": 385,
      "cutoff_days": 41
-    }
+    },
+    "wiki_views": 475
    },
    {
     "show_id": "rocky-horror-show",
@@ -27417,7 +27540,8 @@
     "data": {
      "line_points": 185,
      "cutoff_days": 19
-    }
+    },
+    "wiki_views": 2112
    },
    {
     "show_id": "operation-mincemeat",
@@ -27758,7 +27882,8 @@
     "data": {
      "line_points": 378,
      "cutoff_days": 53
-    }
+    },
+    "wiki_views": 966
    },
    {
     "show_id": "and-juliet",
@@ -27849,7 +27974,8 @@
     "performances": [
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 860
    },
    {
     "show_id": "hadestown",
@@ -27923,7 +28049,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4910
    },
    {
     "show_id": "its-a-wonderful-life-a-live-radio-play",
@@ -28006,7 +28133,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "six",
@@ -28081,7 +28209,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1304
    },
    {
     "show_id": "imaginary-invalid",
@@ -28167,7 +28296,8 @@
      "sellout_minutes": null
     },
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 206
    },
    {
     "show_id": "wicked",
@@ -28252,7 +28382,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1368
    },
    {
     "show_id": "a-few-good-men",
@@ -28322,7 +28453,8 @@
     ],
     "image": null,
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 825
    },
    {
     "show_id": "aladdin",
@@ -28388,7 +28520,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4
    },
    {
     "show_id": "blue-man-group-a-new-holiday-surprise",
@@ -28431,7 +28564,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "hamilton",
@@ -28497,7 +28631,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 3533
    },
    {
     "show_id": "harry-potter-and-the-cursed-child",
@@ -28564,7 +28699,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1737
    },
    {
     "show_id": "here-there-are-blueberries",
@@ -28648,7 +28784,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "mj",
@@ -28707,7 +28844,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 162
    },
    {
     "show_id": "much-ado-about-nothing",
@@ -28785,7 +28923,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1250
    },
    {
     "show_id": "now-you-see-me-live",
@@ -28828,7 +28967,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "other-desert-cities",
@@ -28935,7 +29075,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1059
    },
    {
     "show_id": "paranormal-activity",
@@ -29003,7 +29144,8 @@
     "performances": [
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 346
    },
    {
     "show_id": "book-of-mormon",
@@ -29079,7 +29221,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 2148
    },
    {
     "show_id": "fantasticks",
@@ -29136,7 +29279,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 587
    },
    {
     "show_id": "lion-king",
@@ -29195,7 +29339,8 @@
     "performances": [
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 467
    }
   ],
   "2026-12-05": [
@@ -29566,7 +29711,8 @@
     "data": {
      "line_points": 234,
      "cutoff_days": 22
-    }
+    },
+    "wiki_views": 439
    },
    {
     "show_id": "wanted",
@@ -29903,7 +30049,8 @@
     "data": {
      "line_points": 4,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 213
    },
    {
     "show_id": "downstate",
@@ -30259,7 +30406,8 @@
     "data": {
      "line_points": 14,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 288
    },
    {
     "show_id": "galileo",
@@ -30578,7 +30726,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "stranger-things-the-first-shadow",
@@ -30905,7 +31054,8 @@
     "data": {
      "line_points": 117,
      "cutoff_days": 20
-    }
+    },
+    "wiki_views": 599
    },
    {
     "show_id": "860",
@@ -31272,7 +31422,8 @@
     "data": {
      "line_points": 22,
      "cutoff_days": 1
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "schmigadoon",
@@ -31614,7 +31765,8 @@
     "data": {
      "line_points": 125,
      "cutoff_days": 13
-    }
+    },
+    "wiki_views": 438
    },
    {
     "show_id": "buena-vista-social-club",
@@ -31963,7 +32115,8 @@
     "data": {
      "line_points": 213,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 421
    },
    {
     "show_id": "maybe-happy-ending",
@@ -32330,7 +32483,8 @@
     "data": {
      "line_points": 373,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 947
    },
    {
     "show_id": "chicago",
@@ -32679,7 +32833,8 @@
     "data": {
      "line_points": 81,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 1123
    },
    {
     "show_id": "inter-alia",
@@ -33001,7 +33156,8 @@
     "data": {
      "line_points": 16,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "lost-boys",
@@ -33343,7 +33499,8 @@
     "data": {
      "line_points": 163,
      "cutoff_days": 12
-    }
+    },
+    "wiki_views": 829
    },
    {
     "show_id": "just-in-time",
@@ -33690,7 +33847,8 @@
     "data": {
      "line_points": 385,
      "cutoff_days": 41
-    }
+    },
+    "wiki_views": 475
    },
    {
     "show_id": "outsiders",
@@ -34058,7 +34216,8 @@
     "data": {
      "line_points": 510,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 520
    },
    {
     "show_id": "oh-mary",
@@ -34407,7 +34566,8 @@
     "data": {
      "line_points": 635,
      "cutoff_days": 89
-    }
+    },
+    "wiki_views": 1485
    },
    {
     "show_id": "rocky-horror-show",
@@ -34757,7 +34917,8 @@
     "data": {
      "line_points": 185,
      "cutoff_days": 19
-    }
+    },
+    "wiki_views": 2112
    },
    {
     "show_id": "operation-mincemeat",
@@ -35099,7 +35260,8 @@
     "data": {
      "line_points": 378,
      "cutoff_days": 53
-    }
+    },
+    "wiki_views": 966
    },
    {
     "show_id": "and-juliet",
@@ -35191,7 +35353,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 860
    },
    {
     "show_id": "hadestown",
@@ -35266,7 +35429,8 @@
      "14:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4910
    },
    {
     "show_id": "its-a-wonderful-life-a-live-radio-play",
@@ -35350,7 +35514,8 @@
      "13:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "six",
@@ -35426,7 +35591,8 @@
      "15:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1304
    },
    {
     "show_id": "imaginary-invalid",
@@ -35512,7 +35678,8 @@
      "sellout_minutes": null
     },
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 206
    },
    {
     "show_id": "wicked",
@@ -35598,7 +35765,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1368
    },
    {
     "show_id": "a-few-good-men",
@@ -35668,7 +35836,8 @@
     ],
     "image": null,
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 825
    },
    {
     "show_id": "aladdin",
@@ -35735,7 +35904,8 @@
      "14:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4
    },
    {
     "show_id": "blue-man-group-a-new-holiday-surprise",
@@ -35780,7 +35950,8 @@
      "15:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "hamilton",
@@ -35847,7 +36018,8 @@
      "13:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 3533
    },
    {
     "show_id": "harry-potter-and-the-cursed-child",
@@ -35915,7 +36087,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1737
    },
    {
     "show_id": "here-there-are-blueberries",
@@ -36000,7 +36173,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "mj",
@@ -36060,7 +36234,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 162
    },
    {
     "show_id": "much-ado-about-nothing",
@@ -36139,7 +36314,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1250
    },
    {
     "show_id": "now-you-see-me-live",
@@ -36184,7 +36360,8 @@
      "15:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "other-desert-cities",
@@ -36292,7 +36469,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1059
    },
    {
     "show_id": "paranormal-activity",
@@ -36361,7 +36539,8 @@
      "14:00",
      "20:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 346
    },
    {
     "show_id": "book-of-mormon",
@@ -36438,7 +36617,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 2148
    },
    {
     "show_id": "fantasticks",
@@ -36496,7 +36676,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 587
    },
    {
     "show_id": "lion-king",
@@ -36556,7 +36737,8 @@
      "14:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 467
    }
   ],
   "2026-12-06": [
@@ -36926,7 +37108,8 @@
     "data": {
      "line_points": 234,
      "cutoff_days": 22
-    }
+    },
+    "wiki_views": 439
    },
    {
     "show_id": "schmigadoon",
@@ -37267,7 +37450,8 @@
     "data": {
      "line_points": 125,
      "cutoff_days": 13
-    }
+    },
+    "wiki_views": 438
    },
    {
     "show_id": "stranger-things-the-first-shadow",
@@ -37594,7 +37778,8 @@
     "data": {
      "line_points": 117,
      "cutoff_days": 20
-    }
+    },
+    "wiki_views": 599
    },
    {
     "show_id": "galileo",
@@ -37913,7 +38098,8 @@
     "data": {
      "line_points": 15,
      "cutoff_days": 2
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "downstate",
@@ -38269,7 +38455,8 @@
     "data": {
      "line_points": 14,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 288
    },
    {
     "show_id": "wanted",
@@ -38605,7 +38792,8 @@
     "data": {
      "line_points": 4,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": 213
    },
    {
     "show_id": "860",
@@ -38971,7 +39159,8 @@
     "data": {
      "line_points": 22,
      "cutoff_days": 1
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "buena-vista-social-club",
@@ -39319,7 +39508,8 @@
     "data": {
      "line_points": 213,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 421
    },
    {
     "show_id": "maybe-happy-ending",
@@ -39685,7 +39875,8 @@
     "data": {
      "line_points": 373,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 947
    },
    {
     "show_id": "inter-alia",
@@ -40006,7 +40197,8 @@
     "data": {
      "line_points": 16,
      "cutoff_days": 0
-    }
+    },
+    "wiki_views": null
    },
    {
     "show_id": "outsiders",
@@ -40373,7 +40565,8 @@
     "data": {
      "line_points": 510,
      "cutoff_days": 32
-    }
+    },
+    "wiki_views": 520
    },
    {
     "show_id": "chicago",
@@ -40722,7 +40915,8 @@
     "data": {
      "line_points": 81,
      "cutoff_days": 11
-    }
+    },
+    "wiki_views": 1123
    },
    {
     "show_id": "just-in-time",
@@ -41068,7 +41262,8 @@
     "data": {
      "line_points": 385,
      "cutoff_days": 41
-    }
+    },
+    "wiki_views": 475
    },
    {
     "show_id": "lost-boys",
@@ -41410,7 +41605,8 @@
     "data": {
      "line_points": 163,
      "cutoff_days": 12
-    }
+    },
+    "wiki_views": 829
    },
    {
     "show_id": "oh-mary",
@@ -41759,7 +41955,8 @@
     "data": {
      "line_points": 635,
      "cutoff_days": 89
-    }
+    },
+    "wiki_views": 1485
    },
    {
     "show_id": "rocky-horror-show",
@@ -42109,7 +42306,8 @@
     "data": {
      "line_points": 185,
      "cutoff_days": 19
-    }
+    },
+    "wiki_views": 2112
    },
    {
     "show_id": "operation-mincemeat",
@@ -42451,7 +42649,8 @@
     "data": {
      "line_points": 378,
      "cutoff_days": 53
-    }
+    },
+    "wiki_views": 966
    },
    {
     "show_id": "and-juliet",
@@ -42543,7 +42742,8 @@
      "13:00",
      "18:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 860
    },
    {
     "show_id": "hadestown",
@@ -42618,7 +42818,8 @@
      "14:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4910
    },
    {
     "show_id": "its-a-wonderful-life-a-live-radio-play",
@@ -42702,7 +42903,8 @@
      "13:00",
      "18:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "six",
@@ -42778,7 +42980,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1304
    },
    {
     "show_id": "imaginary-invalid",
@@ -42864,7 +43067,8 @@
      "sellout_minutes": null
     },
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 206
    },
    {
     "show_id": "wicked",
@@ -42950,7 +43154,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1368
    },
    {
     "show_id": "a-few-good-men",
@@ -43020,7 +43225,8 @@
     ],
     "image": null,
     "performances": [],
-    "schedule_known": false
+    "schedule_known": false,
+    "wiki_views": 825
    },
    {
     "show_id": "aladdin",
@@ -43087,7 +43293,8 @@
      "13:00",
      "18:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 4
    },
    {
     "show_id": "blue-man-group-a-new-holiday-surprise",
@@ -43131,7 +43338,8 @@
      "11:00",
      "15:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "hamilton",
@@ -43198,7 +43406,8 @@
      "13:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 3533
    },
    {
     "show_id": "harry-potter-and-the-cursed-child",
@@ -43266,7 +43475,8 @@
      "13:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1737
    },
    {
     "show_id": "here-there-are-blueberries",
@@ -43350,7 +43560,8 @@
     "performances": [
      "15:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "mj",
@@ -43409,7 +43620,8 @@
     "performances": [
      "15:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 162
    },
    {
     "show_id": "much-ado-about-nothing",
@@ -43487,7 +43699,8 @@
     "performances": [
      "15:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1250
    },
    {
     "show_id": "now-you-see-me-live",
@@ -43531,7 +43744,8 @@
      "11:00",
      "15:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": null
    },
    {
     "show_id": "other-desert-cities",
@@ -43638,7 +43852,8 @@
     "performances": [
      "15:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 1059
    },
    {
     "show_id": "paranormal-activity",
@@ -43707,7 +43922,8 @@
      "14:00",
      "19:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 346
    },
    {
     "show_id": "book-of-mormon",
@@ -43784,7 +44000,8 @@
      "14:00",
      "19:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 2148
    },
    {
     "show_id": "fantasticks",
@@ -43841,7 +44058,8 @@
     "performances": [
      "14:00"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 587
    },
    {
     "show_id": "lion-king",
@@ -43901,7 +44119,8 @@
      "13:00",
      "18:30"
     ],
-    "schedule_known": true
+    "schedule_known": true,
+    "wiki_views": 467
    }
   ]
  },

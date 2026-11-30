@@ -1715,3 +1715,18 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 ## 2026-11-30 — Print pack round 2 (Rachel's feedback)
 - `make_print.py` rewritten: Poppins (the site's font, OFL, `presentation/fonts/`), pure white text on dark (dark purple on light), bigger type, tight crops (`bbox_inches="tight"`), line-by-line text placement (Poppins' line height overflowed boxes), no → / ≥ glyphs (Poppins lacks them). `--theme dark|light` (default both) → `presentation/print/dark|light/` + `broadway-rush-poster-visuals-dark.pdf` / `-light.pdf` (12 pages each). Old round-1 PNGs/PDF removed.
 - Changes: 00 tiles 2×2; 01 show page is now Chicago (Dec 6; Lion King has no in-person rush line, Wicked too few reports); 03 pipeline in two rows; 06 line growth dropped (the show page already shows it); 08 explains LOCKED; 09 narrower with t-marks; 11 rebuilt as one test each side wins (stated counts: lookup 5.2 vs 9.9 test, 4.1 vs 8.9 locked; "at least N": model 95% vs 70%, 92% vs 75%); 12 table bigger.
+
+## 2026-11-30 — SPEC §2.8 N15 built: Rachel's UI round 3 (pieces a–l) + print visuals without blue
+- **Undo a piece:** `const N15` in `web/app.js` (top). CSS under `body.n15-<letter>` (commented blocks at the end of `styles.css`), JS in the "N15" sections before the routing code, hooks marked `// N15 <letter>`. Cache `?v=20261130n15`.
+- **a** blue gone: lookup-table series pink (`--series-2`), KPI "Inside the 80% range" orange, View button pink→violet, the two blue filter groups orange/violet, card/panel edges orange; live "on TKTS" text gold.
+- **b** `n15Columns`: each run of side-by-side rows in a Nerd stats section becomes real columns (N14 g widths kept), so opening a panel only pushes its own column; full-width rows stay full width. Removes the stretched blank space under short panels (e.g. "Final score" next to the long "Does it beat the lookup table?").
+- **c** gold `#ffcf4a` with a soft glow on gold headings, table winners, GO chips, funnel bars, prices and big numbers.
+- **d** light-mode demo: `http://127.0.0.1:8017/?light` (tokens + deep-gold text + lavender shadows; marquee stays a dark sign). Off unless `?light`.
+- **e** busiest grid levels pink (and its key); click or Enter on a day pins it in the pink line (white outline) until clicked again.
+- **f** page width `min(92% − 192px, 1280px)` at ≥1000 px (about an inch less per side); Nerd stats follows.
+- **g** theater link on its own line under the show name on cards. **h** GO bar gradient dark purple → glowing gold. **i** every card's bottom line pink.
+- **j** Popularity sort: `site_extras.load_popularity` adds `wiki_views` (average daily Wikipedia views, last 30 saved days, through Nov 10; titles from Rachel-checked `registry/show_wiki_titles.csv`; nothing fetched). 30 of 37 shows have a page; the rest sort last. Top: Hadestown, Hamilton, Book of Mormon, Rocky Horror, Harry Potter.
+- **k** clicking the marquee moves the chase over one bulb. **l** new bar: segmented Sort and View pills (gold / pink glow), favorites pill on the right, Filters as a pill that opens label + chip rows (closed by default); separate pills on phones.
+- Monday Nov 30 with 6 shows checked: correct (Ticketmaster lists 6; Playbill's fall Mondays list 3–4).
+- Checked at 1440 and 375 px (home, Nerd stats, show page, light demo): no sideways scroll, 16 px gutters on phones. Marquee click and Popularity sort tested in headless Chrome.
+- Print pack: blue → violet (lookup) and orange (tile); "Every change tested" title overlap fixed; app screenshots retaken with N15. Nothing committed.

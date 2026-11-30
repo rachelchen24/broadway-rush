@@ -106,12 +106,39 @@ def load_images() -> dict:
     return out
 
 
+WIKI_TITLES = ROOT / "registry" / "show_wiki_titles.csv"
+WIKI_DAILY = ROOT / "data" / "raw" / "wikimedia" / "daily"
+
+
+def load_popularity(days: int = 30) -> dict:
+    """show_id -> average daily Wikipedia page views over the last `days` saved days, for the site's Popularity sort
+    (Rachel 2026-11-30). Titles from registry/show_wiki_titles.csv (Rachel-checked); views from the saved daily cache, so
+    nothing is fetched. Shows with no page get no number and sort last."""
+    if not WIKI_TITLES.exists():
+        return {}
+    from broadway_rush.scrapers.wikimedia import safe
+    titles = pd.read_csv(WIKI_TITLES, dtype=str, keep_default_na=False)
+    out = {}
+    for r in titles.itertuples():
+        if not r.wiki_title:
+            continue
+        files = sorted(WIKI_DAILY.glob(f"{safe(r.wiki_title)}_*.json"))
+        if not files:
+            continue
+        views = json.loads(files[-1].read_text(encoding="utf-8"))
+        last = [views[k] for k in sorted(views)[-days:]]
+        if last:
+            out[r.show_id] = round(sum(last) / len(last))
+    return out
+
+
 class Extras:
     def __init__(self):
         self.images = load_images()
         self.deals = load_deals()
         self.facts = load_facts()
         self.stars = load_stars()
+        self.popularity = load_popularity()
 
     def __call__(self, show_id: str) -> dict:
         f = self.facts.get(show_id)
@@ -126,6 +153,7 @@ class Extras:
             "lottery_url": get("lottery_url") or None,
             "stars": self.stars.get(show_id, []),
             "image": self.images.get(show_id),
+            "wiki_views": self.popularity.get(show_id),
         }
 
 

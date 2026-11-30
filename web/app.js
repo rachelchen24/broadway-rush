@@ -22,6 +22,15 @@ for (const [k, on] of Object.entries(N13)) if (on) document.body.classList.add(`
    N13 piece, the N13 code stays in place and N14 takes over through these switches. */
 const N14 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true };
 for (const [k, on] of Object.entries(N14)) if (on) document.body.classList.add(`n14-${k}`);
+/* N15 (Rachel's UI round 3, 2026-11-30): same idea, one switch per piece. a no blue anywhere, b Nerd stats panels fold
+   independently per column, c brighter glowing gold, d light-mode demo (only with ?light in the address), e busiest grid
+   in pink with click-to-keep, f narrower pages, g space between show name and theater, h GO bar purple to glowing gold,
+   i one color for the line under each show card, j Popularity sort (Wikipedia views), k click the marquee to move the
+   lights, l a new Sort / View / Filters bar. CSS under body.n15-<letter>; JS in the "N15" section near the end. */
+const N15 = { a: true, b: true, c: true, d: true, e: true, f: true, g: true, h: true, i: true, j: true, k: true, l: true };
+for (const [k, on] of Object.entries(N15)) if (on) document.body.classList.add(`n15-${k}`);
+if (N15.d && new URLSearchParams(location.search).has("light")) document.body.classList.add("n15-light"); // N15 d
+let n15BulbShift = 0; // N15 k: how many steps the marquee lights have been moved by clicks
 /* Refresh, connected (SPEC 6.3, built 2026-11-29). Set on: false to go back to the "Not connected yet" preview.
    The server side is web/api/refresh.js; its JS here is the "LIVE" section near the end. */
 const LIVE = { on: true, url: "api/refresh" };
@@ -96,6 +105,8 @@ const SORTS = [
   { key: "arrival", label: "Latest arrival", needsDate: true, value: (e) => (e.arrival ? minutesOf(e.arrival) : null), bigFirst: true },
   { key: "price", label: "Rush price", value: (e) => e.price, bigFirst: false },
   { key: "runtime", label: "Runtime", needsFacts: true, value: (e) => e.runtime_minutes, bigFirst: false },
+  // N15 j: most-viewed Wikipedia page first (average daily views, last 30 saved days); shows without a page go last
+  ...(N15.j ? [{ key: "popular", label: "Popularity", value: (e) => e.wiki_views ?? null, bigFirst: true }] : []),
 ];
 
 /* Box offices open at 10 AM most days and at noon on Sundays (SPEC 2.2b). A time on a day that opens at any other
@@ -690,7 +701,7 @@ function renderHome(selected) {
   if (!anyMode) filterRows.push(chipRow("Show time", [{ key: "matinee", label: "Matinee" }, { key: "evening", label: "Evening" }], state.filters.showtime));
   else state.filters.showtime.clear();
   if (N13.c && data.has_stars) filterRows.push(chipRow("Star in the cast", [{ key: "on", label: "★ Star in the cast" }], state.filters.star));
-  if (state.filtersOpen === null) state.filtersOpen = window.matchMedia("(min-width: 700px)").matches;
+  if (state.filtersOpen === null) state.filtersOpen = N15.l ? false : window.matchMedia("(min-width: 700px)").matches; // N15 l: closed until asked
   const filterSummary = h("summary", {}, "Filters");
   const filterBox = h("details", { class: "filters", open: state.filtersOpen, ontoggle: (ev) => { state.filtersOpen = ev.target.open; } },
     filterSummary, h("div", { class: "filter-body" }, filterRows));
@@ -2269,7 +2280,7 @@ if (N14.a) {
     for (let j = 0; j < ny; j++) pts.push([w - inset, inset + (j * (ht - 2 * inset)) / ny]);
     for (let i = nx; i > 0; i--) pts.push([inset + (i * (w - 2 * inset)) / nx, ht - inset]);
     for (let j = ny; j > 0; j--) pts.push([inset, inset + (j * (ht - 2 * inset)) / ny]);
-    bulbs.replaceChildren(...pts.map(([x, y], k) => h("i", { class: `n14-bulb b${k % 3}`, style: `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px` })));
+    bulbs.replaceChildren(...pts.map(([x, y], k) => h("i", { class: `n14-bulb b${(k + n15BulbShift) % 3}`, style: `left:${x.toFixed(1)}px;top:${y.toFixed(1)}px` }))); // N15 k: shift
   };
   new ResizeObserver(place).observe(sign);
   if (document.fonts) document.fonts.ready.then(place);
@@ -2303,21 +2314,32 @@ function n14HeatCell(cell, title, tip, level) {
   return cell;
 }
 function n14HeatInfo(table) {
-  const empty = "Hover or tap a day to see how busy it is.";
+  const empty = N15.e ? "Hover a day to see how busy it is, or click it to keep it here." : "Hover or tap a day to see how busy it is.";
   const info = h("p", { class: "n14-heat-info", "aria-live": "polite" }, empty);
+  let pinned = null; // N15 e: the clicked cell stays in the pink line until it's clicked again
+  const paint = (td) => {
+    table.querySelectorAll(".n14-hot").forEach((x) => x.classList.remove("n14-hot"));
+    table.querySelectorAll(".n15-pinned").forEach((x) => x.classList.remove("n15-pinned"));
+    if (!td) { info.textContent = empty; return; }
+    td.classList.add("n14-hot");
+    if (td === pinned) td.classList.add("n15-pinned");
+    info.replaceChildren(h("b", {}, td.dataset.title), ": ", td.dataset.tip);
+  };
   const show = (ev) => {
     const td = ev.target.closest("td[data-title]");
-    if (!td) return;
-    table.querySelectorAll(".n14-hot").forEach((x) => x.classList.remove("n14-hot"));
-    td.classList.add("n14-hot");
-    info.replaceChildren(h("b", {}, td.dataset.title), ": ", td.dataset.tip);
+    if (td && !pinned) paint(td);
   };
   table.addEventListener("pointerover", show);
   table.addEventListener("focusin", show);
-  table.addEventListener("pointerleave", () => {
-    info.textContent = empty;
-    table.querySelectorAll(".n14-hot").forEach((x) => x.classList.remove("n14-hot"));
-  });
+  table.addEventListener("pointerleave", () => paint(pinned));
+  if (N15.e) {
+    const toggle = (td) => { pinned = pinned === td ? null : td; paint(pinned || td); };
+    table.addEventListener("click", (ev) => { const td = ev.target.closest("td[data-title]"); if (td) toggle(td); });
+    table.addEventListener("keydown", (ev) => {
+      const td = ev.target.closest("td[data-title]");
+      if (td && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toggle(td); }
+    });
+  }
   return info;
 }
 /* ========== end N14 f ========== */
@@ -2403,6 +2425,7 @@ function n14NerdDashboard() {
     });
     items.forEach((el, i) => el.style.setProperty("--span", spans[i]));
     grid.classList.add("n14-grid");
+    if (N15.b) n15Columns(grid, items, spans); // N15 b: each column folds on its own
   }
   // 3. Things to click
   document.querySelectorAll(".ns-kpis .kpi").forEach((card) => {
@@ -2668,6 +2691,50 @@ function liveRefreshModal() {
   pin.focus();
 }
 /* ========== end LIVE ========== */
+
+/* ========== N15 b: Nerd stats panels fold on their own (SPEC 2.8 N15 b) ==========
+   N14 g laid panels on a 12-column grid, so opening one stretched its whole row and pushed the neighbor's column too.
+   Here each run of side-by-side rows becomes real columns: a panel only pushes the panels below it in its own column.
+   Rows that fill the whole width stay full width. Column widths keep N14 g's sizes. */
+function n15Columns(grid, items, spans) {
+  const rows = [];
+  let row = [], used = 0;
+  items.forEach((el, i) => {
+    row.push([el, spans[i]]);
+    used += spans[i];
+    if (used >= 12) { rows.push(row); row = []; used = 0; }
+  });
+  if (row.length) rows.push(row);
+  const blocks = [];
+  for (const r of rows) {
+    const key = r.map(([, sp]) => sp).join("-");
+    const last = blocks[blocks.length - 1];
+    if (r.length > 1 && last && last.key === key) last.rows.push(r); else blocks.push({ key, rows: [r] });
+  }
+  const out = blocks.map((b) => {
+    if (b.rows[0].length === 1) return b.rows.map((r) => r[0][0]);
+    const cols = b.rows[0].map(([, sp]) => h("div", { class: "n15-col", style: `--span:${sp}` }));
+    b.rows.forEach((r) => r.forEach(([el], j) => cols[j].append(el)));
+    return h("div", { class: "n15-band" }, cols);
+  }).flat();
+  grid.replaceChildren(...out);
+  grid.classList.add("n15-cols");
+}
+/* ========== end N15 b ========== */
+
+/* ========== N15 k: click the marquee and the lights move over one bulb (SPEC 2.8 N15 k) ========== */
+if (N15.k && N14.a) {
+  const sign = document.querySelector(".n14-marquee");
+  if (sign) {
+    sign.classList.add("n15-clickable");
+    sign.title = "Click me";
+    sign.addEventListener("click", () => { // the title link still goes home as well
+      n15BulbShift = (n15BulbShift + 1) % 3;
+      sign.querySelectorAll(".n14-bulb").forEach((b, k) => { b.className = `n14-bulb b${(k + n15BulbShift) % 3}`; });
+    });
+  }
+}
+/* ========== end N15 k ========== */
 
 /* ---------- routing ---------- */
 function setNav(which) {
