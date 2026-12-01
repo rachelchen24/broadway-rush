@@ -219,6 +219,21 @@ text(s, Inches(.6), Inches(6.7), Inches(12.2), Inches(.6),
      "Shows ranked by your chance of a ticket · 7-day view · filters · show pages · \"Nerd stats\" with every test result",
      size=15, color=INK2)
 
+# 10b. Design iteration (added 2026-11-30): the same show page two weeks apart
+s = slide()
+title(s, "Designed, tested, redesigned", "Iterating on the product")
+ORANGE, PURPLE = RGBColor(0xF0, 0x7C, 0x1A), RGBColor(0xC0, 0x8C, 0xFF)
+text(s, Inches(.6), Inches(1.7), Inches(5.6), Inches(.5), [[("BEFORE", True, PURPLE), ("  Nov 17", False, INK2)]],
+     size=20, font=HEAD)
+text(s, Inches(6.8), Inches(1.7), Inches(5.6), Inches(.5), [[("AFTER", True, ORANGE), ("  Nov 30", False, INK2)]],
+     size=20, font=HEAD)
+picture(s, "before_show_page.png", Inches(.6), Inches(2.25), h=Inches(4.15))
+picture(s, "after_show_page.png", Inches(6.8), Inches(2.25), h=Inches(4.15))
+text(s, Inches(.6), Inches(6.55), Inches(12.2), Inches(.8),
+     [[("Three design rounds: ", True, INK), ("predictions moved to the top, the coupon-style \"what you'd save\" panel cut, "
+       "\"29 ± 25 tickets\" became \"about 8\" (the closer method), and one color system: purple with pink, gold with orange.",
+       False, INK2)]], size=14)
+
 # 11. Lessons
 s = slide()
 title(s, "What I learned", "Takeaways")
