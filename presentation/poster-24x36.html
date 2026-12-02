@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broadway Rush poster 24x36</title>
+<!-- Print poster, 24 x 36 in portrait (NYU CDS Project Expo, Dec 7, 2026). Built 2026-12-02 from presentation/print/.
+     Export (from the project folder):
+       chrome --headless --no-pdf-header-footer --print-to-pdf=presentation/broadway-rush-poster-24x36.pdf presentation/poster-24x36.html
+     Colors: purple with pink, gold with orange (Rachel's pairs). Visuals are the light versions. -->
+<style>
+  @font-face { font-family: Poppins; font-weight: 400; src: url(fonts/Poppins-Regular.ttf); }
+  @font-face { font-family: Poppins; font-weight: 500; src: url(fonts/Poppins-Medium.ttf); }
+  @font-face { font-family: Poppins; font-weight: 600; src: url(fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 700; src: url(fonts/Poppins-Bold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url(fonts/Poppins-ExtraBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 900; src: url(fonts/Poppins-Black.ttf); }
+  @page { size: 24in 36in; margin: 0; }
+  :root {
+    --ink: #2b1a47; --ink2: #4b3870; --purple: #7b3fe4; --pink: #e0409f; --gold: #f0b429; --orange: #f07c1a;
+    --night: #2b1a47; --paper: #ffffff; --wash: #f7f2ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 24in; height: 36in; overflow: hidden; position: relative; background: var(--paper); color: var(--ink);
+    font: 400 0.27in/1.38 Poppins, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  img { display: block; width: 100%; }
+  b { font-weight: 700; }
+
+  /* ---------- header: a marquee sign ---------- */
+  header {
+    background: radial-gradient(16in 5in at 50% 0, #5c3a94, var(--night) 75%);
+    padding: 0.55in 0.75in 0.5in; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5in;
+  }
+  .sign {
+    position: relative; padding: 0.42in 0.6in 0.38in; border-radius: 0.28in; border: 0.06in solid var(--gold);
+    background: #24133e; box-shadow: 0 0 0.3in rgba(255, 200, 80, .45), inset 0 0 0.25in rgba(255, 200, 80, .15);
+  }
+  .sign::before, .sign::after {
+    content: ""; position: absolute; left: 0.22in; right: 0.22in; height: 0.13in;
+    background: radial-gradient(circle, #fff6cf 0 28%, #ffd25a 42%, transparent 46%) 0 0 / 0.34in 0.13in repeat-x;
+  }
+  .sign::before { top: 0.1in; } .sign::after { bottom: 0.1in; }
+  h1 {
+    margin: 0; font-weight: 900; font-size: 1.55in; line-height: 1; letter-spacing: 0.01em; color: #ffe08a;
+    text-shadow: 0 0 0.12in rgba(255, 205, 80, .8), 0 0 0.35in rgba(255, 170, 50, .45);
+  }
+  .question { margin: 0.22in 0 0; color: #fff; font-size: 0.5in; font-weight: 600; line-height: 1.2; }
+  .byline { text-align: right; color: #f3dcff; font-size: 0.3in; line-height: 1.45; }
+  .byline b { display: block; color: #fff; font-size: 0.48in; font-weight: 800; line-height: 1.2; }
+  .byline .nyu { color: #ffb3dc; font-weight: 600; }
+
+  /* ---------- stat tiles ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3in; padding: 0.4in 0.75in 0; }
+  .stat { border-radius: 0.18in; padding: 0.24in 0.3in; color: #fff; }
+  .stat .big { font-weight: 900; font-size: 0.78in; line-height: 1.05; }
+  .stat span { display: block; font-size: 0.27in; font-weight: 600; line-height: 1.25; margin-top: 0.06in; }
+  .s1 { background: linear-gradient(135deg, var(--purple), var(--pink)); }
+  .s2 { background: linear-gradient(135deg, var(--pink), var(--purple)); }
+  .s3 { background: linear-gradient(135deg, var(--gold), var(--orange)); color: #2a1400; }
+  .s4 { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #2a1400; }
+
+  /* ---------- three columns ---------- */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45in; padding: 0.4in 0.75in 0; }
+  .col { display: flex; flex-direction: column; gap: 0.26in; min-width: 0; }
+  .colhead { display: flex; align-items: baseline; gap: 0.18in; padding-bottom: 0.1in; border-bottom: 0.05in solid var(--c); }
+  .colhead .n { font-weight: 900; font-size: 0.62in; line-height: 1; color: var(--c); }
+  .colhead h2 { margin: 0; font-weight: 900; font-size: 0.5in; line-height: 1; color: var(--ink); letter-spacing: .01em; }
+  .c1 { --c: var(--purple); } .c2 { --c: var(--orange); } .c3 { --c: var(--pink); }
+  .note { background: var(--wash); border-left: 0.07in solid var(--c); border-radius: 0.08in; padding: 0.2in 0.26in; }
+  .note h3 { margin: 0 0 0.06in; font-size: 0.32in; font-weight: 800; color: var(--c); }
+  .note p { margin: 0; }
+  .note ul { margin: 0; padding-left: 0.32in; }
+  .note li { margin: 0.04in 0; }
+  .fig { border-radius: 0.1in; overflow: hidden; }
+  .fig.shot { border: 0.03in solid #d8cbee; }
+  .caption { margin: -0.12in 0 0; font-size: 0.24in; color: var(--ink2); }
+  .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; }
+  .qr { text-align: center; }
+  .qr img { width: 2.3in; margin: 0 auto 0.1in; border-radius: 0.06in; }
+  .qr b { display: block; font-size: 0.32in; font-weight: 800; color: var(--pink); }
+  .qr span { display: block; font-size: 0.22in; line-height: 1.25; color: var(--ink2); }
+
+  footer {
+    position: absolute; left: 0.75in; right: 0.75in; bottom: 0.35in; font-size: 0.2in; color: var(--ink2);
+    border-top: 0.02in solid #d8cbee; padding-top: 0.14in; display: flex; justify-content: space-between; gap: 0.4in;
+  }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <div class="sign">
+    <h1>BROADWAY RUSH</h1>
+    <p class="question">Is it worth getting up early for a $40 rush ticket, and how early?</p>
+  </div>
+  <div class="byline"><b>Rachel Chen</b><span class="nyu">NYU Center for Data Science</span><br>Project Expo · December 7, 2026</div>
+</header>
+
+<section class="stats">
+  <div class="stat s1"><div class="big">155,470</div><span>Reddit comments read by an AI</span></div>
+  <div class="stat s2"><div class="big">15,102</div><span>rush reports pulled out and double-checked</span></div>
+  <div class="stat s3"><div class="big">4.60 vs 5.67</div><span>people off on months the model never saw (model vs baseline)</span></div>
+  <div class="stat s4"><div class="big">$3.18</div><span>total AI cost for the whole dataset</span></div>
+</section>
+
+<main class="cols">
+  <div class="col c1">
+    <div class="colhead"><span class="n">1</span><h2>THE DATA</h2></div>
+    <div class="note">
+      <h3>Why I built this</h3>
+      <p>I love Broadway but can't afford full price, so I rush: I line up at the box office in the morning for $40 seats. You never know if it's worth the trip. Some lines start at 5 AM, some barely exist, and the only record is scattered Reddit comments. <b>No dataset of rush lines existed, so I built one,</b> then a model on top of it.</p>
+    </div>
+    <div class="fig"><img src="print/light/03_pipeline.png" alt="How it works: seven steps from Reddit comments to the app"></div>
+    <div class="fig"><img src="print/light/05_comment_to_data.png" alt="One real comment and the two reports the AI made from it"></div>
+    <div class="fig"><img src="print/light/04_cleaning_funnel.png" alt="Cleaning funnel from 18,741 observations to model rows"></div>
+    <div class="fig"><img src="print/light/07_busiest_heatmap.png" alt="Typical line by show and day of week"></div>
+  </div>
+
+  <div class="col c2">
+    <div class="colhead"><span class="n">2</span><h2>THE MODEL</h2></div>
+    <div class="note">
+      <h3>How it predicts</h3>
+      <ul>
+        <li><b>Line length:</b> LightGBM gradient-boosted trees predict how many people are in line at each time before the box office opens, with an 80% range.</li>
+        <li><b>Tickets:</b> a Bayesian negative-binomial model (NumPyro) learns from exact counts and from "at least" / "at most" clues.</li>
+        <li><b>Your chance:</b> simulate the line at your arrival time against that day's ticket supply.</li>
+      </ul>
+    </div>
+    <div class="fig"><img src="print/light/08_line_error_by_month.png" alt="Line error by month, model vs lookup table, with locked months"></div>
+    <div class="fig"><img src="print/light/11_ticket_tests.png" alt="Two ticket tests: lookup table wins one, model wins the other"></div>
+    <div class="fig"><img src="print/light/10_model_improvements.png" alt="Every model version scored on the same test reports"></div>
+    <div class="fig"><img src="print/light/09_inputs_tested.png" alt="37 inputs tested by removing each group, 14 kept"></div>
+  </div>
+
+  <div class="col c3">
+    <div class="colhead"><span class="n">3</span><h2>THE APP</h2></div>
+    <div class="fig shot"><img src="print/01_app_show_page.png" alt="The Broadway Rush show page for Chicago"></div>
+    <p class="caption">Every show, every day of the next week: your chance of a ticket, when to get there, and how the line builds.</p>
+    <div class="note qrs">
+      <div class="qr"><img src="print/qr_site.png" alt="QR code to bwayrush.therachelchen.com"><b>Try the app</b><span>bwayrush.<wbr>therachelchen.com</span></div>
+      <div class="qr"><img src="print/qr_github.png" alt="QR code to the GitHub repository"><b>Read the code</b><span>github.com/<wbr>rachelchen24/<wbr>broadway-rush</span></div>
+    </div>
+    <div class="fig"><img src="print/light/12_decisions_table.png" alt="Every input and choice tested, kept or cut, with the result"></div>
+    <div class="note">
+      <h3>What I learned</h3>
+      <ul>
+        <li>The data you need often doesn't exist. Building it was most of the work.</li>
+        <li>Test an AI reader like any model: answer key, held-out set, read the errors.</li>
+        <li>A simple baseline keeps you honest, and the site uses it where it wins.</li>
+        <li>More inputs isn't better: cutting six groups made the model more accurate.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span><b>Data:</b> r/Broadway (Reddit), Playbill, BroadwayWorld, Ticketmaster, TDF (TKTS), MTA, Wikimedia, NYC Open Data, Open-Meteo. <b>Pedestrian counts: Times Square Alliance.</b></span>
+  <span>Tests: 9 months each predicted from earlier data only, plus 3 locked months scored once at the end. Data through Nov 25, 2026.</span>
+</footer>
+</body>
+</html>

@@ -1740,3 +1740,8 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - **Follow-up 6:** heatmap reverted to the full lavender → pink → orange → gold scale (Rachel prefers it; the pairs rule does not apply to it). Funnel stays in pairs.
 - **Follow-up 7:** big numbers = 4 full-width rows (number left, label right; fills a landscape page), tiles paired pink/purple then gold/orange; "37 inputs tested" kept gold / cut orange (stars in ink); "Every change tested" first model pale gold, lookup dashed orange. One pair per chart.
 - **2026-11-30 before/after:** `presentation/before-after/` (home, show page, Nerd stats: Nov 17 commit 3215a0d vs now, side by side). New slide 11 "Designed, tested, redesigned" in `make_deck.py` (before/after Chicago show page + one-line summary); deck now 13 slides. Not committed.
+
+## 2026-12-02 — Print-ready 24×36 poster (Rachel: someone else prints it, not cut-and-paste)
+- `presentation/poster-24x36.html` → `presentation/broadway-rush-poster-24x36.pdf` (1 page, 24 × 36 in, Poppins embedded, 7.4 MB; Chrome headless print). Light visuals from `presentation/print/light/`, Chicago show-page screenshot, stat tiles in pairs (purple/pink, gold/orange), three columns: The data / The model / The app. Two QR codes (`presentation/print/qr_site.png` → https://bwayrush.therachelchen.com, checked live 200; `qr_github.png` → the repo), made with `segno` 1.6.1 (installed in the venv). Footer credits the Times Square Alliance. "Why I built this" and "What I learned" are Claude drafts in Rachel's voice from interview-notes, for her to edit.
+- README: added the live site link (bwayrush.therachelchen.com).
+- Old preliminary `poster.html` and its PDFs left in place.

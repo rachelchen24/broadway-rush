@@ -2,6 +2,8 @@
 
 **Is it worth getting up early for Broadway rush tickets, and which box office gives you the best shot?**
 
+**Live site:** [bwayrush.therachelchen.com](https://bwayrush.therachelchen.com)
+
 ## About the project
 
 Broadway Rush predicts whether it's worth getting up early for rush tickets: the $40–50 same-day seats some Broadway shows sell when the box office opens. No dataset of rush lines existed, so I built one. I scanned 153,378 Reddit comments from r/Broadway (June 2024 to November 2026) and used a large language model (Claude Haiku, about $3) to turn them into structured reports like "12 people in line at 8:30" or "got one at spot #9." I checked the extraction against human-reviewed labels and cleaned it into 15,044 reports across 108 shows, joined with box-office grosses, schedules, rush policies and TKTS discount boards.
