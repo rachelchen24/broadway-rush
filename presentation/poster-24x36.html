@@ -50,6 +50,7 @@
   .byline { text-align: right; color: #f3dcff; font-size: 0.3in; line-height: 1.45; }
   .byline b { display: block; color: #fff; font-size: 0.48in; font-weight: 800; line-height: 1.2; }
   .byline .nyu { color: #ffb3dc; font-weight: 600; }
+  .byline .site { color: #ffe08a; font-weight: 600; }
 
   /* ---------- stat tiles ---------- */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3in; padding: 0.4in 0.75in 0; }
@@ -67,7 +68,10 @@
   .colhead { display: flex; align-items: baseline; gap: 0.18in; padding-bottom: 0.1in; border-bottom: 0.05in solid var(--c); }
   .colhead .n { font-weight: 900; font-size: 0.62in; line-height: 1; color: var(--c); }
   .colhead h2 { margin: 0; font-weight: 900; font-size: 0.5in; line-height: 1; color: var(--ink); letter-spacing: .01em; }
-  .c1 { --c: var(--purple); } .c2 { --c: var(--orange); } .c3 { --c: var(--pink); }
+  .c1 { --c: var(--purple); gap: 0.18in; } .c1 .note p { line-height: 1.3; } /* tighter: longer "Why I built this" text */
+  .c2 { --c: var(--orange); } .c3 { --c: var(--pink); gap: 0.18in; }
+  /* tighter column 3: longer "What I learned" text */
+  .c3 .note li { line-height: 1.3; } .c3 .qr img { width: 1.9in; } .c3 .fig.table { width: 92%; margin: 0 auto; }
   .note { background: var(--wash); border-left: 0.07in solid var(--c); border-radius: 0.08in; padding: 0.2in 0.26in; }
   .note h3 { margin: 0 0 0.06in; font-size: 0.32in; font-weight: 800; color: var(--c); }
   .note p { margin: 0; }
@@ -93,9 +97,9 @@
 <header>
   <div class="sign">
     <h1>BROADWAY RUSH</h1>
-    <p class="question">Is it worth getting up early for a $40 rush ticket, and how early?</p>
+    <p class="question">What are my chances of getting Broadway rush tickets today?</p>
   </div>
-  <div class="byline"><b>Rachel Chen</b><span class="nyu">NYU Center for Data Science</span><br>Project Expo · December 7, 2026</div>
+  <div class="byline"><b>Rachel Chen</b>Data Science &amp; Mathematics<br><span class="site">therachelchen.com</span><br><span class="nyu">NYU Center for Data Science</span><br>Project Expo · December 7, 2026</div>
 </header>
 
 <section class="stats">
@@ -110,7 +114,7 @@
     <div class="colhead"><span class="n">1</span><h2>THE DATA</h2></div>
     <div class="note">
       <h3>Why I built this</h3>
-      <p>I love Broadway but can't afford full price, so I rush: I line up at the box office in the morning for $40 seats. You never know if it's worth the trip. Some lines start at 5 AM, some barely exist, and the only record is scattered Reddit comments. <b>No dataset of rush lines existed, so I built one,</b> then a model on top of it.</p>
+      <p>I love Broadway and seeing new shows, but I don't want to pay full price each time. Since I live in NYC, I want to take advantage of the ticket rush opportunities available. $40-$50 rush tickets are available most mornings for most shows, but we never know which shows have them, how many tickets they might have, or how early I need to get to the box office to score tickets. There is no dataset for Broadway rushing information, but there is a subreddit where people share their ticket rushing experiences, so I built a dataset, and then a model on top of it, to assess my chances of getting Broadway tickets.</p>
     </div>
     <div class="fig"><img src="print/light/03_pipeline.png" alt="How it works: seven steps from Reddit comments to the app"></div>
     <div class="fig"><img src="print/light/05_comment_to_data.png" alt="One real comment and the two reports the AI made from it"></div>
@@ -142,14 +146,13 @@
       <div class="qr"><img src="print/qr_site.png" alt="QR code to bwayrush.therachelchen.com"><b>Try the app</b><span>bwayrush.<wbr>therachelchen.com</span></div>
       <div class="qr"><img src="print/qr_github.png" alt="QR code to the GitHub repository"><b>Read the code</b><span>github.com/<wbr>rachelchen24/<wbr>broadway-rush</span></div>
     </div>
-    <div class="fig"><img src="print/light/12_decisions_table.png" alt="Every input and choice tested, kept or cut, with the result"></div>
+    <div class="fig table"><img src="print/light/12_decisions_table.png" alt="Every input and choice tested, kept or cut, with the result"></div>
     <div class="note">
       <h3>What I learned</h3>
       <ul>
-        <li>The data you need often doesn't exist. Building it was most of the work.</li>
-        <li>Test an AI reader like any model: answer key, held-out set, read the errors.</li>
-        <li>A simple baseline keeps you honest, and the site uses it where it wins.</li>
-        <li>More inputs isn't better: cutting six groups made the model more accurate.</li>
+        <li>Data cleaning is super important, and also a very fun part of the process. I needed to assess the data for validity and accuracy.</li>
+        <li>Sometimes no model (in this case, the lookup table) performs better than an advanced ML model. I found it valuable to switch between the simple lookup table and my Bayesian-LightGBM hybrid.</li>
+        <li>In that realm, I also found that many of the features that I thought would have a large impact on the model prediction (e.g. holidays and events, tourist counts, and time since opening) really made the error greater. It's important to test each feature individually.</li>
       </ul>
     </div>
   </div>
