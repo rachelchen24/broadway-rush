@@ -1,0 +1,90 @@
+﻿.venv\Scripts\python : From https://github.com/rachelchen24/broadway-rush-data
+At line:1 char:527
++ ... og -Tail 4; .venv\Scripts\python -m broadway_rush.sync --predict *> d ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (From https://gi...adway-rush-data:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   2375e1b..44da487  main       -> origin/main
+Updating 2375e1b..44da487
+Fast-forward
+ ticketmaster/20261129201440.json.gz | Bin 0 -> 487670 bytes
+ ticketmaster/20261129213820.json.gz | Bin 0 -> 486583 bytes
+ ticketmaster/20261201013622.json.gz | Bin 0 -> 509695 bytes
+ ticketmaster/20261201043430.json.gz | Bin 0 -> 508699 bytes
+ ticketmaster/20261202103252.json.gz | Bin 0 -> 530541 bytes
+ ticketmaster/20261202122155.json.gz | Bin 0 -> 530587 bytes
+ ticketmaster/20261203145210.json.gz | Bin 0 -> 530668 bytes
+ ticketmaster/20261203162500.json.gz | Bin 0 -> 532137 bytes
+ ticketmaster/20261204203533.json.gz | Bin 0 -> 571360 bytes
+ ticketmaster/20261204215412.json.gz | Bin 0 -> 572549 bytes
+ ticketmaster/20261205201146.json.gz | Bin 0 -> 580784 bytes
+ ticketmaster/20261205214950.json.gz | Bin 0 -> 580792 bytes
+ ticketmaster/20261206201211.json.gz | Bin 0 -> 516988 bytes
+ ticketmaster/20261206214253.json.gz | Bin 0 -> 515046 bytes
+ tkts/20261129211528-live.html.gz    | Bin 0 -> 52278 bytes
+ tkts/20261129220816-live.html.gz    | Bin 0 -> 52281 bytes
+ tkts/20261129230416-live.html.gz    | Bin 0 -> 52281 bytes
+ tkts/20261202153457-live.html.gz    | Bin 0 -> 54471 bytes
+ tkts/20261202164540-live.html.gz    | Bin 0 -> 54577 bytes
+ tkts/20261202180823-live.html.gz    | Bin 0 -> 54678 bytes
+ tkts/20261203171405-live.html.gz    | Bin 0 -> 55153 bytes
+ tkts/20261203184541-live.html.gz    | Bin 0 -> 55113 bytes
+ tkts/20261203200916-live.html.gz    | Bin 0 -> 55005 bytes
+ tkts/20261203205846-live.html.gz    | Bin 0 -> 55002 bytes
+ tkts/20261203220352-live.html.gz    | Bin 0 -> 54914 bytes
+ tkts/20261204212805-live.html.gz    | Bin 0 -> 55263 bytes
+ tkts/20261204222731-live.html.gz    | Bin 0 -> 55260 bytes
+ tkts/20261204234909-live.html.gz    | Bin 0 -> 54379 bytes
+ tkts/20261205211531-live.html.gz    | Bin 0 -> 55113 bytes
+ tkts/20261205221553-live.html.gz    | Bin 0 -> 54931 bytes
+ tkts/20261205230554-live.html.gz    | Bin 0 -> 55033 bytes
+ tkts/20261206005600-live.html.gz    | Bin 0 -> 53942 bytes
+ tkts/20261206211517-live.html.gz    | Bin 0 -> 52771 bytes
+ tkts/20261206222124-live.html.gz    | Bin 0 -> 52712 bytes
+ tkts/20261206231453-live.html.gz    | Bin 0 -> 52715 bytes
+ 35 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 ticketmaster/20261129201440.json.gz
+ create mode 100644 ticketmaster/20261129213820.json.gz
+ create mode 100644 ticketmaster/20261201013622.json.gz
+ create mode 100644 ticketmaster/20261201043430.json.gz
+ create mode 100644 ticketmaster/20261202103252.json.gz
+ create mode 100644 ticketmaster/20261202122155.json.gz
+ create mode 100644 ticketmaster/20261203145210.json.gz
+ create mode 100644 ticketmaster/20261203162500.json.gz
+ create mode 100644 ticketmaster/20261204203533.json.gz
+ create mode 100644 ticketmaster/20261204215412.json.gz
+ create mode 100644 ticketmaster/20261205201146.json.gz
+ create mode 100644 ticketmaster/20261205214950.json.gz
+ create mode 100644 ticketmaster/20261206201211.json.gz
+ create mode 100644 ticketmaster/20261206214253.json.gz
+ create mode 100644 tkts/20261129211528-live.html.gz
+ create mode 100644 tkts/20261129220816-live.html.gz
+ create mode 100644 tkts/20261129230416-live.html.gz
+ create mode 100644 tkts/20261202153457-live.html.gz
+ create mode 100644 tkts/20261202164540-live.html.gz
+ create mode 100644 tkts/20261202180823-live.html.gz
+ create mode 100644 tkts/20261203171405-live.html.gz
+ create mode 100644 tkts/20261203184541-live.html.gz
+ create mode 100644 tkts/20261203200916-live.html.gz
+ create mode 100644 tkts/20261203205846-live.html.gz
+ create mode 100644 tkts/20261203220352-live.html.gz
+ create mode 100644 tkts/20261204212805-live.html.gz
+ create mode 100644 tkts/20261204222731-live.html.gz
+ create mode 100644 tkts/20261204234909-live.html.gz
+ create mode 100644 tkts/20261205211531-live.html.gz
+ create mode 100644 tkts/20261205221553-live.html.gz
+ create mode 100644 tkts/20261205230554-live.html.gz
+ create mode 100644 tkts/20261206005600-live.html.gz
+ create mode 100644 tkts/20261206211517-live.html.gz
+ create mode 100644 tkts/20261206222124-live.html.gz
+ create mode 100644 tkts/20261206231453-live.html.gz
+tkts: 21 new snapshots
+01:02:04 wrote tkts.csv: 16610 rows from 222 snapshots with rows (244 cached files)
+ticketmaster: 14 new snapshots
+01:02:52 wrote ticketmaster_events.csv: 27831 rows; latest snapshot: 387 Broadway performances at 48 theaters, statuses {'onsale': np.int64(387)}
+Newest tkts snapshot: Dec 06, 06:14 PM ET
+Newest ticketmaster snapshot: Dec 07, 12:13 AM ET
+Updating predictions (about 8 minutes)...
+01:03:24 Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.
+01:03:24 Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.

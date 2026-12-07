@@ -58849,3 +58849,497 @@
 {"comment_id": "19t12od1kbotg", "observations": [{"kind": "line_count", "show_text": "The great Gatsby", "show": "The Great Gatsby", "perf_date": "2026-11-22", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "12:00", "count": 29, "count_qual": "exact"}], "batch": "msgbatch_01LymZyQQAoGVyPbkxe6eVtx", "model": "claude-haiku-5-5"}
 {"comment_id": "19t1s3m8kwsxs", "observations": [], "batch": "msgbatch_01LymZyQQAoGVyPbkxe6eVtx", "model": "claude-haiku-5-5"}
 {"comment_id": "19t3d0zznd45h", "observations": [], "batch": "msgbatch_01LymZyQQAoGVyPbkxe6eVtx", "model": "claude-haiku-5-5"}
+{"comment_id": "19t85vvjk9qo3", "observations": [{"kind": "attempt", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:40", "line_position": 3, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:00", "count": 4, "count_qual": "at_least"}, {"kind": "line_count", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:15", "count": 5, "count_qual": "at_least"}, {"kind": "line_count", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:40", "count": 6, "count_qual": "at_least"}, {"kind": "supply", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_count": 6, "stated_qual": "remaining"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tixnmoj1cgy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbvz41fk7eq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t98ztc2htkw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfug832fs0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thi2qhm0k11", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tchlnw9oqki", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t88k0mgedr5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9tgzvxadxg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbrfgzi5klh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc28cq08ckj", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbuvda8sqkl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjvd9xto3uq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbs7cfd8o74", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqtvdwnkzgj", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tikib94fd5v", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tllv7trkf7l", "observations": [{"kind": "attempt", "perf_date": "2025-01-01", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "arrival_time": "21:00", "line_position": 0, "outcome": "got_rush"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti0lavnpkrm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti6gyh2clsy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thxl9f2yicg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thpv2os1y79", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tki0zo5py9v", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbr0rswattt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19teg8hmhg6e8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19talfdmzohog", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmlqfcf2a4j", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcy0oozx401", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcam3l88txh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdgp04ycqjo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmp09nmpnz5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thg2mhs6ue8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjvmy6gt8xw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiugv8knjvl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thhawfv5468", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tblro0eo0zn", "observations": [{"kind": "line_count", "show_text": "gatsby", "show": "The Great Gatsby", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:45", "count": 25, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thhsaypjtyc", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc5oqecy5q8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tquwrlfkx34", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tortv0qje1x", "observations": [{"kind": "supply", "perf_date": "2025-01-01", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "time": "18:00", "sro_offered": "no", "stated_qual": "remaining"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tipb1rde7vp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkr0zg3p4aq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tccwj5ikd45", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjfuj82vdk0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkcb9dkxnsx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19titqbixyuw1", "observations": [{"kind": "line_count", "show_text": "Just in Time", "show": "Just in Time", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:45", "count": 4, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Just in Time", "show": "Just in Time", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "10:00", "count": 5, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6tyg0wtalh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thgzx59lvfn", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqy7dgawtj9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tomyx45id40", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcfe7y6mfes", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjslj9by3z8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpygpekfjtt", "observations": [{"kind": "attempt", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "arrival_time": "10:40", "outcome": "unknown"}, {"kind": "line_count", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "10:40", "count": 8, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqlnbcmu5z6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thjmi56t011", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tlrqasknj8g", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbv9690jret", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcxfiox0mlh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcwv61k5s3l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tfhowmgebk2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkhvy6y1io0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc43ez49oqp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tlpyske0l4z", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqv1eg0o0ao", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thm5z3yg5t0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9trxee6pgh", "observations": [{"kind": "line_count", "show_text": "Oh Mary", "show": "Oh, Mary!", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "09:53", "count": 30, "count_qual": "approx"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tquv5cmtbwl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc1afnxlthh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thk9gwhp0f5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thmtlbsiaud", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thvss67btd1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9wim920gip", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjzlwe374qs", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbqp17spcw2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thlg22u2rtx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9zxpx0k8kl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc3qz967clf", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti0pm5nza00", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqvuuxo9mrm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbk5v0ky9kw", "observations": [{"kind": "attempt", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "09:11", "line_position": 3, "outcome": "unknown"}, {"kind": "line_count", "show_text": "It's a wonderful life", "show": "It's a Wonderful Life", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:15", "count": 2, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Outsiders", "show": "The Outsiders", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:15", "count": 7, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Downstate", "show": "Downstate", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:30", "count": 2, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Interalia", "show": "Inter Alia", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:30", "count": 3, "count_qual": "exact"}, {"kind": "line_count", "show_text": "BVSC", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "09:30", "count": 6, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Billy Crystal", "show": "Billy Crystal: 700 Sundays", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "09:30", "count": 3, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Outsiders", "show": "The Outsiders", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:30", "count": 7, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:30", "count": 13, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdkt7aii1r6", "observations": [{"kind": "line_count", "show_text": "schmigadoon", "show": "Schmigadoon!", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "10:20", "count": 9, "count_qual": "exact"}, {"kind": "supply", "show_text": "schmigadoon", "show": "Schmigadoon!", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "stated_qual": "total"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tch1zfa772d", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti7mkjrlgbp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thw9tw8ymox", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmfbox40luo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tnyxft27juq", "observations": [{"kind": "attempt", "show_text": "Mary", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "arrival_time": "08:02", "line_position": 13, "outcome": "unknown"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbu2hyn7xq8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tajnxg9klk4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti1vq50rmn6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t75e9dw6dtu", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc797z5jybp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tknplx2cybo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqvgxt03yx1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9t7g0wzsrk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ta31uo2rjac", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tq9h29tf674", "observations": [{"kind": "supply", "show_text": "Hadestown", "show": "Hadestown", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "stated_qual": "remaining", "sro_offered": "yes"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tk28xriol38", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbpcgg2tfgk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tq7l6x8ptlw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tl66x5xm01x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmb586k08f9", "observations": [{"kind": "line_count", "show_text": "Chicago", "show": "Chicago", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "09:40", "count": 1, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbt8jp5mmpt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbwc1hux7cz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdomlfkogld", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqustlgmo3k", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thkqafz23xg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkoxi9syb1f", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tj62d1yl04l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbq1wmlcih1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqbfs3cokf7", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbywgnwrj43", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tlfzdkvemmd", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thvb1x72noh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkrmhe0djkx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tktptygdcrp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tm7rrdhkwiq", "observations": [{"kind": "attempt", "show_text": "Inter Alia", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:18", "line_position": 1, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Downstate", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:18", "count": 0, "count_qual": "exact"}, {"kind": "line_count", "show_text": "BVSC", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:18", "count": 2, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpvnz90db8h", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjvvbzhnloh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thkl1am3s6b", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc0ysh5sc5g", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqtj8rkab9h", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjj303e3ptt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tih0tgpex5t", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfp0zgizc1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkrre6lf59h", "observations": [{"kind": "line_count", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-12-03", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "11:45", "count": 3, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-12-03", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "12:45", "count": 4, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbwv9pzfm9v", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tono4ba6oki", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19titwzgrcmld", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcj9ermebuo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbq5yd2bxq8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkt7g2qpe1t", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t7uko7if3wi", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbqoqybh1mr", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqui155c0oy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcpxxjrthmo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tomajiirtgh", "observations": [{"kind": "supply", "perf": "unknown", "rush_type": "student", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "total", "stated_count": 2500}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkieopcq5l1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfujr75f8j", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdelu32l8gy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbv3aprcrk4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9yb17cr82q", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t8a5dms8ubp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbly3adz4cg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjst7rxartx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiou0v1sokj", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbx9xu0usua", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdflj286c80", "observations": [{"kind": "line_count", "show_text": "schmigadoon", "show": "Schmigadoon!", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "10:20", "count": 9, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19timeqop8ork", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6tgm5hv751", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tq6w5fx6oqq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tq6qmr3fzd0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqv70tw00oy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc4ir3rsm10", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6v7d1r8ue9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmlzv7f7u0y", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbtn695btz5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbrdv4tkbr5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti9ee34ohnn", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tfbmy45bcp1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbul1eii26b", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqboxdbtpid", "observations": [{"kind": "supply", "show_text": "Schmigadoon", "show": "Schmigadoon", "perf_date": "2025-01-30", "perf": "unknown", "rush_type": "sro", "secondhand": false, "confidence": "low", "needs_context": false, "sro_offered": "yes"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcrxjs5dym8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t7orlunudkw", "observations": [{"kind": "attempt", "show_text": "Oh Mary", "show": "Oh, Mary!", "perf_date": "2026-11-25", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:45", "line_position": 22, "outcome": "got_rush", "seat": "PV balcony"}, {"kind": "attempt", "show_text": "A Few Good Men", "show": "A Few Good Men", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "student", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "17:00", "line_position": 2, "outcome": "got_rush"}, {"kind": "supply", "show_text": "A Few Good Men", "show": "A Few Good Men", "perf_date": "2026-11-25", "perf": "evening", "rush_type": "student", "secondhand": false, "confidence": "high", "needs_context": false, "stated_count": 3, "stated_qual": "total", "sold_out_time": "20:00"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbtdzk808zo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tj06gpgi0rm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcbwr3fzp8j", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thyfbpdf52c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbuvaaywpz9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19teyju2wiq8w", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti0m5z0p78i", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc122m3no8x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc5bxlsribn", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t7xnmod957p", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19til46v6lmqt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9x8wb22p44", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thmrrmzvw4l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6tdx8mfqoz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqu4x3mlz7k", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqt9b5gd0g2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbyfri9qg79", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcdarkzg2v7", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tivv96lnpsz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjheju7jsyt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9nsbbn1edc", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdfu6fr9js1", "observations": [{"kind": "line_count", "show_text": "schmigadoon", "show": "Schmigadoon!", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "10:20", "count": 9, "count_qual": "exact"}, {"kind": "line_count", "show_text": "schmigadoon", "show": "Schmigadoon!", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "10:29", "count": 13, "count_qual": "approx"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tki5hbk5yo2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tocdboo2ssk", "observations": [{"kind": "line_count", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "08:17", "count": 2, "count_qual": "exact"}, {"kind": "attempt", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:45", "line_position": 3, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:45", "count": 3, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:20", "count": 6, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:45", "count": 9, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "count": 15, "count_qual": "approx"}, {"kind": "supply", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "remaining"}, {"kind": "supply", "show_text": "Mincemeat", "show": "Mincemeat", "perf_date": "2026-12-05", "perf": "matinee", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "remaining", "seat": "rear mezz, far side, partial view"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thhtytlpen4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmqyckaqqzm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tblmfydm58k", "observations": [{"kind": "line_count", "show_text": "Oh, Mary", "show": "Oh, Mary!", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:45", "count": 26, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tje9ixlnfqa", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thkzeljldnk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thnm13vtvfl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tfy3h1tcbb6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfegukb61u", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiu5qf8p4rk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcjq7s3j8n4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbr74u64vb7", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqv9p5vs136", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpy6n14gz6t", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqudz972m4j", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tje9u1wvmn6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti1fww5jom9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thixpvc1g0z", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tf31smhq60y", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9vn9hv2c0y", "observations": [{"kind": "line_count", "show_text": "Just in Time", "show": "Just in Time", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "09:05", "count": 14, "count_qual": "approx"}, {"kind": "attempt", "show_text": "Just in Time", "show": "Just in Time", "perf_date": "2026-11-27", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "arrival_time": "09:05", "line_position": 14, "outcome": "got_rush", "tickets": 2, "seat": "floor"}, {"kind": "line_count", "show_text": "Just in Time", "show": "Just in Time", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "high", "needs_context": false, "time": "07:30", "count": 1, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19toc6jdubyo1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9z0ftktvfl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19timz0fgcmec", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9r6yw0edlx", "observations": [{"kind": "line_count", "show_text": "Schmigadoon", "show": "Schmigadoon", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:55", "count": 8, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Schmigadoon", "show": "Schmigadoon", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "07:00", "count": 1, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkiae407d8g", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t71xy1nb8ir", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thg5spuacf4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti3fctmu6w5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcw11u1iohx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thxpvlhs76s", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thjgd5yxi03", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6u3r3my40x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcxq3c5qlb4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcnr7rupfnn", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tq5h84xqujm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcbr3rxikit", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tffyh2io551", "observations": [{"kind": "attempt", "show_text": "Operation Mincemeat", "show": "Operation Mincemeat", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "arrival_time": "08:45", "outcome": "left"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqvcygjmoas", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tby37wnli10", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiu85kpenz8", "observations": [{"kind": "attempt", "show_text": "Spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-02", "perf": "matinee", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "11:00", "line_position": 2, "outcome": "unknown"}, {"kind": "supply", "show_text": "Spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "time": "14:00", "stated_qual": "remaining"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t8xydlfduo5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tokgspmavhh", "observations": [{"kind": "supply", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "digital", "secondhand": false, "confidence": "low", "needs_context": false, "stated_qual": "remaining"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti6me40k3mo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkkudu9e2gz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbqugkhbvk4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti1peqak50j", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tq37mav5u03", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpucvhq5map", "observations": [{"kind": "line_count", "show_text": "the Lost Boys", "show": "The Lost Boys", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:19", "count": 13, "count_qual": "exact"}, {"kind": "attempt", "show_text": "the Lost Boys", "show": "The Lost Boys", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "medium", "needs_context": false, "arrival_time": "06:30", "line_position": 1, "outcome": "unknown"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tooporkj9pe", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqh2jzzehmo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tk6lvwbna9t", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjreyo2pht1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tktqnz6fwpx", "observations": [{"kind": "supply", "perf_date": "2026-12-03", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "remaining", "sro_offered": "no"}, {"kind": "line_count", "perf_date": "2026-12-03", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "13:20", "count": 5, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkbdbffcxc2", "observations": [{"kind": "supply", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_count": 10, "stated_qual": "remaining", "late_release": false}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tipccblr97n", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tde1wdkv1wj", "observations": [{"kind": "supply", "show_text": "Two Strangers", "show": "Two Strangers", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "total", "stated_count": 0, "time": "09:49"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thvrpjounvn", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thvtixho5sz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6h7lt6gsp1", "observations": [{"kind": "attempt", "show_text": "Galileo", "perf_date": "2025-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:40", "line_position": 3, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Galileo", "perf_date": "2025-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:00", "count": 4, "count_qual": "at_least"}, {"kind": "line_count", "show_text": "Galileo", "perf_date": "2025-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:15", "count": 5, "count_qual": "at_least"}, {"kind": "line_count", "show_text": "Galileo", "perf_date": "2025-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:40", "count": 6, "count_qual": "at_least"}, {"kind": "supply", "show_text": "Galileo", "perf_date": "2025-11-25", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "remaining", "stated_count": 6, "time": "09:40"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdd46n10y6c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9t3op4j2p1", "observations": [{"kind": "line_count", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "09:37", "count": 8, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tf3xr6wri10", "observations": [{"kind": "line_count", "show_text": "Gatsby", "show": "The Great Gatsby", "perf_date": "2026-11-30", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:55", "count": 3, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkzm139o89s", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tizjuqfng4l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqviba2ykqp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbydlf19coy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbrf4omwnls", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqwepy9fedg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpy8bu6hk4l", "observations": [{"kind": "line_count", "show_text": "Oh Mary", "show": "Oh Mary", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "10:47", "count": 15, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbpu1lia078", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc8m003tlkz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmmlytk6j7m", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmm6i4elc5h", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmk1vl5vrc5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thjd7v7h9wh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti6pj4h6eed", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfpcih5nj4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti6cqfvc6sl", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19td2n2gwcxog", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdkw3zdsrj9", "observations": [{"kind": "line_count", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "12:22", "count": 25, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti70ekeuk4j", "observations": [{"kind": "line_count", "show_text": "The Outsiders", "show": "The Outsiders", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "count": 12, "count_qual": "approx"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thlw7n5rzvo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbwkovj07lv", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tlg8a6ghszo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6tjzoa18f4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thgtqlr9roh", "observations": [{"kind": "supply", "show_text": "Schmigadoon", "show": "Schmigadoon", "perf_date": "2026-11-29", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "stated_qual": "remaining"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbv6gi537gg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti6vipporqb", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9rojq8kcis", "observations": [{"kind": "attempt", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:00", "line_position": 1, "outcome": "unknown"}, {"kind": "attempt", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:00", "line_position": 2, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:10", "count": 3, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:00", "count": 5, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Rocky Horror", "show": "The Rocky Horror Show", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:25", "count": 7, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc8qlp53hqa", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6zvetomqcj", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tchik1cvmv9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc5y9p92f0i", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thhycq6vp7k", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcihxvkron9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbvn9ebeetg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbkbm7b9bes", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thhg2wliuec", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqua97y7s02", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t89fbc8357m", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tizse1fg3fm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t885kbisu1x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc4l4q390g4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tk10wpp7vyc", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbtqwt9f24j", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti0yqol809v", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcauc7ox6yt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc0hsp1az5s", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tg60itnh0xw", "observations": [{"kind": "supply", "perf": "unknown", "rush_type": "unknown", "secondhand": true, "confidence": "low", "needs_context": false, "stated_count": 10, "stated_qual": "total"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tquoqi34t4z", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tixmhzttl9e", "observations": [{"kind": "supply", "show_text": "The Heart", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "12:23", "stated_qual": "remaining", "sold_out_time": "12:23"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thl1u3fawrm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thorzn03m91", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjdi8h7csww", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tk1hilga8qs", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tokvan79lgk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19to0g7ek0kzo", "observations": [{"kind": "line_count", "show_text": "Buena Vista Social Club", "show": "Buena Vista Social Club", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:40", "count": 4, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Inter Alia", "show": "Inter Alia", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:40", "count": 2, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Down State", "show": "Downstate", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:40", "count": 0, "count_qual": "exact"}, {"kind": "line_count", "show_text": "The Outsiders", "show": "The Outsiders", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:40", "count": 10, "count_qual": "approx"}, {"kind": "line_count", "show_text": "Operation Mincemeat", "show": "Operation Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:40", "count": 2, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thkspkkk2u8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbxte2s4u4l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tguudb9end1", "observations": [{"kind": "line_count", "show_text": "rocky horror", "show": "The Rocky Horror Show", "perf_date": "2026-12-01", "perf": "evening", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "08:26", "count": 1, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmi16ynzuow", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tixp2qhm15v", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqvhludolfm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thxz8xmmq8y", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thjybhv3r6p", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjzagpaeksg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tje54zisbqd", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbryv9psubp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmfum2rh5s5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbyckxtw2gy", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tca6lu279fp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19to0o3m8crib", "observations": [{"kind": "line_count", "show_text": "Buena Vista Social Club", "show": "Buena Vista Social Club", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "08:40", "count": 4, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Inter Alia", "show": "Inter Alia", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "08:40", "count": 2, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Down State", "show": "Down State", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "08:40", "count": 0, "count_qual": "exact"}, {"kind": "line_count", "show_text": "The Outsiders", "show": "The Outsiders", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "08:40", "count": 10, "count_qual": "approx"}, {"kind": "line_count", "show_text": "Operation Mincemeat", "show": "Operation Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": true, "time": "08:40", "count": 2, "count_qual": "exact"}, {"kind": "line_count", "show_text": "The Outsiders", "show": "The Outsiders", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "08:44", "count": 10, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tlia3vmrx9d", "observations": [{"kind": "attempt", "perf_date": "2026-12-04", "perf": "evening", "rush_type": "unknown", "secondhand": false, "confidence": "low", "needs_context": false, "outcome": "got_rush", "seat": "row D, right aisle"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tnzf9hs6fya", "observations": [{"kind": "attempt", "show_text": "Mincemeat", "show": "Operation Mincemeat", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:17", "line_position": 2, "outcome": "unknown"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tk6pfddlrcz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbk8luc2xad", "observations": [{"kind": "line_count", "show_text": "The Outsiders", "show": "The Outsiders", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "medium", "needs_context": false, "time": "09:13", "count": 7, "count_qual": "approx"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ths4ix7c1uq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tnz26z0z9du", "observations": [{"kind": "attempt", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-12-05", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:10", "line_position": 5, "outcome": "unknown"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tecjpstvugw", "observations": [{"kind": "attempt", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-11-28", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "low", "needs_context": false, "arrival_time": "12:00", "line_position": 7, "outcome": "unknown"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfepus4pr8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tj6dkiff7c4", "observations": [{"kind": "line_count", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "time": "15:39", "count": 5, "count_qual": "exact"}, {"kind": "supply", "perf_date": "2026-12-02", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": true, "stated_count": 10, "stated_qual": "total"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcab7xbecg4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkzpqv2wvdx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqwfticjf5t", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbwz30e108z", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9uvljf0z1g", "observations": [{"kind": "line_count", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "10:00", "count": 23, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqttwkrvhxe", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thh3sx32ezm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkpz26ru7lu", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkescwq3mip", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmmh8fr9m0y", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc1w9jub1c0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkp8firqbb6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thx0lz4wj1c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thniocbsztv", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9o84ji1uo1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqtv1htzurm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tptq5v45lwh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkuco7jlv1g", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcdb96by939", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thl2m726i5g", "observations": [{"kind": "line_count", "show_text": "The Outsiders", "show": "The Outsiders", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "count": 12, "count_qual": "at_least"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpyhubu1lpg", "observations": [{"kind": "attempt", "show_text": "Galileo", "show": "Galileo", "perf_date": "2026-12-06", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "arrival_time": "09:30", "outcome": "got_rush"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tn8xoq2xc0y", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqwi5ho55kw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19taopulffkw4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thsqm3u6fs5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcxu5idkz1c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19te5rdjawn4x", "observations": [{"kind": "attempt", "perf": "unknown", "rush_type": "unknown", "secondhand": false, "confidence": "low", "needs_context": false, "seat": "center row F", "outcome": "got_rush"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc0yhr686m9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tke16z4oznk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbu1sx24ark", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqzilv7k7sz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbqqk8tod50", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thlk46srgbo", "observations": [{"kind": "attempt", "show_text": "Maybe Happy Ending", "show": "Maybe Happy Ending", "perf": "unknown", "rush_type": "digital", "secondhand": true, "confidence": "medium", "needs_context": false, "seat": "house left front row mezzanine", "outcome": "got_rush", "tickets": 1}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tquxsf36zcw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbsehtyb5ac", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ta0oi7zeupx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcczo0e5u1t", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqzbd553la8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcxp89xxz7l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqu7l1lyhs0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdlxirqg0f8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thybeg8vlur", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thwmcb2cfoh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thzcu82theq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkgmejgqbut", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbx9rwr9w1x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tm955w46rkx", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbpfy8kqirp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjio3rtgew2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbw2qyr7ts2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thyj3hqplr7", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc3ozqzucg5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thggt7otaoz", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t88j9rmp7oj", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbuxmjtvhxh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ta0g3aipwtf", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbth039ord1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tby5qr25nr9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thzz3m3u6p1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkh3vi3bcg4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcceof4mlb6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbva4yoi0zm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19taukh7woq0z", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiuadowwx2c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thl5iyj4ew0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tf3uy7vrx8j", "observations": [{"kind": "supply", "perf_date": "2026-11-30", "perf": "unknown", "rush_type": "unknown", "secondhand": false, "confidence": "low", "needs_context": false, "time": "08:54", "stated_count": 5, "stated_qual": "total"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkicwsm903o", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqx67cjtchs", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiqr28fi82q", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbw8zl2rh50", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti00oqczvqb", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thwkoollizk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbtefme0682", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tig985brfxc", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbx7btsf7ut", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tir5vguflgg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tm6gmf5v9y9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbr2qqvzdds", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqwk8ukv538", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmba530vllt", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc1dlfnm83l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbljh20jrb5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcasskul401", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdelsj5v1up", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqb455hr1i9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thv4lkjlba9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbvycya77up", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmatxmh7d0j", "observations": [{"kind": "line_count", "show_text": "Chicago", "show": "Chicago", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:33", "count": 1, "count_qual": "exact"}, {"kind": "line_count", "show_text": "Chicago", "show": "Chicago", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "09:40", "count": 1, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thw16w6byaq", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmy79nll6sj", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thulesm7ihw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tfxf0d3dc1u", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19te045kyf8u8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpvavkadjj6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tkj1y3wjbur", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thwp786qfs5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbqcjj29lz7", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tiupeb1agkk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdyaczm2gpu", "observations": [{"kind": "attempt", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "low", "needs_context": false, "line_position": 5, "outcome": "got_rush", "seat": "second row on the left"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqyvlesnmv5", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdce8dw6yv8", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc2hfq27dep", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbrhnzl1ls2", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqwocdp7yit", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tp63fbsdzlu", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9owx8dguox", "observations": [{"kind": "attempt", "show_text": "Oh Mary", "show": "Oh, Mary!", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "08:00", "line_position": 9, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Oh Mary", "show": "Oh, Mary!", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "08:04", "count": 10, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tnchw7cz739", "observations": [{"kind": "attempt", "show_text": "spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "10:45", "line_position": 6, "outcome": "got_rush", "tickets": 1}, {"kind": "line_count", "show_text": "spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "high", "needs_context": false, "time": "08:00", "count": 1, "count_qual": "exact"}, {"kind": "line_count", "show_text": "spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "high", "needs_context": false, "time": "09:30", "count": 4, "count_qual": "exact"}, {"kind": "line_count", "show_text": "spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": true, "confidence": "high", "needs_context": false, "time": "10:30", "count": 5, "count_qual": "exact"}, {"kind": "supply", "show_text": "spring awakening", "show": "Spring Awakening", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "remaining", "stated_count": 1, "time": "10:45"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thfiet2tjs3", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbzoo3psj9g", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6rx3laihs0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc8f13k8mtd", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tatyp6bagn9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbya8wvlpxd", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbsfjbkp4zp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcbfto9b1j9", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tokiqmy82cl", "observations": [{"kind": "supply", "rush_type": "sro", "secondhand": false, "confidence": "low", "needs_context": true, "sro_offered": "yes"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thjdp222nvm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ths85bk0foh", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbuorabbv5u", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbwo7t9hyf7", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thgqwwzttus", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t890hinioow", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbx2dczu4jp", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tquctkkblvk", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thi9zh9368w", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19timb62c7ntv", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t88293k9lic", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tg1or4j5zd0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t6hzuhiomrp", "observations": [{"kind": "attempt", "show_text": "inter Alia", "perf_date": "2026-11-25", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "10:40", "outcome": "got_rush", "seat": "orchestra 103B"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc9a41zrkhw", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tlpkmt0zqjo", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpyeejr6phe", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thj57ghj4o4", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thgv7h75ahs", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tecnpsrns3k", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thhh7n2euea", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc0jl9uawld", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbv3sh1d9c0", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc4dc6rj5hg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19ti6sxlu6u00", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tpvogbf5737", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tknzdieluuc", "observations": [{"kind": "attempt", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-12-03", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "10:30", "line_position": 2, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Spring Awakening", "show": "Spring Awakening", "perf_date": "2026-12-03", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "11:45", "count": 2, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thlep418f35", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tivhiw58z1c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thj6l7hh7xg", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqxk3axxvnm", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thakkxlou9x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdr6e8bi96o", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqdeh0mqdr6", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tjflz4ohaox", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tage22g8m85", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tmf58zkx4tg", "observations": [{"kind": "supply", "perf_date": "2026-12-04", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "stated_qual": "remaining"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tdy8zifh0dc", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thoqufanuci", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tc5s9hfq35x", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tcabdj2g3ur", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbr2wzllj7l", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbu5cayge4k", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbr5trv99xf", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbqthadyi6c", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tby98vxtmrn", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19t9u3deui7hh", "observations": [{"kind": "attempt", "show_text": "Paranormal Activity", "show": "Paranormal Activity", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "arrival_time": "09:42", "line_position": 9, "outcome": "unknown"}, {"kind": "line_count", "show_text": "Paranormal Activity", "show": "Paranormal Activity", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "high", "needs_context": false, "time": "10:00", "count": 22, "count_qual": "exact"}, {"kind": "line_count", "show_text": "MJ", "show": "MJ: The Musical", "perf_date": "2026-11-27", "perf": "unknown", "rush_type": "general", "secondhand": false, "confidence": "medium", "needs_context": false, "time": "10:00", "count": 5, "count_qual": "exact"}], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tbv7r20yr2d", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tqvsjc5lp4w", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tipklyyxm5e", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thx5hxc66w1", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19thsz00ulyeb", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}
+{"comment_id": "19tos94y8s8ht", "observations": [], "batch": "msgbatch_017kSRjwAKXf5dpp5AAFiQsi", "model": "claude-haiku-5-5"}

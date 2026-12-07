@@ -165,8 +165,9 @@ for i, (head, body, color) in enumerate([
         ("TICKETS RELEASED", "A hierarchical Bayesian negative-binomial model (NumPyro, NUTS) learns from exact "
                              "counts plus censored clues: \"got one at #N\" means at least N; \"sold out before me at "
                              "#N\" means fewer than N. Shows share information, so thin shows borrow strength.", TEAL),
-        ("YOUR CHANCE", "Combine the two: simulate the line at your arrival time and the day's ticket supply, and "
-                        "count the share of scenarios where your spot still gets a ticket.", PINK)]):
+        ("YOUR CHANCE", "Monte Carlo: the Bayesian model's 1,200 posterior draws each simulate that morning's "
+                        "ticket supply; your chance is the share of simulated mornings where your spot in line "
+                        "still gets a ticket.", PINK)]):
     x = Inches(.6 + i * 4.2)
     box = s.shapes.add_shape(1, x, Inches(2.0), Inches(3.9), Inches(3.9))
     box.fill.solid()
