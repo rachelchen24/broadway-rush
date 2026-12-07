@@ -1746,3 +1746,9 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - README: added the live site link (bwayrush.therachelchen.com).
 - Old preliminary `poster.html` and its PDFs left in place.
 - **Landscape version (Andrew: both orientations work):** `presentation/poster-36x24.html` → `broadway-rush-poster-36x24.pdf` (36 × 24 in). Header holds the sign, the 4 stat tiles and both QR codes; five columns (widths 1.4/1/1.3/1.05/1.05 fr, picked by measuring so the columns end within ~1.4 in of each other); app column uses a taller Chicago screenshot (`print/01_app_show_page_tall.png`). Preview PNG `presentation/poster-36x24-preview.png`.
+
+## 2026-12-07 ~01:10 ET — Final data refresh before the Expo (Rachel OK'd)
+- Reddit: +109 posts (archive slow, ~20 min), comments → AI read 494 comments (50 chunks, 0 failed, $0.01) → second check (keep 84, fix 18, drop 23, $0.01; project total $3.20) → `reports_v3.csv` **15,204 observations** (+102) from 8,889 comments.
+- Grosses: Playbill through week ending Nov 29 (131 weeks). BroadwayWorld returned an empty week list (`IndexError` in `scrape_grosses`; likely a page change on their side); skipped, since it's only the cross-check source and the model reads Playbill.
+- Ticketmaster snapshot Dec 7 00:13 ET (387 performances at 48 theaters); `catalog build` (13,498 reports on 113 shows, 121/121 policies matched); `model.table` (last date Dec 6); `sync --predict` (230.8 s).
+- Site: predictions made 2026-12-07 01:06 ET for **Dec 7 – Dec 14** (6–37 shows a day; Monday Dec 7 has 6), reports through Dec 6; Popularity data carried over (28 of 34 shows on Dec 8). Model unchanged (same 14 inputs, same ticket model, same locked-month scores); poster numbers stay "data through Nov 25".
