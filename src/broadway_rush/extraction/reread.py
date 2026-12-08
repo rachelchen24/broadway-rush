@@ -10,7 +10,8 @@ that re-extracted from scratch with this context invented reports and scored wor
     py -m broadway_rush.extraction.reread full --dry-run
     py -m broadway_rush.extraction.reread full
     py -m broadway_rush.extraction.reread collect
-    py -m broadway_rush.extraction.reread reports    # -> data/processed/reports_v3.csv, label_audit.csv
+    py -m broadway_rush.extraction.reread reports    # -> data/processed/reports_v3.csv + reports.csv, label_audit.csv
+                                                     #    (then `catalog build` adds show_id to reports.csv)
 
 The first pass stays untouched in data/interim/extractions.jsonl. Every change is kept with its reason in
 label_audit.csv. Pilots are scored against the human-reviewed labels with broadway_rush.extraction.score.
@@ -38,6 +39,7 @@ FIRST_PASS = INTERIM / "extractions.jsonl"
 CHECKED = INTERIM / "extractions_checked.jsonl"
 BATCHES = INTERIM / "batches_checked"
 REPORTS = ROOT / "data" / "processed" / "reports_v3.csv"
+MODEL_REPORTS = ROOT / "data" / "processed" / "reports.csv"  # what model.table and model.predict read
 AUDIT = ROOT / "data" / "processed" / "label_audit.csv"
 BUDGET_USD = 6.49  # project total: the $1.49 spent before this pass plus the $5 Rachel approved on 2026-11-06
 PILOT_CAP_USD = 0.60
@@ -402,8 +404,9 @@ def reports(args):
     bodies = df.comment_id.map(c.body).fillna("")
     df["at_opening"] = (df.kind.eq("line_count") & df["count"].notna() & df.time.isna() & bodies.str.contains(OPENING_RE))
     df.to_csv(REPORTS, index=False)
+    df.to_csv(MODEL_REPORTS, index=False)  # the model's input; run `catalog build` next to add show_id
     pd.DataFrame(audit_rows).to_csv(AUDIT, index=False)
-    print(f"wrote {REPORTS}: {len(df):,} observations from {df.comment_id.nunique():,} comments")
+    print(f"wrote {REPORTS} and {MODEL_REPORTS.name}: {len(df):,} observations from {df.comment_id.nunique():,} comments")
     if audit_rows:
         print(pd.DataFrame(audit_rows).verdict.value_counts().to_string())
 

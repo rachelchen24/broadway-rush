@@ -3,7 +3,10 @@
     py -m broadway_rush.extraction.batch full --dry-run   # count + cost estimate, sends nothing
     py -m broadway_rush.extraction.batch full             # submit one batch of all not-yet-extracted comments
     py -m broadway_rush.extraction.batch collect          # poll; when done, validate + save results
-    py -m broadway_rush.extraction.batch reports          # -> data/processed/reports.csv
+    py -m broadway_rush.extraction.batch reports          # -> data/processed/reports_first_pass.csv (unchecked)
+
+The model reads data/processed/reports.csv, which only `extraction.reread reports` writes (the checked reports).
+This step used to write reports.csv too, so every refresh put the unchecked first pass back under the model.
 
 Extracted comments are appended to data/interim/extractions.jsonl (one line per comment) and never sent again,
 so later runs only pay for new comments. Chunks that fail validation are simply left unextracted; the next
@@ -27,7 +30,7 @@ from broadway_rush.extraction.run import (CHUNK, HARD_STOP_USD, INTERIM, LABEL_C
 
 EXTRACTIONS = INTERIM / "extractions.jsonl"
 BATCHES = INTERIM / "batches"
-REPORTS = ROOT / "data" / "processed" / "reports.csv"
+REPORTS = ROOT / "data" / "processed" / "reports_first_pass.csv"  # never reports.csv: that's the model's checked input
 PILOT_TAG = "pilot:holdout_v2"   # per-comment cost for the estimate comes from this pilot run
 SAFETY = 1.5                     # submit only if estimate x SAFETY still fits under the hard stop
 SEED = 11
@@ -171,7 +174,7 @@ def main():
     f.add_argument("--dry-run", action="store_true")
     f.add_argument("--limit", type=int, help="only this many comments (for a test batch)")
     sub.add_parser("collect", help="check on submitted batches; save results when done")
-    sub.add_parser("reports", help="build data/processed/reports.csv")
+    sub.add_parser("reports", help="build data/processed/reports_first_pass.csv")
     args = ap.parse_args()
     {"full": full, "collect": collect, "reports": reports}[args.cmd](args)
 

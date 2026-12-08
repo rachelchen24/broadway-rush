@@ -10,6 +10,7 @@ model_line.csv, model_cutoff.csv, model_outcomes.csv and model_funnel.json to da
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -129,6 +130,8 @@ def clock_hours(s: pd.Series) -> pd.Series:
 
 def base_reports(funnel: dict) -> pd.DataFrame:
     r = pd.read_csv(PROCESSED / "reports.csv", low_memory=False)
+    if "at_opening" not in r:  # only the checked reports (extraction.reread reports) have this column
+        sys.exit("reports.csv is the unchecked first pass. Run `extraction.reread reports`, then `catalog build`.")
     funnel["all_observations"] = len(r)
     r = drop_special(r, funnel)  # one-off events (registry/special_rush_days.csv), Rachel 2026-11-18
     r = r[r.rush_type == "general"]
