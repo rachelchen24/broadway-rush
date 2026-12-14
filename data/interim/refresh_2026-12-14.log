@@ -1,0 +1,248 @@
+=== 09:21:31 broadway_rush.scrapers.reddit posts
+09:21:39 WARNING retry 1/8 in 23s (Timeout. Maybe slow down a bit)
+09:22:04 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+09:23:11 WARNING retry 1/8 in 50s (Timeout. Maybe slow down a bit)
+09:24:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+09:25:07 WARNING retry 1/8 in 54s (Timeout. Maybe slow down a bit)
+09:26:14 INFO bot posts: 844 (843 daily threads, 1 other)
+09:26:14 INFO   other bot post: Broadway Rush Ticket Availability List
+09:26:15 INFO r/Broadway: scanning from 2026-12-06T23:51:36-05:00
+09:26:16 WARNING retry 1/8 in 46s (Timeout. Maybe slow down a bit)
+09:27:07 WARNING retry 1/8 in 55s (Timeout. Maybe slow down a bit)
+09:28:03 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+09:29:04 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+09:29:25 WARNING retry 1/8 in 37s (Timeout. Maybe slow down a bit)
+09:30:10 INFO r/Broadway: up to 2026-12-14, scanned 406, matched 49 (24 requests total)
+09:30:10 INFO r/musicals: scanning from 2026-12-06T23:38:03-05:00
+09:30:14 WARNING retry 1/8 in 48s (Timeout. Maybe slow down a bit)
+09:31:03 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+09:32:04 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+09:32:21 WARNING retry 4/8 in 32s (Timeout. Maybe slow down a bit)
+09:32:54 WARNING retry 5/8 in 65s (Timeout. Maybe slow down a bit)
+09:34:04 INFO r/musicals: up to 2026-12-14, scanned 170, matched 4 (31 requests total)
+09:34:04 INFO r/AskNYC: scanning from 2026-12-07T00:03:21-05:00
+09:34:11 WARNING retry 1/8 in 52s (Timeout. Maybe slow down a bit)
+09:35:10 WARNING retry 1/8 in 52s (Timeout. Maybe slow down a bit)
+09:36:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+09:37:06 INFO r/AskNYC: up to 2026-12-14, scanned 469, matched 5 (39 requests total)
+09:37:06 INFO r/nyc: scanning from 2026-12-06T23:59:20-05:00
+09:37:12 WARNING retry 1/8 in 49s (Timeout. Maybe slow down a bit)
+09:38:04 WARNING retry 2/8 in 60s (Timeout. Maybe slow down a bit)
+09:39:04 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+09:39:23 WARNING retry 4/8 in 32s (Timeout. Maybe slow down a bit)
+09:40:07 INFO r/nyc: up to 2026-12-14, scanned 596, matched 6 (49 requests total)
+09:40:07 INFO r/Hadestown: scanning from 2026-12-06T21:32:01-05:00
+09:40:11 INFO r/Hadestown: up to 2026-12-14, scanned 26, matched 0 (50 requests total)
+09:40:11 INFO r/wicked: scanning from 2026-12-06T18:01:38-05:00
+09:40:15 INFO r/wicked: up to 2026-12-14, scanned 22, matched 1 (51 requests total)
+09:40:15 INFO r/SixTheMusical: scanning from 2026-12-06T11:43:37-05:00
+09:40:16 WARNING retry 1/8 in 46s (Timeout. Maybe slow down a bit)
+09:41:03 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+09:42:04 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+09:42:24 INFO r/SixTheMusical: up to 2026-12-13, scanned 11, matched 0 (55 requests total)
+09:42:24 INFO r/andjuliet: scanning from 2026-12-06T21:18:40-05:00
+09:42:26 INFO r/andjuliet: up to 2026-12-06, scanned 1, matched 0 (56 requests total)
+09:42:26 INFO r/hamiltonmusical: scanning from 2026-12-06T21:30:31-05:00
+09:42:28 WARNING retry 1/8 in 35s (Timeout. Maybe slow down a bit)
+09:43:05 WARNING retry 2/8 in 57s (Timeout. Maybe slow down a bit)
+09:44:03 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+09:44:23 INFO r/hamiltonmusical: up to 2026-12-13, scanned 21, matched 1 (60 requests total)
+09:44:23 INFO r/TheOutsidersMusical: scanning from 2026-09-07T00:38:57-04:00
+09:44:24 WARNING retry 1/8 in 38s (Timeout. Maybe slow down a bit)
+09:45:03 WARNING retry 2/8 in 60s (Timeout. Maybe slow down a bit)
+09:46:04 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+09:46:22 WARNING retry 4/8 in 33s (Timeout. Maybe slow down a bit)
+09:46:57 INFO r/TheOutsidersMusical: up to 2026-09-07, scanned 1, matched 0 (65 requests total)
+09:46:57 INFO r/BroadwayTickets: scanning from 2026-02-06T23:01:22-05:00
+09:47:00 INFO r/BroadwayTickets: up to 2026-02-06, scanned 1, matched 0 (66 requests total)
+09:47:00 INFO posts.csv: 14299 rows (72 new), 66 requests
+=== 09:47:00 broadway_rush.scrapers.reddit comments
+09:47:02 INFO 59 posts to fetch (8509 already done, 969 skipped with 0 comments, 156564 comments on disk)
+09:47:04 WARNING retry 1/8 in 59s (Timeout. Maybe slow down a bit)
+09:48:05 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+09:49:03 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+09:49:21 WARNING retry 4/8 in 33s (Timeout. Maybe slow down a bit)
+09:49:59 WARNING retry 1/8 in 3s (Timeout. Maybe slow down a bit)
+09:50:08 WARNING retry 1/8 in 54s (Timeout. Maybe slow down a bit)
+09:51:03 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+09:52:03 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+09:52:27 WARNING retry 1/8 in 36s (Timeout. Maybe slow down a bit)
+09:53:04 WARNING retry 2/8 in 57s (Timeout. Maybe slow down a bit)
+09:54:03 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+09:54:21 WARNING retry 4/8 in 32s (Timeout. Maybe slow down a bit)
+09:55:08 WARNING retry 1/8 in 54s (Timeout. Maybe slow down a bit)
+09:56:10 WARNING retry 1/8 in 52s (Timeout. Maybe slow down a bit)
+09:57:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+09:58:04 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+09:58:21 WARNING retry 4/8 in 32s (Timeout. Maybe slow down a bit)
+09:58:57 WARNING retry 1/8 in 5s (Timeout. Maybe slow down a bit)
+09:59:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+10:00:03 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+10:00:32 WARNING retry 1/8 in 30s (Timeout. Maybe slow down a bit)
+10:01:10 WARNING retry 1/8 in 53s (Timeout. Maybe slow down a bit)
+10:02:06 WARNING retry 1/8 in 56s (Timeout. Maybe slow down a bit)
+10:03:04 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+10:04:05 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+10:04:23 WARNING retry 4/8 in 33s (Timeout. Maybe slow down a bit)
+10:04:58 WARNING retry 5/8 in 64s (Timeout. Maybe slow down a bit)
+10:06:02 WARNING retry 6/8 in 121s (Timeout. Maybe slow down a bit)
+10:08:04 WARNING retry 7/8 in 121s (Timeout. Maybe slow down a bit)
+10:10:06 WARNING retry 8/8 in 120s (Timeout. Maybe slow down a bit)
+10:12:08 ERROR skipping post 1yh0fmh: giving up after 8 retries: https://arctic-shift.photon-reddit.com/api/comments/search {'link_id': '1yh0fmh', 'fields': 'id,link_id,parent_id,author,created_utc,score,body', 'limit': 100, 'sort': 'asc', 'after': 1796849046}
+10:12:10 WARNING retry 1/8 in 53s (Timeout. Maybe slow down a bit)
+10:13:04 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+10:14:04 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+10:14:22 WARNING retry 4/8 in 32s (Timeout. Maybe slow down a bit)
+10:15:00 WARNING retry 1/8 in 3s (Timeout. Maybe slow down a bit)
+10:15:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+10:16:03 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+10:16:27 INFO 25/59 posts, +121 comments, ~40 min left
+10:16:28 WARNING retry 1/8 in 34s (Timeout. Maybe slow down a bit)
+10:17:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+10:18:06 WARNING retry 1/8 in 57s (Timeout. Maybe slow down a bit)
+10:19:07 WARNING retry 1/8 in 55s (Timeout. Maybe slow down a bit)
+10:20:17 WARNING retry 1/8 in 46s (Timeout. Maybe slow down a bit)
+10:21:04 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+10:22:05 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+10:22:25 WARNING retry 1/8 in 38s (Timeout. Maybe slow down a bit)
+10:23:04 WARNING retry 2/8 in 57s (Timeout. Maybe slow down a bit)
+10:24:06 WARNING retry 1/8 in 57s (Timeout. Maybe slow down a bit)
+10:25:05 WARNING retry 1/8 in 57s (Timeout. Maybe slow down a bit)
+10:26:12 WARNING retry 1/8 in 50s (Timeout. Maybe slow down a bit)
+10:27:11 WARNING retry 1/8 in 52s (Timeout. Maybe slow down a bit)
+10:28:15 WARNING retry 1/8 in 48s (Timeout. Maybe slow down a bit)
+10:29:09 WARNING retry 1/8 in 53s (Timeout. Maybe slow down a bit)
+10:30:03 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+10:31:09 WARNING retry 1/8 in 54s (Timeout. Maybe slow down a bit)
+10:32:08 WARNING retry 1/8 in 55s (Timeout. Maybe slow down a bit)
+10:33:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+10:34:04 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+10:34:22 WARNING retry 4/8 in 33s (Timeout. Maybe slow down a bit)
+10:34:56 WARNING retry 5/8 in 65s (Timeout. Maybe slow down a bit)
+10:36:03 WARNING retry 6/8 in 120s (Timeout. Maybe slow down a bit)
+10:38:04 WARNING retry 7/8 in 120s (Timeout. Maybe slow down a bit)
+10:40:13 WARNING retry 1/8 in 49s (Timeout. Maybe slow down a bit)
+10:41:06 INFO 50/59 posts, +550 comments, ~10 min left
+10:41:08 WARNING retry 1/8 in 54s (Timeout. Maybe slow down a bit)
+10:42:06 WARNING retry 1/8 in 57s (Timeout. Maybe slow down a bit)
+10:43:04 WARNING retry 2/8 in 59s (Timeout. Maybe slow down a bit)
+10:44:04 WARNING retry 3/8 in 16s (Timeout. Maybe slow down a bit)
+10:44:35 WARNING retry 1/8 in 28s (Timeout. Maybe slow down a bit)
+10:45:07 WARNING retry 1/8 in 55s (Timeout. Maybe slow down a bit)
+10:46:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+10:47:03 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+10:47:24 WARNING retry 1/8 in 39s (Timeout. Maybe slow down a bit)
+10:48:04 WARNING retry 2/8 in 58s (Timeout. Maybe slow down a bit)
+10:49:03 WARNING retry 3/8 in 17s (Timeout. Maybe slow down a bit)
+10:49:23 INFO 59/59 posts, +599 comments, ~0 min left
+10:49:23 INFO done: +599 comments, 133 requests, 1 posts skipped (rerun to retry them): 1yh0fmh
+=== 10:49:24 broadway_rush.extraction.batch full
+to extract: 240 comments in 24 requests ({'keyword_match': 210, 'daily_thread': 30})
+estimated cost: $0.02 (batch price) | spent so far $3.20 | hard stop $8.00
+submitted batch msgbatch_0125DL7Thutkgnb3frukPcgX (in_progress); run `collect` to check on it
+=== 10:49:50 broadway_rush.extraction.batch collect
+msgbatch_0125DL7Thutkgnb3frukPcgX: in_progress | processing 24, succeeded 0, errored 0, expired 0
+=== 10:50:00 broadway_rush.extraction.batch reports
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\data\processed\reports_first_pass.csv: 18,866 observations from 10,657 comments (48,688 extracted comments had none)
+kind
+line_count    9165
+attempt       6838
+supply        2863
+=== 10:50:19 broadway_rush.extraction.reread full --pilot-tag check_hand
+to check: 0 comments in 0 requests | claude-haiku-5-5 effort low | estimate $0.00 | spent $3.20 | budget $6.49
+nothing sent
+=== 10:50:34 broadway_rush.extraction.reread collect
+=== 10:50:44 broadway_rush.extraction.reread reports
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\data\processed\reports_v3.csv and reports.csv: 15,204 observations from 8,889 comments
+verdict
+keep    10641
+fix      4563
+drop     3662
+=== 10:51:00 broadway_rush.scrapers.playbill grosses
+10:51:02 INFO 132 weeks since 2024-06-02 (2024-06-02 to 2026-12-06), 1 to fetch
+10:51:04 INFO 1/1 weeks fetched (last 2026-12-06: 36 shows)
+10:53:11 INFO wrote grosses_playbill.csv: 4274 rows, 132 weeks, 127 productions
+10:53:11 INFO 2 requests
+=== 10:53:11 broadway_rush.scrapers.broadwayworld grosses
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\rache\.0Documents\Projects\broadway-rush\src\broadway_rush\scrapers\broadwayworld.py", line 121, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\rache\.0Documents\Projects\broadway-rush\src\broadway_rush\scrapers\broadwayworld.py", line 114, in main
+    scrape_grosses(client)
+    ~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\rache\.0Documents\Projects\broadway-rush\src\broadway_rush\scrapers\broadwayworld.py", line 81, in scrape_grosses
+    log.info("%d weeks since %s (%s to %s), %d to fetch", len(weeks), START_WEEK, weeks[0], weeks[-1], len(todo))
+                                                                                  ~~~~~^^^
+IndexError: list index out of range
+BWW grosses failed (cross-check only), continuing
+=== 10:53:14 broadway_rush.catalog build
+shows.csv: 127 productions (3 without a type)
+reports with a show name: 13,640
+show_match
+name            13051
+not_broadway      212
+unmatched         196
+outside_run       124
+fuzzy              55
+name+date           2
+-> 13,382 reports (96.1% of named) mapped to 116 shows
+policy shows matched: 121/121
+=== 10:53:19 broadway_rush.model.table
+{
+  "comments_scanned": 157163,
+  "attempts_wider_count": 1507,
+  "attempts_wider_share_got": 0.8726,
+  "all_observations": 15204,
+  "special_events_removed": 40,
+  "in_person_general_rush": 12960,
+  "mapped_to_a_broadway_show": 11734,
+  "not_low_confidence": 10930,
+  "stated_valid_date_from_june_2024": 10409,
+  "date_within_2_days_before_to_14_days_after_the_comment": 9796,
+  "date_inside_the_shows_run": 9795,
+  "times_corrected_from_pm_to_am": 42,
+  "line_points_with_a_time_and_number": 7661,
+  "line_points_before_opening": 7114,
+  "line_points_after_dropping_duplicates": 6844,
+  "cutoff_show_days_contradictory_dropped": 6,
+  "cutoff_show_days": 961,
+  "cutoff_sold_out_days": 122,
+  "cutoff_sold_out_caps": 41,
+  "cutoff_sold_out_caps_new_days": 20,
+  "cutoff_stated_count": 161,
+  "cutoff_lower_only": 700,
+  "cutoff_upper_only": 89,
+  "cutoff_both_bounds": 11,
+  "outcomes_arrived_before_opening_known_result": 876,
+  "outcomes_share_got_a_ticket": 0.8573,
+  "line_show_days": 3571,
+  "line_shows": 87,
+  "cutoff_shows": 74,
+  "first_date": "2024-06-01",
+  "last_date": "2026-12-06"
+}
+=== 10:55:10 broadway_rush.sync --predict
+Already up to date.
+tkts: 7 new snapshots
+10:56:05 wrote tkts.csv: 16730 rows from 229 snapshots with rows (251 cached files)
+ticketmaster: 14 new snapshots
+10:58:46 wrote ticketmaster_events.csv: 34178 rows; latest snapshot: 439 Broadway performances at 52 theaters, statuses {'onsale': np.int64(439)}
+Newest tkts snapshot: Dec 10, 06:13 AM ET
+Warning: that's 101 hours old, so the daily job may be missing data. Check Actions.
+Newest ticketmaster snapshot: Dec 13, 11:54 PM ET
+Updating predictions (about 8 minutes)...
+10:59:33 Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.
+10:59:33 Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.
+final fit: line 4.2 s, cutoff 221.1 s {'max_r_hat': 1.004, 'min_ess': 519, 'divergences': 0, 'attempts': 1, 'converged': True} phi 1.77
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\web\data\predictions.json days 7 {'2026-12-14': 7, '2026-12-15': 32, '2026-12-16': 32, '2026-12-17': 35, '2026-12-18': 36, '2026-12-19': 36, '2026-12-20': 36} in 275.4 s
+1 Galileo                        GO 0.918 09:45 [2, 25] None reports ['Low confidence']
+1 The Great Gatsby               GO 0.915 09:45 [2, 25] 40.0 policy []
+1 Downstate                      GO 0.902 09:45 [2, 25] None reports ['Low confidence']
+1 Chicago                        Maybe 0.608 06:45 [2, 25] 49.0 policy []
+2 SIX: The Musical                  None 49.0 policy []
+3 Harry Potter and the Cursed Ch    None None none []
+3 Here There Are Blueberries        None 49.0 none ['Digital rush 11 AM']
+=== 11:03:38 ALL DONE

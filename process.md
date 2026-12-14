@@ -1758,3 +1758,12 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - **Fix:** `batch reports` now writes `data/processed/reports_first_pass.csv`; `reread reports` writes `reports_v3.csv` and `reports.csv`; `model.table` stops with a message if `reports.csv` has no `at_opening` column (only the checked reports have it). The Dec 7 first-pass file was kept as `reports_first_pass.csv`.
 - **Rebuilt:** `reread reports` (15,204 observations from 8,889 comments) → `catalog build` (13,382 reports, 96.1% of named, on 116 shows) → `model.table` (6,844 line points on 3,571 show-days, 87 shows; 961 ticket show-days: 161 stated, 700 at least, 89 at most, 11 both; 876 attempts, 85.7% got one) → predictions refit 2026-12-08 12:13 ET for Dec 9–14 (max R-hat 1.004, 0 divergences; log `data/interim/predict_2026-12-08_cleaned.log`).
 - **Effect on Sat Dec 12 (17 shows with full predictions):** chance at 9:00 moved by a median of 3 points, at most 9 (Chicago 72% → 63%, GO → Maybe). The Outsiders Maybe → GO. Wanted now gets a full prediction (18 shows).
+
+## 2026-12-14 — Refresh (Rachel: "run a refresh")
+- Reddit: +72 posts, +599 comments (archive timed out a lot; 1 post skipped, 1yh0fmh). AI read 240 comments (24 chunks, 0 failed, $0.01) → second check of 41 comments (keep 44, fix 21, drop 15 observations, under $0.01; project total $3.22) → `reports_v3.csv` / `reports.csv` **15,269 observations** (+65) from 8,925 comments.
+- The first pass ran the steps back to back, so `batch collect` ran before the batch finished and the first refit used the old reports. Collected the batch once it ended, ran the second check, then rebuilt reports → catalog → table → predictions.
+- Grosses: Playbill through week ending Dec 6 (132 weeks). BroadwayWorld still fails (empty week list, same as Dec 7).
+- Catalog: 13,426 reports (96.0% of named) on 117 shows. Table: 6,868 line points, 962 ticket show-days, last date Dec 12.
+- `sync --predict` with the data repo's Dec 13 11:54 PM ET Ticketmaster snapshot (439 performances): predictions made **2026-12-14 11:17 ET for Dec 14 – Dec 20** (7–36 shows a day), max R-hat 1.007, 0 divergences. Logs `data/interim/refresh_2026-12-14*.log`. Model unchanged; refit only.
+- Newest TKTS snapshot is Dec 10 06:13 AM ET: the daily job has saved Ticketmaster every day since but no TKTS board. Rachel to check Actions.
+- README date line updated. Nothing committed.

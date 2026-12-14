@@ -1,0 +1,72 @@
+=== 11:10:19 broadway_rush.extraction.reread reports
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\data\processed\reports_v3.csv and reports.csv: 15,269 observations from 8,925 comments
+verdict
+keep    10685
+fix      4584
+drop     3677
+=== 11:10:36 broadway_rush.catalog build
+shows.csv: 127 productions (3 without a type)
+reports with a show name: 13,694
+show_match
+name            13092
+not_broadway      214
+unmatched         207
+outside_run       124
+fuzzy              55
+name+date           2
+-> 13,426 reports (96.0% of named) mapped to 117 shows
+policy shows matched: 121/121
+=== 11:10:40 broadway_rush.model.table
+{
+  "comments_scanned": 157163,
+  "attempts_wider_count": 1513,
+  "attempts_wider_share_got": 0.8731,
+  "all_observations": 15269,
+  "special_events_removed": 40,
+  "in_person_general_rush": 13023,
+  "mapped_to_a_broadway_show": 11776,
+  "not_low_confidence": 10970,
+  "stated_valid_date_from_june_2024": 10448,
+  "date_within_2_days_before_to_14_days_after_the_comment": 9827,
+  "date_inside_the_shows_run": 9826,
+  "times_corrected_from_pm_to_am": 42,
+  "line_points_with_a_time_and_number": 7688,
+  "line_points_before_opening": 7138,
+  "line_points_after_dropping_duplicates": 6868,
+  "cutoff_show_days_contradictory_dropped": 6,
+  "cutoff_show_days": 962,
+  "cutoff_sold_out_days": 122,
+  "cutoff_sold_out_caps": 41,
+  "cutoff_sold_out_caps_new_days": 20,
+  "cutoff_stated_count": 161,
+  "cutoff_lower_only": 701,
+  "cutoff_upper_only": 89,
+  "cutoff_both_bounds": 11,
+  "outcomes_arrived_before_opening_known_result": 878,
+  "outcomes_share_got_a_ticket": 0.8576,
+  "line_show_days": 3587,
+  "line_shows": 88,
+  "cutoff_shows": 75,
+  "first_date": "2024-06-01",
+  "last_date": "2026-12-12"
+}
+=== 11:12:24 broadway_rush.sync --predict
+Already up to date.
+tkts: 0 new snapshots
+ticketmaster: 0 new snapshots
+Newest tkts snapshot: Dec 10, 06:13 AM ET
+Warning: that's 101 hours old, so the daily job may be missing data. Check Actions.
+Newest ticketmaster snapshot: Dec 13, 11:54 PM ET
+Updating predictions (about 8 minutes)...
+11:12:59 Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.
+11:12:59 Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.
+final fit: line 1.4 s, cutoff 228.6 s {'max_r_hat': 1.007, 'min_ess': 652, 'divergences': 0, 'attempts': 1, 'converged': True} phi 1.77
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\web\data\predictions.json days 7 {'2026-12-14': 7, '2026-12-15': 32, '2026-12-16': 32, '2026-12-17': 35, '2026-12-18': 36, '2026-12-19': 36, '2026-12-20': 36} in 274.5 s
+1 The Great Gatsby               GO 0.921 09:45 [2, 25] 40.0 policy []
+1 Galileo                        GO 0.919 09:45 [2, 25] None reports ['Low confidence']
+1 Downstate                      GO 0.887 09:45 [2, 25] None reports ['Low confidence']
+1 Chicago                        Maybe 0.577 06:45 [2, 25] 49.0 policy []
+2 SIX: The Musical                  None 49.0 policy []
+3 Harry Potter and the Cursed Ch    None None none []
+3 Here There Are Blueberries        None 49.0 none ['Digital rush 11 AM']
+=== 11:17:09 ALL DONE
