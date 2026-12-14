@@ -139,18 +139,24 @@ def calibration(got, p) -> list:
 
 
 def run(per_person: float, line_only: bool, features: list[str], months: list[str], tag: str, seed: int = 0,
-        phi_prior=(2.0, 0.4), soldout: bool = False):
+        phi_prior=(2.0, 0.4), soldout: bool = False, extra: pd.DataFrame | None = None, train_extra: bool = False):
+    """extra: more line points (e.g. model_line_rushreport.csv). Always scored on their own as a second test set
+    ("line_combo_extra"); with train_extra they also join each month's training data. The main test set never
+    changes, so scores stay comparable with runs that had no extra points."""
     rng = np.random.default_rng(seed)
     t = load_tables(raw_cutoff=True)
     from broadway_rush.model.table import with_soldout
     cut = tickets_bounds(with_soldout(t["cutoff"], False), per_person)  # test labels: never change
     # Training labels: with --soldout, also "sold out at T, N in line within 2 h" caps (Rachel 2026-11-23)
     cut_fit = tickets_bounds(with_soldout(t["cutoff"], soldout), per_person)
-    windows, preds_line, preds_ticket, preds_outcome = [], [], [], []
+    windows, preds_line, preds_ticket, preds_outcome, preds_extra = [], [], [], [], []
     started = time.time()
     for month in months:
         t0 = time.time()
         line_train, line_test = split(t["line"], month)
+        extra_train, extra_test = split(extra, month) if extra is not None else (None, None)
+        if train_extra and extra_train is not None:
+            line_train = pd.concat([line_train, extra_train], ignore_index=True)
         cut_train, cut_test = split(cut, month)
         cut_fit_train = split(cut_fit, month)[0]
         out_train, out_test = split(t["outcomes"], month)
@@ -183,6 +189,18 @@ def run(per_person: float, line_only: bool, features: list[str], months: list[st
         preds_line.append(line_test[["show_id", "date", "hours_before", "people", "weight"]].assign(
             month=month, combo_med=med, combo_lo=lo, combo_hi=hi, lookup_med=lk_line.med, lookup_lo=lk_line.lo,
             lookup_hi=lk_line.hi))
+        if extra_test is not None and len(extra_test):
+            emu = lm.mean(extra_test)
+            elo, ehi = lm.interval(emu)
+            emed = lm.interval(emu, 0.0)[0]
+            elk = lk.line(extra_test)
+            row["line_combo_extra"] = line_score(extra_test.people, emed, elo, ehi, extra_test.weight,
+                                                 extra_test.hours_before)
+            row["line_lookup_extra"] = line_score(extra_test.people, elk.med, elk.lo, elk.hi, extra_test.weight,
+                                                  extra_test.hours_before)
+            preds_extra.append(extra_test[["show_id", "date", "hours_before", "people", "weight"]].assign(
+                month=month, combo_med=emed, combo_lo=elo, combo_hi=ehi, lookup_med=elk.med, lookup_lo=elk.lo,
+                lookup_hi=elk.hi))
 
         if not line_only:
             cm = cutoff_model.fit(cut_fit_train, per_person, seed=seed, phi_prior=phi_prior)
@@ -236,6 +254,14 @@ def run(per_person: float, line_only: bool, features: list[str], months: list[st
         np.average([x["line_combo"]["arrival_error_min"] for x in w], weights=weights))
     res["pooled"]["line_lookup"]["arrival_error_min"] = float(
         np.average([x["line_lookup"]["arrival_error_min"] for x in w], weights=weights))
+    res["train_extra"] = bool(train_extra)
+    if preds_extra:
+        e = pd.concat(preds_extra)
+        res["pooled"]["line_combo_extra"] = line_score(e.people, e.combo_med, e.combo_lo, e.combo_hi, e.weight,
+                                                       e.hours_before)
+        res["pooled"]["line_lookup_extra"] = line_score(e.people, e.lookup_med, e.lookup_lo, e.lookup_hi, e.weight,
+                                                        e.hours_before)
+        e.to_csv(PROCESSED / f"backtest_{tag}_line_extra.csv", index=False)
     if not line_only:
         tick = pd.concat(preds_ticket)
         ex = tick.exact.notna()
@@ -280,6 +306,9 @@ def main():
                     help="v1 = the first model's inputs (tag more1); v2 = every new input (SPEC 2.8 N9 step 1)")
     ap.add_argument("--cutoff", choices=["v1", "v2"], default=None,
                     help="ticket-model inputs; defaults to the --features choice (v1 = the first model's 4)")
+    ap.add_argument("--extra-line", default=None, metavar="CSV",
+                    help="more line points in data/processed (e.g. model_line_rushreport.csv), scored as a second test set")
+    ap.add_argument("--train-extra", action="store_true", help="also train on the --extra-line points")
     a = ap.parse_args()
     if a.line_param:
         from broadway_rush.model import line as line_mod
@@ -296,7 +325,9 @@ def main():
             table.CUTOFF_FEATURES[:] = table.CUTOFF_FEATURES_V2
     features = [f for f in base if f not in a.drop] + (WEATHER_FEATURES if a.weather else [])
     tag = a.tag or (f"pp{a.per_person}" + ("_weather" if a.weather else "") + ("_lineonly" if a.line_only else ""))
-    run(a.per_person, a.line_only, features, sorted(LOCKED) if a.final else DEV, tag, phi_prior=tuple(a.phi_prior), soldout=a.soldout)
+    extra = pd.read_csv(PROCESSED / a.extra_line, parse_dates=["date", "created"]) if a.extra_line else None
+    run(a.per_person, a.line_only, features, sorted(LOCKED) if a.final else DEV, tag, phi_prior=tuple(a.phi_prior),
+        soldout=a.soldout, extra=extra, train_extra=a.train_extra)
 
 
 if __name__ == "__main__":
