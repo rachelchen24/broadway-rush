@@ -1847,43 +1847,101 @@ function radios(name, labelText, options, required) {
     h("legend", {}, labelText, required ? h("span", { class: "req" }, " *") : null),
     h("div", { class: "radios" }, options.map((o) => h("label", {}, h("input", { type: "radio", name, value: o, required }), o))));
 }
-function allShowNames() {
-  const names = new Set();
-  for (const list of Object.values(state.data.days)) for (const e of list) names.add(e.name);
-  return [...names].sort((a, b) => a.localeCompare(b));
+/* Report form (SPEC 3.10), connected 2026-12-18. The server side is web/api/report.js; reports wait as pending until
+   Rachel reviews them with `python -m broadway_rush.user_reports`. */
+const REPORT_URL = "api/report";
+const REPORT_PHOTO_MAX = 850000; // base64 characters; the server takes 900,000
+function allShows() {
+  const shows = new Map();
+  for (const list of Object.values(state.data.days)) for (const e of list) shows.set(e.show_id, e.name);
+  return [...shows].sort((a, b) => a[1].localeCompare(b[1]));
+}
+// Shrinks the photo in the browser. Redrawing it also drops the hidden location data phones add.
+async function reportPhoto(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    for (const [side, quality] of [[1600, 0.8], [1200, 0.7], [900, 0.6]]) {
+      const scale = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = h("canvas", { width: Math.round(img.naturalWidth * scale), height: Math.round(img.naturalHeight * scale) });
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const data = canvas.toDataURL("image/jpeg", quality).split(",")[1];
+      if (data && data.length <= REPORT_PHOTO_MAX) return data;
+    }
+    throw new Error("too big");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 function openReport() {
   const today = localToday();
+  const id = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join(""); // same id if they press Send twice
   const result = h("div", { role: "status" });
+  const say = (msg) => result.replaceChildren(h("p", { class: "result" }, msg));
+  const btn = h("button", { type: "submit", class: "primary" }, "Send report");
   const form = h("form", {
-    class: "modal-body", style: "padding:0", novalidate: false,
-    onsubmit: (ev) => {
+    class: "modal-body", style: "padding:0",
+    onsubmit: async (ev) => {
       ev.preventDefault();
-      result.replaceChildren(h("p", { class: "result" }, "Not connected yet: nothing was sent or saved. This form can't take reports until it has a database and an email service."));
+      if (btn.disabled) return;
+      const { photo: file, ...body } = Object.fromEntries(new FormData(form));
+      body.id = id;
+      body.show_id = body.show;
+      body.show = form.elements.show.selectedOptions[0].textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      result.replaceChildren();
+      try {
+        if (file && file.size) {
+          try { body.photo = await reportPhoto(file); } catch {
+            say("That photo couldn't be opened, so nothing was sent. Try another photo, or remove it and send without one.");
+            return;
+          }
+        }
+        const r = await fetch(REPORT_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(30000) });
+        let j = {};
+        try { j = await r.json(); } catch { /* not JSON: no server here */ }
+        if (r.ok && j.ok) {
+          form.replaceWith(h("div", { role: "status" }, h("p", { class: "result" }, h("b", {}, "Sent, thank you! "), `Your ${body.show} report is saved and will be checked by hand before it's used.`)),
+            h("button", { type: "button", class: "primary", onclick: () => { modal.close(); openReport(); } }, "Report another show"));
+        } else if (j.error === "invalid") {
+          say(`Not sent. Check this answer: ${j.field}.`);
+        } else if (j.error === "limit") {
+          say("Not sent: too many reports today. Try again tomorrow.");
+        } else {
+          say("Not sent: something went wrong on the site. Your answers are still here, so try again in a minute.");
+        }
+      } catch {
+        say("Not sent: couldn't reach the site. Check your connection and press Send again. Your answers are still here.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send report";
+      }
     },
   },
-    field("Date you went to the box office", h("input", { type: "date", name: "date", max: today, required: true }), { required: true, help: "Today or earlier." }),
+    field("Date you went to the box office", h("input", { type: "date", name: "date", min: "2024-01-01", max: today, value: today, required: true }), { required: true, help: "Today or earlier." }),
     h("div", { class: "two" },
-      field("Show", h("select", { name: "show", required: true }, h("option", { value: "" }, "Choose a show"), allShowNames().map((n) => h("option", {}, n))), { required: true }),
-      field("Performance you were trying for", h("select", { name: "perf" }, h("option", {}, "Matinee"), h("option", {}, "Evening"), h("option", {}, "Not sure")))),
+      field("Show", h("select", { name: "show", required: true }, h("option", { value: "" }, "Choose a show"), allShows().map(([sid, n]) => h("option", { value: sid }, n))), { required: true }),
+      field("Performance you were trying for", h("select", { name: "perf" }, h("option", {}, "Not sure"), h("option", {}, "Matinee"), h("option", {}, "Evening")))),
     h("div", { class: "two" },
       field("Time you arrived", h("input", { type: "time", name: "arrived", required: true }), { required: true }),
-      field("People in line ahead of you", h("input", { type: "number", name: "ahead", min: 0, inputmode: "numeric" }))),
-    field("Rush tickets available", h("input", { type: "number", name: "available", min: 0, inputmode: "numeric" }), { help: "If you know, or if they said." }),
+      field("People in line ahead of you", h("input", { type: "number", name: "ahead", min: 0, max: 2000, inputmode: "numeric" }))),
+    field("Rush tickets available", h("input", { type: "number", name: "available", min: 0, max: 2000, inputmode: "numeric" }), { help: "If you know, or if they said." }),
     radios("got", "Did you get tickets?", ["Yes", "No", "Only full price"], true),
     h("div", { class: "two" },
-      field("How many tickets you bought", h("input", { type: "number", name: "bought", min: 0, inputmode: "numeric" })),
-      field("Price paid", h("input", { type: "number", name: "paid", min: 0, step: "0.01", inputmode: "decimal" }))),
+      field("How many tickets you bought", h("input", { type: "number", name: "bought", min: 0, max: 50, inputmode: "numeric" })),
+      field("Price paid", h("input", { type: "number", name: "paid", min: 0, max: 5000, step: "0.01", inputmode: "decimal" }), { help: "Per ticket." })),
     radios("sro", "Was standing room offered?", ["Yes", "No", "Don't know"], false),
     field("Time rush sold out", h("input", { type: "time", name: "soldout" }), { help: "If you know." }),
-    field("Notes", h("textarea", { name: "notes", rows: 2, placeholder: "e.g. understudy on, told to come back at 5" })),
-    field("Photo of your ticket", h("input", { type: "file", name: "photo", accept: "image/*" }), { help: "Optional but encouraged. Cover the barcode." }),
-    h("button", { type: "submit", class: "primary" }, "Send report"),
+    field("Notes", h("textarea", { name: "notes", rows: 2, maxlength: 1000, placeholder: "e.g. understudy on, told to come back at 5" })),
+    field("Photo of your ticket", h("input", { type: "file", name: "photo", accept: "image/*" }), { help: "Optional but encouraged. Cover the barcode. Only used to check your report, then deleted." }),
+    h("input", { type: "text", name: "website", hidden: true, tabindex: "-1", autocomplete: "off", "aria-hidden": "true" }), // honeypot for bots
+    btn,
     result);
   openModal("Report rush availability",
-    h("span", { class: "not-connected" }, "Not connected yet"),
     h("p", { class: "notice strong" }, "⚠️ Only fill this out AFTER you've been to the box office. This is for reporting what actually happened, not for asking about availability."),
-    h("p", { class: "muted" }, "This screen is a preview. Sending doesn't work yet, and nothing you enter leaves this page."),
     form);
 }
 function openRefresh() {

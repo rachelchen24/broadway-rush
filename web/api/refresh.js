@@ -206,3 +206,4 @@ module.exports = async (req, res) => {
   try { await handler(req, res); } catch (err) { send(res, 500, { error: "server" }); console.error(err); }
 };
 module.exports.parseTkts = parseTkts; // for the local parser test
+module.exports.shared = { etParts, secondsToMidnightET, store, clientKey, send }; // also used by report.js

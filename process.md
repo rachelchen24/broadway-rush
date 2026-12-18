@@ -1779,3 +1779,12 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - Tickets: unaffected either way (the ticket model and lookup tickets don't use line points). Chance-of-a-ticket would change only if trained on it; not run.
 - Model and site unchanged. Nothing committed.
 - **Decision (Rachel, same day):** not used for training; kept as held-out test data (score with `--extra-line model_line_rushreport.csv`, no `--train-extra`).
+
+## 2026-12-18 — Report form connected (SPEC §3.10; Rachel tried to report Schmigadoon! and the form did nothing)
+- **Cause:** not a bug. The form was still the Nov 6 "Not connected yet" preview: Send saved nothing.
+- **Server:** `web/api/report.js` (Vercel function, plain Node, no packages) re-checks every field and saves the report as pending in the Upstash database Refresh already uses, so no new accounts or settings. Limits: 20 reports a day per network, 100 a day in total, plus a hidden honeypot field. Sending the same form twice saves it once. Raw IPs aren't stored.
+- **Photo:** shrunk in the browser (a 4.7 MB test photo became 0.4 MB), which also drops hidden location data. Kept at most 30 days, deleted at review.
+- **Review:** `python -m broadway_rush.user_reports` lists pending reports; `approve ID` adds one to `data/labels/user_reports.csv` (git-ignored), `reject ID` deletes it.
+- **Form changes:** date starts on today; Performance starts on "Not sure" (it started on "Matinee", so anyone who skipped it would have reported a matinee); price says "Per ticket"; "Not connected yet" labels removed.
+- **Tested:** 20 endpoint cases on a fake database; a full report with a photo from the browser to the real database, then approve and reject; failed connection keeps the answers; phone width. Test data deleted. Not yet tested on the live site (needs a deploy).
+- **Not done:** the automatic email with Approve / Reject links (needs an email service account), and approved reports don't feed the model yet (Rachel's call). Nothing committed.
