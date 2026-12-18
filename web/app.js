@@ -623,7 +623,8 @@ const noDataLine = (list) => (list.length
   ? h("p", { class: "muted no-data" }, `No data for: ${list.map((e) => e.name).sort((a, b) => a.localeCompare(b)).join(", ")}.`) : null);
 function allShows() {
   const seen = new Map();
-  for (const d of Object.keys(state.data.days).sort()) {
+  const kept = state.data.kept_days || {}; // days kept from an earlier predictions file come last, so newer facts win
+  for (const d of Object.keys(state.data.days).sort((a, b) => (a in kept) - (b in kept) || a.localeCompare(b))) {
     for (const e of state.data.days[d]) if (!seen.has(e.show_id)) seen.set(e.show_id, e);
   }
   return [...seen.values()];
@@ -1244,7 +1245,7 @@ function funnelPanel(f) {
     h("div", { class: "funnel-track" }, h("div", { class: "funnel-bar", style: `width:${(n / max) * 100}%` }, h("span", {}, n.toLocaleString()))),
     h("div", { class: "funnel-cut" }, why ? [h("b", {}, `−${(steps[i - 1][1] - n).toLocaleString()}`), ` ${why}`] : `from ${f.comments_scanned.toLocaleString()} comments scanned`))));
   return nsPanel("From Reddit comments to usable reports",
-    `We scanned ${f.comments_scanned.toLocaleString()} Reddit comments and forum posts. An AI pulled out ${f.all_observations.toLocaleString()} rush reports, and ${f.line_points_after_dropping_duplicates.toLocaleString()} passed every check to become line reports.`,
+    `We scanned ${f.comments_scanned.toLocaleString()} Reddit comments and forum posts. An AI pulled out ${(f.all_observations - (f.site_observations || 0)).toLocaleString()} rush reports${f.site_reports ? `, people sent in ${f.site_reports.toLocaleString()} more through this site` : ""}, and ${f.line_points_after_dropping_duplicates.toLocaleString()} passed every check to become line reports.`,
     funnel,
     h("p", { class: "muted", style: "margin-top:8px" }, `The model also uses ${f.cutoff_show_days.toLocaleString()} show-days with ticket information (${f.cutoff_stated_count} stated counts, the rest only "at least" or "at most") and ${f.outcomes_arrived_before_opening_known_result} attempts with a known result. Reports run from ${dayName(f.first_date, { month: "short", year: "numeric" })} to ${dayName(f.last_date, { month: "short", year: "numeric" })}.`));
 }
@@ -1851,7 +1852,7 @@ function radios(name, labelText, options, required) {
    Rachel reviews them with `python -m broadway_rush.user_reports`. */
 const REPORT_URL = "api/report";
 const REPORT_PHOTO_MAX = 850000; // base64 characters; the server takes 900,000
-function allShows() {
+function reportShows() {
   const shows = new Map();
   for (const list of Object.values(state.data.days)) for (const e of list) shows.set(e.show_id, e.name);
   return [...shows].sort((a, b) => a[1].localeCompare(b[1]));
@@ -1923,7 +1924,7 @@ function openReport() {
   },
     field("Date you went to the box office", h("input", { type: "date", name: "date", min: "2024-01-01", max: today, value: today, required: true }), { required: true, help: "Today or earlier." }),
     h("div", { class: "two" },
-      field("Show", h("select", { name: "show", required: true }, h("option", { value: "" }, "Choose a show"), allShows().map(([sid, n]) => h("option", { value: sid }, n))), { required: true }),
+      field("Show", h("select", { name: "show", required: true }, h("option", { value: "" }, "Choose a show"), reportShows().map(([sid, n]) => h("option", { value: sid }, n))), { required: true }),
       field("Performance you were trying for", h("select", { name: "perf" }, h("option", {}, "Not sure"), h("option", {}, "Matinee"), h("option", {}, "Evening")))),
     h("div", { class: "two" },
       field("Time you arrived", h("input", { type: "time", name: "arrived", required: true }), { required: true }),

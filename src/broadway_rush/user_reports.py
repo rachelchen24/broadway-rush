@@ -5,7 +5,8 @@
     python -m broadway_rush.user_reports reject ID ...   # delete for good
 
 ID can be just the first few characters. Photos go to data/raw/user_report_photos/ and are deleted at review, here and
-online. Both folders are git-ignored. Approved reports are only saved to the CSV: the model doesn't read it yet.
+online. Both folders are git-ignored. The model reads approved reports next to the Reddit ones: after approving, run
+`model.table`, then `sync --predict` (a normal refresh does both).
 Needs UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN in .env (the same ones Vercel uses).
 """
 
@@ -17,6 +18,7 @@ import os
 import sys
 from pathlib import Path
 
+import pandas as pd
 import requests
 from dotenv import load_dotenv
 
@@ -26,6 +28,7 @@ PHOTOS = ROOT / "data" / "raw" / "user_report_photos"
 PENDING = "reports:pending"
 COLUMNS = ["id", "submitted_at", "date", "show", "show_id", "performance", "arrived", "ahead", "available", "got",
            "bought", "paid", "sro", "sold_out", "notes", "source"]
+SOURCE = "site_form"  # how these rows are marked next to the Reddit ones
 
 
 def redis(*command):
@@ -82,6 +85,41 @@ def save(row: dict):
         if new:
             writer.writeheader()
         writer.writerow(row)
+
+
+def observations(opening) -> pd.DataFrame:
+    """Approved reports as rows shaped like data/processed/reports.csv: one for the person's own try, and one for what
+    they know about the day's tickets. `opening` is model.table.opening_lookup's function.
+
+    Someone who arrived after the box office opened didn't see the morning line, and "available" may be only what was
+    left by then, so for them the line position isn't used and the ticket count is marked "remaining", not the total."""
+    if not OUT.exists():
+        return pd.DataFrame()
+    with OUT.open(encoding="utf-8-sig", newline="") as f:
+        saved = list(csv.DictReader(f))
+    rows = []
+    for x in saved:
+        day = pd.Timestamp(x["date"])
+        hours, minutes = x["arrived"].split(":")
+        early = int(hours) + int(minutes) / 60 < opening(x["show_id"], day)[day.weekday()]
+        missed = "sro_only" if x["sro"] == "Yes" else "sold_out_before_me"
+        common = {
+            "comment_id": f"site-{x['id']}", "source": SOURCE, "show": x["show"], "show_id": x["show_id"],
+            "perf_date": x["date"], "perf": {"Matinee": "matinee", "Evening": "evening"}.get(x["performance"], "unknown"),
+            "created_et": pd.Timestamp(x["submitted_at"]).tz_convert("America/New_York").isoformat(timespec="seconds"),
+            "rush_type": "general", "secondhand": False, "confidence": "high", "at_opening": False,
+        }
+        rows.append({**common, "obs_index": 0, "kind": "attempt", "arrival_time": x["arrived"],
+                     "line_position": int(x["ahead"]) + 1 if x["ahead"] and early else None,
+                     "outcome": {"Yes": "got_rush", "Only full price": "full_price_only"}.get(x["got"], missed),
+                     "tickets": float(x["bought"]) if x["bought"] else None})
+        if x["available"] or x["sold_out"] or x["sro"] in ("Yes", "No"):
+            rows.append({**common, "obs_index": 1, "kind": "supply",
+                         "stated_count": float(x["available"]) if x["available"] else None,
+                         "stated_qual": ("total" if early else "remaining") if x["available"] else None,
+                         "sold_out_time": x["sold_out"] or None,
+                         "sro_offered": {"Yes": "yes", "No": "no"}.get(x["sro"])})
+    return pd.DataFrame(rows)
 
 
 def main():

@@ -1,4 +1,5 @@
-"""Model table (SPEC 5.2, 5.2a): turns reports into line points, cutoff labels and outcomes, plus features.
+"""Model table (SPEC 5.2, 5.2a): turns reports (Reddit, plus approved ones from the site's form) into line points,
+cutoff labels and outcomes, plus features.
 
     .venv\\Scripts\\python -m broadway_rush.model.table
 
@@ -16,6 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from broadway_rush import user_reports
 from broadway_rush.catalog import match, name_keys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -128,11 +130,21 @@ def clock_hours(s: pd.Series) -> pd.Series:
     return pd.to_numeric(parts[0], errors="coerce") + pd.to_numeric(parts[1], errors="coerce") / 60
 
 
-def base_reports(funnel: dict) -> pd.DataFrame:
+def load_reports(opening) -> pd.DataFrame:
+    """Every report the model may use: reports.csv (Reddit and the forum) plus approved site reports (user_reports.py).
+    They're joined here and never written into reports.csv, which each refresh rebuilds from scratch."""
     r = pd.read_csv(PROCESSED / "reports.csv", low_memory=False)
     if "at_opening" not in r:  # only the checked reports (extraction.reread reports) have this column
         sys.exit("reports.csv is the unchecked first pass. Run `extraction.reread reports`, then `catalog build`.")
+    site = user_reports.observations(opening)
+    return pd.concat([r, site], ignore_index=True) if len(site) else r
+
+
+def base_reports(opening, funnel: dict) -> pd.DataFrame:
+    r = load_reports(opening)
     funnel["all_observations"] = len(r)
+    site = r[r.source == user_reports.SOURCE]
+    funnel["site_observations"], funnel["site_reports"] = len(site), int(site.comment_id.nunique())
     r = drop_special(r, funnel)  # one-off events (registry/special_rush_days.csv), Rachel 2026-11-18
     r = r[r.rush_type == "general"]
     funnel["in_person_general_rush"] = len(r)
@@ -473,9 +485,9 @@ def tickets_bounds(cut: pd.DataFrame, per_person: float) -> pd.DataFrame:
     return out
 
 
-def wider_attempts(funnel: dict):
+def wider_attempts(opening, funnel: dict):
     """Every in-person attempt with an arrival time and a known result, including reports with no usable date."""
-    r = drop_special(pd.read_csv(PROCESSED / "reports.csv", low_memory=False))
+    r = drop_special(load_reports(opening))
     a = r[(r.rush_type == "general") & r.show_id.notna() & (r.show_id != "-") & (r.kind == "attempt")
           & r.arrival_time.notna() & r.outcome.isin(FAILED | {"got_rush"})]
     funnel["attempts_wider_count"] = len(a)
@@ -485,11 +497,11 @@ def wider_attempts(funnel: dict):
 def build():
     scanned = pd.read_csv(RAW / "comments.csv", usecols=["comment_id"], dtype=str).comment_id.nunique()
     funnel: dict = {"comments_scanned": int(scanned)}
-    wider_attempts(funnel)
     shows = pd.read_csv(PROCESSED / "shows.csv")
     policies = load_policies(shows)
     opening = opening_lookup(policies)
-    r = base_reports(funnel)
+    wider_attempts(opening, funnel)
+    r = base_reports(opening, funnel)
     line = line_points(r, opening, funnel)
     cut = cutoff_labels(r, funnel)
     out = outcomes(r, opening, funnel)

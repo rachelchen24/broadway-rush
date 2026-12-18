@@ -1796,3 +1796,22 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - **Fixed, each with a source in the file:** Gatsby: McCartan out (last show Dec 4), Derek Klena in (Dec 5 – Mar 14), Corbin Bleu leaves Jan 3, China Anne McClain Jan 24. Buena Vista: Gina Torres out (Nov 29). Aladdin: Sherri Shepherd leaves Jan 3. Just in Time: Whitney Leavitt in (Dec 1 – Jan 10, 24,366 views). & Juliet: Aly Michalka started Nov 3.
 - Klena scores 16,384 views, under the 20,000 star cutoff, so he's shown through `override = yes`.
 - Dates are from announcements found by web search, not a re-read of every cast page, so another new star could still be missing. Nothing committed.
+
+## 2026-12-18 — Approved site reports feed the model (Rachel: "approve and connect")
+- Rachel's first two real reports came through the live form (both Schmigadoon!, Dec 18 evening: arrived 9:37 with 0 ahead and 9:44 with 3 ahead, both got tickets at $40, 8 rush tickets available). Approved.
+- **How:** `user_reports.observations()` turns each approved report into the same kind of rows the Reddit reports use (the person's try, and the day's ticket count); `model.table.load_reports()` adds them when the tables are built. `reports.csv` stays Reddit-only, since every refresh rebuilds it. Rows are marked `site_form`.
+- **Rules:** "0 people ahead" = first in line. "No" counts as sold out before them (or standing room only, if it was offered). Someone who arrived after opening gives no line position, and their ticket count is treated as "what's left", not the day's total.
+- **Tested:** with no site reports the tables come out the same as before; with these two, every old value is unchanged and only Dec 18 Schmigadoon! is added (2 line points, 1 stated count, 2 results). 7 made-up cases checked (late arrivals, sold out, standing room, full price).
+- **Predictions re-run 15:53 ET, same days (Dec 19 – 25):** Schmigadoon! now has 3 stated counts (18, 6, 8), enough to use its own numbers: typical tickets still 8, 80% range 2–25 → 6–16; its 9:00 AM chance fell 1–2 points. Other shows moved by a median 0.7 points, at most 4.0 (refit noise); Chicago Dec 22 went GO → Maybe and The Lost Boys Dec 24 Maybe → GO, both sitting on the 70% line. R-hat 1.004, 0 divergences. No AI cost.
+- Nerd stats says how many reports came from the site. "Reports through" still means Reddit (Dec 16).
+- Still not built: an alert when a report arrives. Nothing committed.
+
+## 2026-12-18 — Fixed: Nerd stats crashed on the live site
+- **Cause:** the form update (68a1cc7) added a second function called `allShows`, replacing the one that Nerd stats and "Any day" use. Nerd stats failed to load from that push on; "Any day" got the wrong kind of list too. The form's own checks passed, and the other pages weren't opened before the push.
+- **Fix:** the form's function is now `reportShows`. Checked with no errors: Nerd stats (and opened from a show), Any day, This week, a show page, the form's 37 shows. No function name in `app.js` is defined twice.
+
+## 2026-12-18 — Dec 18 back on the site; "is our model getting better?"
+- **Dec 18 restored (Rachel asked):** predictions drop "today" if they're made after noon, so the 12:31 refresh removed it. Put back with the numbers the site showed that morning (made Dec 14, 11:17 ET), not re-predicted. `kept_days` in predictions.json marks it, and "Any day" and Nerd stats use the newer days first. The picker drops it by itself at midnight.
+- **Does more data help?** Final 14 line inputs, trained on a random part of the earlier show-days, 9 dev months (locked months untouched), line error in people: 25% 4.74, 50% 4.60, 75% 4.55, all 4.53. Still falling, but nearly flat.
+- **Published predictions vs what people then reported** (final model, files made Nov 23 – Dec 14): 78 line reports on 52 show-days, off by 4.0 people vs 5.0 for the lookup table; 94% inside the 80% range. Too few to show a trend over time.
+- **TKTS** is still not a model input: in the Nov 18 drop-one test the line error was 0.03 better without it (within noise). Today 34% of line points have a TKTS value, and the daily job has saved boards on 33 days since Nov 6. Nothing committed.

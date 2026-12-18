@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+from broadway_rush import user_reports
 from broadway_rush.catalog import norm
 from broadway_rush.model import cutoff as cutoff_model
 from broadway_rush.model import join
@@ -30,7 +31,7 @@ from broadway_rush.special_days import drop_special
 from broadway_rush.model.backtest import GO, GRID, LOCKED, MAYBE
 from broadway_rush.model.table import (
     CUTOFF_FEATURES, FALLBACK_OPENING, LINE_FEATURES_FINAL, PROCESSED, RAW, ROOT, Features, clean_text, load_policies,
-    load_tables, opening_lookup, tickets_bounds, with_soldout,
+    load_reports, load_tables, opening_lookup, tickets_bounds, with_soldout,
 )
 from broadway_rush.scrapers.ticketmaster import DAYS_AHEAD, venue_key
 
@@ -102,12 +103,12 @@ def typical_prices(gross: pd.DataFrame) -> dict:
     return {sid: (round(float(w.avg_ticket.median())), len(w)) for sid, w in g.groupby("show_id")}
 
 
-def report_rates(shows: pd.DataFrame) -> tuple[pd.Series, pd.Series, pd.Timestamp]:
-    r = drop_special(pd.read_csv(PROCESSED / "reports.csv", low_memory=False))
+def report_rates(shows: pd.DataFrame, opening) -> tuple[pd.Series, pd.Series, pd.Timestamp]:
+    r = drop_special(load_reports(opening))
     r = r[(r.rush_type == "general") & r.show_id.notna() & (r.show_id != "-") & (r.confidence != "low")].copy()
     r["date"] = pd.to_datetime(r.perf_date, errors="coerce")
     r = r[r.date.notna() & (r.date >= "2024-06-01")]
-    latest = r.date.max()
+    latest = r[r.source != user_reports.SOURCE].date.max()  # "Reports through" means Reddit was read up to that day
     daily = r[r.source == "daily_thread"]
     weeks = (pd.to_datetime(shows.last_week) - pd.to_datetime(shows.first_week)).dt.days / 7 + 1
     weeks.index = shows.show_id
@@ -269,7 +270,7 @@ def build(per_person: float, tag: str, final_tag: str | None = None):
     policies = load_policies(shows)
     opening = opening_lookup(policies)
     sched = map_schedule(load_schedule(), shows, policies)
-    rate, recent, reports_through = report_rates(shows)
+    rate, recent, reports_through = report_rates(shows, opening)
     feats = Features(shows, t["line"])
 
     t0 = time.time()
