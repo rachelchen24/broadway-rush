@@ -1,0 +1,185 @@
+=== 12:03:21 extraction.batch full
+to extract: 96 comments in 10 requests ({'keyword_match': 86, 'daily_thread': 10})
+estimated cost: $0.01 (batch price) | spent so far $3.22 | hard stop $8.00
+submitted batch msgbatch_01KQREtX2QHc8P9A8vqLq4hX (in_progress); run `collect` to check on it
+=== 12:03:27 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: in_progress | processing 10, succeeded 0, errored 0, expired 0
+=== 12:04:34 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: in_progress | processing 10, succeeded 0, errored 0, expired 0
+=== 12:05:40 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: in_progress | processing 10, succeeded 0, errored 0, expired 0
+=== 12:06:47 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: in_progress | processing 10, succeeded 0, errored 0, expired 0
+=== 12:07:55 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: in_progress | processing 10, succeeded 0, errored 0, expired 0
+=== 12:09:02 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: in_progress | processing 10, succeeded 0, errored 0, expired 0
+=== 12:10:08 extraction.batch collect
+msgbatch_01KQREtX2QHc8P9A8vqLq4hX: ended | processing 0, succeeded 10, errored 0, expired 0
+collected: 10 chunks ok, 0 failed (rerun `full` to retry them) | actual cost $0.00 vs estimate $0.01 | checks {'bad_kind': 0, 'unknown_field': 0, 'bad_value': 0} | project total $3.22
+=== 12:10:16 extraction.batch reports
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\data\processed\reports_first_pass.csv: 18,963 observations from 10,709 comments (48,972 extracted comments had none)
+kind
+line_count    9220
+attempt       6863
+supply        2880
+=== 12:10:22 extraction.reread full --pilot-tag check_hand
+to check: 11 comments in 2 requests | claude-haiku-5-5 effort low | estimate $0.00 | spent $3.22 | budget $6.49
+submitted msgbatch_01FSn13w2WzrHMYg14MK29Rc (in_progress)
+=== 12:10:28 extraction.reread collect
+msgbatch_01FSn13w2WzrHMYg14MK29Rc: in_progress | processing 2, succeeded 0, errored 0, expired 0
+=== 12:11:36 extraction.reread collect
+msgbatch_01FSn13w2WzrHMYg14MK29Rc: in_progress | processing 2, succeeded 0, errored 0, expired 0
+=== 12:12:43 extraction.reread collect
+msgbatch_01FSn13w2WzrHMYg14MK29Rc: in_progress | processing 2, succeeded 0, errored 0, expired 0
+=== 12:13:49 extraction.reread collect
+msgbatch_01FSn13w2WzrHMYg14MK29Rc: in_progress | processing 2, succeeded 0, errored 0, expired 0
+=== 12:14:56 extraction.reread collect
+msgbatch_01FSn13w2WzrHMYg14MK29Rc: ended | processing 0, succeeded 2, errored 0, expired 0
+collected: 2 chunks ok, 0 failed | $0.00 vs estimate $0.00 | {'keep': 14, 'drop': 1, 'fix': 2} | project total $3.22
+=== 12:15:03 extraction.reread reports
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\data\processed\reports_v3.csv and reports.csv: 15,285 observations from 8,935 comments
+verdict
+keep    10699
+fix      4586
+drop     3678
+=== 12:15:08 scrapers.playbill grosses
+12:15:09 INFO 133 weeks since 2024-06-02 (2024-06-02 to 2026-12-13), 1 to fetch
+12:15:12 INFO 1/1 weeks fetched (last 2026-12-13: 37 shows)
+12:16:54 INFO wrote grosses_playbill.csv: 4311 rows, 133 weeks, 128 productions
+12:16:54 INFO 2 requests
+=== 12:16:54 catalog build
+shows.csv: 128 productions (4 without a type)
+reports with a show name: 13,708
+show_match
+name            13108
+not_broadway      214
+unmatched         205
+outside_run       124
+fuzzy              55
+name+date           2
+-> 13,443 reports (96.0% of named) mapped to 118 shows
+policy shows matched: 121/121
+=== 12:16:55 model.table
+{
+  "comments_scanned": 157396,
+  "attempts_wider_count": 1516,
+  "attempts_wider_share_got": 0.8734,
+  "all_observations": 15285,
+  "special_events_removed": 40,
+  "in_person_general_rush": 13036,
+  "mapped_to_a_broadway_show": 11791,
+  "not_low_confidence": 10985,
+  "stated_valid_date_from_june_2024": 10463,
+  "date_within_2_days_before_to_14_days_after_the_comment": 9842,
+  "date_inside_the_shows_run": 9841,
+  "times_corrected_from_pm_to_am": 42,
+  "line_points_with_a_time_and_number": 7700,
+  "line_points_before_opening": 7147,
+  "line_points_after_dropping_duplicates": 6877,
+  "cutoff_show_days_contradictory_dropped": 6,
+  "cutoff_show_days": 962,
+  "cutoff_sold_out_days": 122,
+  "cutoff_sold_out_caps": 41,
+  "cutoff_sold_out_caps_new_days": 20,
+  "cutoff_stated_count": 161,
+  "cutoff_lower_only": 701,
+  "cutoff_upper_only": 89,
+  "cutoff_both_bounds": 11,
+  "outcomes_arrived_before_opening_known_result": 878,
+  "outcomes_share_got_a_ticket": 0.8576,
+  "line_show_days": 3591,
+  "line_shows": 89,
+  "cutoff_shows": 75,
+  "first_date": "2024-06-01",
+  "last_date": "2026-12-16"
+}
+=== 12:17:22 sync --predict
+Updating f15bb81..8e82b77
+Fast-forward
+ ticketmaster/20261215095331.json.gz | Bin 0 -> 571039 bytes
+ ticketmaster/20261215111713.json.gz | Bin 0 -> 571039 bytes
+ ticketmaster/20261216054713.json.gz | Bin 0 -> 590928 bytes
+ ticketmaster/20261216065631.json.gz | Bin 0 -> 590928 bytes
+ ticketmaster/20261216205620.json.gz | Bin 0 -> 590639 bytes
+ ticketmaster/20261216220804.json.gz | Bin 0 -> 583083 bytes
+ ticketmaster/20261217175007.json.gz | Bin 0 -> 557801 bytes
+ ticketmaster/20261217185344.json.gz | Bin 0 -> 555966 bytes
+ tkts/20261215164140-live.html.gz    | Bin 0 -> 54050 bytes
+ tkts/20261216214006-live.html.gz    | Bin 0 -> 55179 bytes
+ tkts/20261216223708-live.html.gz    | Bin 0 -> 55195 bytes
+ tkts/20261216232424-live.html.gz    | Bin 0 -> 54558 bytes
+ tkts/20261217005408-live.html.gz    | Bin 0 -> 53311 bytes
+ tkts/20261217182038-live.html.gz    | Bin 0 -> 55332 bytes
+ tkts/20261217194144-live.html.gz    | Bin 0 -> 55291 bytes
+ tkts/20261217210743-live.html.gz    | Bin 0 -> 55283 bytes
+ tkts/20261217224535-live.html.gz    | Bin 0 -> 55253 bytes
+ tkts/20261218002801-live.html.gz    | Bin 0 -> 52668 bytes
+ 18 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 ticketmaster/20261215095331.json.gz
+ create mode 100644 ticketmaster/20261215111713.json.gz
+ create mode 100644 ticketmaster/20261216054713.json.gz
+ create mode 100644 ticketmaster/20261216065631.json.gz
+ create mode 100644 ticketmaster/20261216205620.json.gz
+ create mode 100644 ticketmaster/20261216220804.json.gz
+ create mode 100644 ticketmaster/20261217175007.json.gz
+ create mode 100644 ticketmaster/20261217185344.json.gz
+ create mode 100644 tkts/20261215164140-live.html.gz
+ create mode 100644 tkts/20261216214006-live.html.gz
+ create mode 100644 tkts/20261216223708-live.html.gz
+ create mode 100644 tkts/20261216232424-live.html.gz
+ create mode 100644 tkts/20261217005408-live.html.gz
+ create mode 100644 tkts/20261217182038-live.html.gz
+ create mode 100644 tkts/20261217194144-live.html.gz
+ create mode 100644 tkts/20261217210743-live.html.gz
+ create mode 100644 tkts/20261217224535-live.html.gz
+ create mode 100644 tkts/20261218002801-live.html.gz
+tkts: 10 new snapshots
+12:17:57 wrote tkts.csv: 17358 rows from 239 snapshots with rows (261 cached files)
+ticketmaster: 8 new snapshots
+12:20:39 wrote ticketmaster_events.csv: 38139 rows; latest snapshot: 480 Broadway performances at 52 theaters, statuses {'onsale': np.int64(479), 'offsale': np.int64(1)}
+Newest tkts snapshot: Dec 17, 07:28 PM ET
+Newest ticketmaster snapshot: Dec 17, 01:53 PM ET
+Updating predictions (about 8 minutes)...
+12:21:09 Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.
+12:21:09 Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.
+final fit: line 2.5 s, cutoff 151.2 s {'max_r_hat': 1.007, 'min_ess': 652, 'divergences': 0, 'attempts': 1, 'converged': True} phi 1.73
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\web\data\predictions.json days 6 {'2026-12-19': 37, '2026-12-20': 36, '2026-12-21': 26, '2026-12-22': 36, '2026-12-23': 37, '2026-12-24': 12} in 182.4 s
+1 The Great Gatsby               GO 0.938 09:45 [2, 25] 40.0 policy []
+1 Galileo                        GO 0.93 09:45 [2, 25] None reports ['Low confidence']
+1 Dolly: A True Original Musical GO 0.888 09:30 [2, 25] None reports ['Low confidence']
+1 Stranger Things: The First Sha GO 0.874 09:15 [2, 25] 40.0 reports []
+1 Downstate                      GO 0.854 09:15 [2, 25] None reports ['Low confidence']
+1 Schmigadoon!                   GO 0.828 09:00 [2, 25] 40.0 policy []
+1 Inter Alia                     GO 0.814 09:00 [2, 25] None reports ['Low confidence']
+1 860                            GO 0.777 08:45 [2, 25] 59.0 policy ['Digital rush 11 AM', 'Low confidence']
+1 Maybe Happy Ending             GO 0.772 08:45 [3, 6] 49.0 policy ['Digital rush 11 AM']
+1 Buena Vista Social Club        GO 0.761 08:45 [2, 25] 45.0 policy []
+1 The Lost Boys                  GO 0.725 08:00 [16, 32] 45.0 policy []
+1 Chicago                        Maybe 0.678 07:45 [2, 25] 49.0 policy []
+1 The Outsiders                  Maybe 0.676 07:45 [5, 37] 45.0 policy []
+1 Just in Time                   Maybe 0.667 07:45 [22, 37] 40.0 policy []
+1 The Rocky Horror Show          Maybe 0.653 08:00 [4, 9] None reports []
+1 Operation Mincemeat            Maybe 0.568 07:45 [2, 11] 49.0 policy []
+1 Oh, Mary!                      Maybe 0.547 06:45 [5, 20] 43.0 policy []
+2 & Juliet                          None 49.0 policy ['Digital rush 9 AM']
+2 Hadestown                         None 39.0 policy []
+2 It's a Wonderful Life: A Live     None 49.0 policy ['Digital rush 11 AM']
+2 Now You See Me Live               None None reports []
+2 SIX: The Musical                  None 49.0 policy []
+2 Wicked                            None 45.0 policy []
+3 A Few Good Men                    None None none []
+3 Aladdin                           None None none []
+3 Blue Man Group "A New Holiday     None None none []
+3 Hamilton                          None None none []
+3 Harry Potter and the Cursed Ch    None None none []
+3 Here There Are Blueberries        None 49.0 none ['Digital rush 11 AM']
+3 MJ The Musical                    None None none []
+3 Much Ado About Nothing            None None none []
+3 Other Desert Cities               None 49.0 none ['Digital rush 9 AM']
+3 Paranormal Activity               None 40.0 none ['Digital rush 9 AM']
+3 The Book of Mormon                None 53.0 none ['Digital rush 9 AM']
+3 The Fantasticks                   None None none []
+3 The Lion King                     None None none []
+3 Wanted                            None None none []
+=== 12:23:49 ALL DONE

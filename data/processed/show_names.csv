@@ -1,6 +1,6 @@
 show,reports,show_id,how
 "Oh, Mary!",746,oh-mary,name
-Just in Time,710,just-in-time,name
+Just in Time,712,just-in-time,name
 Maybe Happy Ending,703,maybe-happy-ending,name
 Death Becomes Her,641,death-becomes-her,name
 The Outsiders,593,outsiders,name
@@ -17,11 +17,11 @@ Oh Mary,261,oh-mary,name
 Mincemeat,228,operation-mincemeat,name
 The Picture of Dorian Gray,215,picture-of-dorian-gray,name
 Death of a Salesman,213,death-of-a-salesman,name
-Schmigadoon,194,schmigadoon,name
+Schmigadoon,196,schmigadoon,name
 Just In Time,194,just-in-time,name
 Stereophonic,189,stereophonic,name
 Romeo + Juliet,186,romeo-and-juliet,name
-Stranger Things,176,stranger-things-the-first-shadow,name
+Stranger Things,180,stranger-things-the-first-shadow,name
 Chicago,174,chicago,name
 Every Brilliant Thing,166,every-brilliant-thing,name
 The Lost Boys,163,lost-boys,name
@@ -81,12 +81,12 @@ Joe Turner's Come and Gone,26,joe-turners-come-and-gone,name
 Swept Away,25,swept-away,name
 Galileo,24,galileo,name
 Twelfth Night,24,-,not_broadway
+Inter Alia,23,inter-alia,name
 Shakespeare in the Park,21,-,not_broadway
-The Phantom of the Opera,20,-,not_broadway
 The Roommate,20,roommate,name
+The Phantom of the Opera,20,-,not_broadway
 Downstate,20,downstate,name
 Wicked,20,wicked,name
-Inter Alia,20,inter-alia,name
 The Hills of California,18,hills-of-california,name
 Spring Awakening,17,-,not_broadway
 Two Strangers (Carry Me Home),17,two-strangers-carry-a-cake-across-new-york,name
@@ -94,10 +94,10 @@ Wanted,16,wanted,name
 Sexual Misconduct of the Middle Classes,16,-,not_broadway
 The Wiz,15,wiz,name
 Rocky,15,rocky-horror-show,name
+"Hello, Dolly!",15,,unmatched
+Hills of California,14,hills-of-california,name
 Appropriate,14,appropriate,name
 Two Strangers (Carry Me Back to Old Virginny),14,two-strangers-carry-a-cake-across-new-york,name
-Hills of California,14,hills-of-california,name
-"Hello, Dolly!",13,,unmatched
 &Juliet,13,and-juliet,name
 Good Night and Good Luck,13,good-night-and-good-luck,name
 Becky Shaw,13,becky-shaw,name
@@ -134,28 +134,28 @@ The Rocky Horror Picture Show,6,rocky-horror-show,name
 Schimigadoon,6,schmigadoon,fuzzy
 Creditors,6,-,not_broadway
 Every Beautiful Thing,6,every-brilliant-thing,name
-Other Desert Cities,6,other-desert-cities,name
-A Few Good Men,6,a-few-good-men,name
-Mattress,6,once-upon-a-mattress,name
+Much Ado About Nothing,6,much-ado-about-nothing,name
 McNeal,6,mcneal,name
+Mattress,6,once-upon-a-mattress,name
+A Few Good Men,6,a-few-good-men,name
 Old Friends,6,stephen-sondheims-old-friends,name
 CATS: The Jellicle Ball,6,cats-the-jellicle-ball,name
 The Queen of Versailles,6,queen-of-versailles,name
 Happy Ending,6,maybe-happy-ending,name
+Other Desert Cities,6,other-desert-cities,name
 Teeth,6,-,not_broadway
 Spelling Bee,5,-,not_broadway
-"Good Night, Good Luck",5,good-night-and-good-luck,fuzzy
 The Imaginary Invalid,5,imaginary-invalid,name
-Two Strangers (Carry A Cake Across New York),5,two-strangers-carry-a-cake-across-new-york,name
+"Good Night, Good Luck",5,good-night-and-good-luck,fuzzy
 John Proctor,5,john-proctor-is-the-villain,name
 Urinetown,5,-,not_broadway
-Enemy of the People,5,an-enemy-of-the-people,fuzzy
-Much Ado About Nothing,5,much-ado-about-nothing,name
-Pirates! The Penzance Musical,5,pirates-the-penzance,name
 Pirates!,5,pirates-the-penzance,name
+Enemy of the People,5,an-enemy-of-the-people,fuzzy
+Pirates! The Penzance Musical,5,pirates-the-penzance,name
+Cult of Love,5,cult-of-love,name
 Pirates! The Musical,5,pirates-the-penzance,name
 Bright Victory,5,-,not_broadway
-Cult of Love,5,cult-of-love,name
+Two Strangers (Carry A Cake Across New York),5,two-strangers-carry-a-cake-across-new-york,name
 Goddess,5,,unmatched
 "oh, Mary!",4,oh-mary,name
 2 Strangers Carry a Cake Across New York,4,two-strangers-carry-a-cake-across-new-york,fuzzy
@@ -171,7 +171,7 @@ The Unknown,4,,unmatched
 Queen of Versailles,4,queen-of-versailles,name
 Pirates,4,pirates-the-penzance,name
 Romeo & Juliet,4,romeo-and-juliet,name
-Dolly,4,,unmatched
+Dolly,4,dolly-a-true-original,name
 Out of Town,4,-,not_broadway
 Empire Bound Theater? (unverified),4,,unmatched
 Oh! Mary,4,oh-mary,name

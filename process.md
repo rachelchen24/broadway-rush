@@ -1786,5 +1786,13 @@ Rachel: "just make the model, train it, test it." Same design (trees for the lin
 - **Photo:** shrunk in the browser (a 4.7 MB test photo became 0.4 MB), which also drops hidden location data. Kept at most 30 days, deleted at review.
 - **Review:** `python -m broadway_rush.user_reports` lists pending reports; `approve ID` adds one to `data/labels/user_reports.csv` (git-ignored), `reject ID` deletes it.
 - **Form changes:** date starts on today; Performance starts on "Not sure" (it started on "Matinee", so anyone who skipped it would have reported a matinee); price says "Per ticket"; "Not connected yet" labels removed.
-- **Tested:** 20 endpoint cases on a fake database; a full report with a photo from the browser to the real database, then approve and reject; failed connection keeps the answers; phone width. Test data deleted. Not yet tested on the live site (needs a deploy).
+- **Tested:** 20 endpoint cases on a fake database; a full report with a photo from the browser to the real database, then approve and reject; failed connection keeps the answers; phone width. Test data deleted. Live the same day (68a1cc7).
 - **Not done:** the automatic email with Approve / Reject links (needs an email service account), and approved reports don't feed the model yet (Rachel's call). Nothing committed.
+
+## 2026-12-18 — Refresh + cast fixes (Rachel: "run the refresh"; "derek klena is jay gatsby now, not ryan mccartan")
+- Reddit: +33 posts, +233 comments, none skipped. AI read 96 comments and double-checked the reports found (keep 14, fix 2, drop 1), under $0.01; project total $3.22. `reports.csv` 15,285 observations (+16). Table: 6,877 line points, 962 ticket show-days, last date Dec 16. Playbill grosses through Dec 13 (133 weeks).
+- Predictions made 2026-12-18 12:31 ET for **Dec 19 – Dec 25** (12 shows on Christmas Eve, 7 on Christmas Day; both match Ticketmaster), max R-hat 1.007, 0 divergences. On the two days both files cover, the 9:00 AM chance moved by under 1 point on a typical show, at most 3.4. TKTS snapshots are arriving again (newest Dec 17 7:28 PM). Model unchanged; refit only.
+- **Why the cast was wrong:** `registry/stars.csv` comes from Playbill cast pages read once on Nov 6, and a refresh doesn't update it. Stars aren't model inputs, so predictions weren't affected.
+- **Fixed, each with a source in the file:** Gatsby: McCartan out (last show Dec 4), Derek Klena in (Dec 5 – Mar 14), Corbin Bleu leaves Jan 3, China Anne McClain Jan 24. Buena Vista: Gina Torres out (Nov 29). Aladdin: Sherri Shepherd leaves Jan 3. Just in Time: Whitney Leavitt in (Dec 1 – Jan 10, 24,366 views). & Juliet: Aly Michalka started Nov 3.
+- Klena scores 16,384 views, under the 20,000 star cutoff, so he's shown through `override = yes`.
+- Dates are from announcements found by web search, not a re-read of every cast page, so another new star could still be missing. Nothing committed.

@@ -1,0 +1,31 @@
+12:00:42 INFO bot posts: 847 (846 daily threads, 1 other)
+12:00:42 INFO   other bot post: Broadway Rush Ticket Availability List
+12:00:42 INFO r/Broadway: scanning from 2026-12-14T09:20:31-05:00
+12:00:48 INFO r/Broadway: up to 2026-12-17, scanned 237, matched 19 (12 requests total)
+12:00:48 INFO r/musicals: scanning from 2026-12-14T09:30:34-05:00
+12:00:50 INFO r/musicals: up to 2026-12-17, scanned 57, matched 2 (13 requests total)
+12:00:50 INFO r/AskNYC: scanning from 2026-12-14T09:08:48-05:00
+12:00:56 INFO r/AskNYC: up to 2026-12-17, scanned 221, matched 3 (16 requests total)
+12:00:56 INFO r/nyc: scanning from 2026-12-14T08:55:17-05:00
+12:01:03 INFO r/nyc: up to 2026-12-17, scanned 249, matched 3 (19 requests total)
+12:01:03 INFO r/Hadestown: scanning from 2026-12-14T05:41:11-05:00
+12:01:05 INFO r/Hadestown: up to 2026-12-17, scanned 8, matched 0 (20 requests total)
+12:01:05 INFO r/wicked: scanning from 2026-12-14T08:53:14-05:00
+12:01:07 INFO r/wicked: up to 2026-12-17, scanned 9, matched 1 (21 requests total)
+12:01:07 INFO r/SixTheMusical: scanning from 2026-12-13T03:59:03-05:00
+12:01:08 INFO r/SixTheMusical: up to 2026-12-17, scanned 9, matched 0 (22 requests total)
+12:01:08 INFO r/andjuliet: scanning from 2026-12-06T21:18:40-05:00
+12:01:11 INFO r/andjuliet: up to 2026-12-06, scanned 1, matched 0 (23 requests total)
+12:01:11 INFO r/hamiltonmusical: scanning from 2026-12-13T23:22:03-05:00
+12:01:13 INFO r/hamiltonmusical: up to 2026-12-17, scanned 10, matched 2 (24 requests total)
+12:01:13 INFO r/TheOutsidersMusical: scanning from 2026-09-07T00:38:57-04:00
+12:01:15 INFO r/TheOutsidersMusical: up to 2026-09-07, scanned 1, matched 0 (25 requests total)
+12:01:15 INFO r/BroadwayTickets: scanning from 2026-02-06T23:01:22-05:00
+12:01:17 INFO r/BroadwayTickets: up to 2026-02-06, scanned 1, matched 0 (26 requests total)
+12:01:17 INFO posts.csv: 14332 rows (33 new), 26 requests
+12:01:18 INFO 37 posts to fetch (8550 already done, 973 skipped with 0 comments, 157163 comments on disk)
+12:01:21 WARNING retry 1/8 in 41s (Timeout. Maybe slow down a bit)
+12:02:44 INFO 25/37 posts, +73 comments, ~1 min left
+12:03:06 INFO 37/37 posts, +233 comments, ~0 min left
+12:03:06 INFO done: +233 comments, 38 requests, 0 posts skipped (rerun to retry them): 
+exit 0

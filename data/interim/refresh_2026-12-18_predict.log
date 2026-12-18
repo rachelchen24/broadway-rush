@@ -1,0 +1,47 @@
+Already up to date.
+tkts: 0 new snapshots
+ticketmaster: 0 new snapshots
+Newest tkts snapshot: Dec 17, 07:28 PM ET
+Newest ticketmaster snapshot: Dec 18, 12:25 PM ET
+Updating predictions (about 8 minutes)...
+12:27:49 Unable to initialize backend 'tpu': UNIMPLEMENTED: LoadPjrtPlugin is not implemented on windows yet.
+12:27:49 Unable to initialize backend 'proxy': The 'proxy' backend requires the address of an IFRT Proxy server. Set it via the JAX_BACKEND_TARGET environment variable or the jax_backend_target config option, e.g. JAX_BACKEND_TARGET=grpc://localhost:29000.
+final fit: line 2.0 s, cutoff 235.1 s {'max_r_hat': 1.007, 'min_ess': 652, 'divergences': 0, 'attempts': 1, 'converged': True} phi 1.73
+wrote C:\Users\rache\.0Documents\Projects\broadway-rush\web\data\predictions.json days 7 {'2026-12-19': 37, '2026-12-20': 36, '2026-12-21': 26, '2026-12-22': 36, '2026-12-23': 37, '2026-12-24': 12, '2026-12-25': 7} in 268.8 s
+1 The Great Gatsby               GO 0.938 09:45 [2, 25] 40.0 policy []
+1 Galileo                        GO 0.93 09:45 [2, 25] None reports ['Low confidence']
+1 Dolly: A True Original Musical GO 0.888 09:30 [2, 25] None reports ['Low confidence']
+1 Stranger Things: The First Sha GO 0.874 09:15 [2, 25] 40.0 reports []
+1 Downstate                      GO 0.854 09:15 [2, 25] None reports ['Low confidence']
+1 Schmigadoon!                   GO 0.828 09:00 [2, 25] 40.0 policy []
+1 Inter Alia                     GO 0.814 09:00 [2, 25] None reports ['Low confidence']
+1 860                            GO 0.777 08:45 [2, 25] 59.0 policy ['Digital rush 11 AM', 'Low confidence']
+1 Maybe Happy Ending             GO 0.772 08:45 [3, 6] 49.0 policy ['Digital rush 11 AM']
+1 Buena Vista Social Club        GO 0.761 08:45 [2, 25] 45.0 policy []
+1 The Lost Boys                  GO 0.725 08:00 [16, 32] 45.0 policy []
+1 Chicago                        Maybe 0.678 07:45 [2, 25] 49.0 policy []
+1 The Outsiders                  Maybe 0.676 07:45 [5, 37] 45.0 policy []
+1 Just in Time                   Maybe 0.667 07:45 [22, 37] 40.0 policy []
+1 The Rocky Horror Show          Maybe 0.653 08:00 [4, 9] None reports []
+1 Operation Mincemeat            Maybe 0.568 07:45 [2, 11] 49.0 policy []
+1 Oh, Mary!                      Maybe 0.547 06:45 [5, 20] 43.0 policy []
+2 & Juliet                          None 49.0 policy ['Digital rush 9 AM']
+2 Hadestown                         None 39.0 policy []
+2 It's a Wonderful Life: A Live     None 49.0 policy ['Digital rush 11 AM']
+2 Now You See Me Live               None None reports []
+2 SIX: The Musical                  None 49.0 policy []
+2 Wicked                            None 45.0 policy []
+3 A Few Good Men                    None None none []
+3 Aladdin                           None None none []
+3 Blue Man Group "A New Holiday     None None none []
+3 Hamilton                          None None none []
+3 Harry Potter and the Cursed Ch    None None none []
+3 Here There Are Blueberries        None 49.0 none ['Digital rush 11 AM']
+3 MJ The Musical                    None None none []
+3 Much Ado About Nothing            None None none []
+3 Other Desert Cities               None 49.0 none ['Digital rush 9 AM']
+3 Paranormal Activity               None 40.0 none ['Digital rush 9 AM']
+3 The Book of Mormon                None 53.0 none ['Digital rush 9 AM']
+3 The Fantasticks                   None None none []
+3 The Lion King                     None None none []
+3 Wanted                            None None none []

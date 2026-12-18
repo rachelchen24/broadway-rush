@@ -2,7 +2,7 @@
 
 **Is it worth getting up early for Broadway rush tickets, and which box office gives you the best shot?**
 
-**Live site:** [bwayrush.therachelchen.com](https://bwayrush.therachelchen.com) · predictions refreshed Dec 14, 2026 (reports through Dec 12)
+**Live site:** [bwayrush.therachelchen.com](https://bwayrush.therachelchen.com) · predictions refreshed Dec 18, 2026 (reports through Dec 16)
 
 ## About the project
 
